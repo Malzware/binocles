@@ -5,6 +5,8 @@
    Sommaire :
      1. En-tête et navigation
      2. Pied de page
+     3. Carte produit et grille de produits
+     4. Vidéos
    ========================================================================== */
 
 /* ==========================================================================
@@ -374,4 +376,145 @@
   .footer-colonne ul {
     margin-top: 16px;
   }
+}
+
+/* ==========================================================================
+   3. Carte produit et grille de produits (composant « Img Lunettes variable »)
+   Mobile : 2 colonnes. Desktop : 4 colonnes.
+   Au survol, la photo de face laisse place à la photo de trois quarts.
+   ========================================================================== */
+
+.grille-produits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 8px;
+}
+
+.carte-produit-lien {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Pas d'effet d'opacité sur toute la carte : c'est la photo qui change */
+.carte-produit-lien:hover,
+.carte-produit-lien:active {
+  opacity: 1;
+}
+
+.carte-produit-photo {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background-color: var(--c-gris-photo);
+}
+
+.carte-produit-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.6s ease;
+}
+
+.carte-produit-photo .photo-survol {
+  opacity: 0;
+}
+
+.carte-produit-lien:hover .photo-survol,
+.carte-produit-lien:focus-visible .photo-survol {
+  opacity: 1;
+}
+
+/* Retour visuel à l'appui sur écran tactile : léger zoom */
+.carte-produit-lien:active .carte-produit-photo img {
+  transform: scale(1.03);
+}
+
+.carte-produit-nom {
+  font-family: var(--font-texte);
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.carte-produit-prix {
+  font-size: var(--fs-caption);
+  color: var(--c-gris-texte);
+}
+
+@media (min-width: 768px) {
+  .grille-produits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .grille-produits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .carte-produit-lien {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .carte-produit-photo {
+    aspect-ratio: 365 / 400;
+  }
+
+  .carte-produit-nom,
+  .carte-produit-prix {
+    font-size: var(--fs-body);
+    padding: 0 10px;
+  }
+
+  .carte-produit-prix {
+    color: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ==========================================================================
+   4. Vidéos : fenêtre modale et message de remplacement
+   ========================================================================== */
+
+.modal-video .modal-content {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--c-encre);
+  color: var(--c-blanc);
+}
+
+.modal-video .modal-header {
+  border-bottom: 0;
+}
+
+.modal-video .btn-close {
+  filter: invert(1);
+}
+
+.modal-video video {
+  object-fit: cover;
+  background-color: var(--c-noir);
+}
+
+/* Affiché par video.js quand le fichier vidéo est introuvable */
+.video-erreur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  text-transform: uppercase;
+  color: var(--c-blanc);
+  background-color: var(--c-encre);
 }
