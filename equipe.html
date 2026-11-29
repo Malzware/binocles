@@ -86,7 +86,89 @@
   </header>
 
   <main id="contenu">
-    <!-- Contenu : Page équipe -->
+
+    <!-- ==================================================================
+         EN-TÊTE DE PAGE
+         ================================================================== -->
+    <section class="entete-page gouttiere" aria-labelledby="equipe-titre">
+      <p class="t-surtitre">L’équipe</p>
+      <h1 id="equipe-titre" class="t-title">Quatre regards, une même exigence</h1>
+      <p class="t-body-l entete-page-intro">Opticien, ophtalmologiste, créatif : chez Binocles, chacun apporte son expertise pour que vous trouviez la monture qui vous ressemble et la vue qui vous convient.</p>
+    </section>
+
+    <!-- ==================================================================
+         MEMBRES — composant « Carte membre »
+         Desktop : au survol (ou au toucher), la photo laisse place à la bio.
+         Mobile : photo à gauche, bio affichée sous le nom.
+         Photos : remplacer le bloc .membre-photo-attente par
+         <img src="assets/img/equipe/prenom-nom.jpg" alt="Prénom Nom">
+         ================================================================== -->
+    <section class="membres gouttiere" aria-label="Membres de l’équipe">
+
+      <article class="carte-membre" tabindex="0" aria-describedby="bio-victor">
+        <div class="membre-visuel">
+          <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
+          <p class="membre-bio-survol t-lead" aria-hidden="true">Passionné de design et de lunetterie, Victor a fondé Binocles pour réunir à Metz des montures pointues et un vrai service de santé visuelle.</p>
+        </div>
+        <div class="membre-infos">
+          <h2 class="t-h2">Victor Briaux</h2>
+          <p class="membre-role t-muted">Directeur &amp; fondateur</p>
+          <p class="membre-bio" id="bio-victor">Passionné de design et de lunetterie, Victor a fondé Binocles pour réunir à Metz des montures pointues et un vrai service de santé visuelle.</p>
+        </div>
+      </article>
+
+      <article class="carte-membre" tabindex="0" aria-describedby="bio-enzo">
+        <div class="membre-visuel">
+          <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
+          <p class="membre-bio-survol t-lead" aria-hidden="true">Enzo vous conseille sur le choix de vos verres et de votre monture, puis réalise l’ajustement en boutique.</p>
+        </div>
+        <div class="membre-infos">
+          <h2 class="t-h2">Enzo Mauricio</h2>
+          <p class="membre-role t-muted">Opticien-lunetier</p>
+          <p class="membre-bio" id="bio-enzo">Enzo vous conseille sur le choix de vos verres et de votre monture, puis réalise l’ajustement en boutique.</p>
+        </div>
+      </article>
+
+      <article class="carte-membre" tabindex="0" aria-describedby="bio-quentin">
+        <div class="membre-visuel">
+          <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
+          <p class="membre-bio-survol t-lead" aria-hidden="true">Quentin assure les examens de vue et les dépistages. Il veille à ce que chaque patient reparte avec un diagnostic clair.</p>
+        </div>
+        <div class="membre-infos">
+          <h2 class="t-h2">Quentin Chudeau</h2>
+          <p class="membre-role t-muted">Ophtalmologiste</p>
+          <p class="membre-bio" id="bio-quentin">Quentin assure les examens de vue et les dépistages. Il veille à ce que chaque patient reparte avec un diagnostic clair.</p>
+        </div>
+      </article>
+
+      <article class="carte-membre" tabindex="0" aria-describedby="bio-george">
+        <div class="membre-visuel">
+          <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
+          <p class="membre-bio-survol t-lead" aria-hidden="true">George imagine l’identité de Binocles, des vitrines au site web, et sélectionne les collections de la boutique.</p>
+        </div>
+        <div class="membre-infos">
+          <h2 class="t-h2">George Kitoka Mokemba</h2>
+          <p class="membre-role t-muted">Directeur artistique</p>
+          <p class="membre-bio" id="bio-george">George imagine l’identité de Binocles, des vitrines au site web, et sélectionne les collections de la boutique.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==================================================================
+         NOTRE HISTOIRE — photo + texte
+         ================================================================== -->
+    <section class="histoire gouttiere" aria-labelledby="histoire-titre">
+      <img class="histoire-photo" src="assets/img/equipe/boutique.jpg" alt="Monture AMARU posée sur fond clair, sélection de la boutique Binocles" width="1200" height="1800" loading="lazy">
+      <div class="histoire-texte">
+        <p class="t-surtitre">Notre histoire</p>
+        <h2 id="histoire-titre" class="t-title">Binocles, opticien indépendant à Metz</h2>
+        <p class="t-body-l">Ouverte en 2019 au cœur de Metz, la boutique Binocles est née d’une idée simple : choisir ses lunettes doit être un plaisir, et prendre soin de ses yeux ne devrait jamais être compliqué.</p>
+        <p class="t-body-l d-none d-lg-block">Nous sélectionnons des créateurs indépendants, travaillons avec des verres de qualité et accueillons notre cabinet d’ophtalmologie sous le même toit.</p>
+        <a class="t-h2 lien-souligne" href="contact.html">Nous rendre visite</a>
+      </div>
+    </section>
+
   </main>
 
   <!-- ====================================================================
@@ -147,5 +229,6 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/equipe.js"></script>
 </body>
 </html>
