@@ -595,3 +595,176 @@
     font-size: var(--fs-body);
   }
 }
+
+/* ==========================================================================
+   4. Ophtalmologie (ophtalmologie.html)
+   ========================================================================== */
+
+/* ----- Hero : photo plein cadre, texte en bas à gauche ----- */
+.hero-page {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 480px;
+  padding-bottom: 16px;
+  overflow: hidden;
+}
+
+.hero-page-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-page-texte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Prestations ----- */
+.prestations {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prestations-cartes {
+  display: grid;
+  gap: 16px;
+}
+
+.carte-prestation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+  background-color: var(--c-gris-fond);
+}
+
+.carte-prestation-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-gris-trait);
+  font-size: var(--fs-caption);
+}
+
+/* Bandeau Sécurité sociale (mobile) */
+.bandeau-secu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background-color: var(--c-encre);
+  color: var(--c-blanc);
+}
+
+/* ----- Vidéo : affiche assombrie + bouton lecture centré ----- */
+.section-video {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 48px;
+}
+
+.lecteur-video {
+  background-color: var(--c-encre);
+  overflow: hidden;
+}
+
+.lecteur-video-bouton {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lecteur-video-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65); /* voile noir à 35 % de la maquette */
+}
+
+.lecteur-video-icone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  transition: transform var(--transition);
+}
+
+.lecteur-video-bouton:hover .lecteur-video-icone {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.lecteur-video-media {
+  object-fit: cover;
+}
+
+/* ----- Prise de rendez-vous ----- */
+.rendez-vous-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.horaires {
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+}
+
+.rendez-vous .formulaire {
+  margin-top: 8px;
+}
+
+@media (min-width: 992px) {
+  .hero-page {
+    height: 760px;
+    padding-bottom: 10px;
+  }
+
+  .prestations-cartes {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .prestations {
+    gap: 24px;
+  }
+
+  .carte-prestation {
+    gap: 24px;
+    padding: 40px;
+  }
+
+  .carte-prestation-bas {
+    font-size: var(--fs-body);
+  }
+
+  .section-video {
+    gap: 24px;
+    padding-top: 120px;
+  }
+
+  .lecteur-video-icone {
+    width: 96px;
+    height: 96px;
+  }
+
+  .rendez-vous {
+    padding-top: 61px;
+  }
+
+  .rendez-vous .formulaire {
+    margin-top: 0;
+  }
+}
