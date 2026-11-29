@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Binocles — Variables (design tokens)
+   Valeurs reprises de la maquette Figma : couleurs, polices, tailles, espacements.
+   Toutes les autres feuilles de style utilisent ces variables.
+   ========================================================================== */
+
+:root {
+  /* ----- Couleurs (pas de bleu ni de doré : charte noir / blanc / gris) ----- */
+  --c-noir: #000000;
+  --c-encre: #1a1a1a;          /* fonds sombres, boutons, badges */
+  --c-blanc: #ffffff;
+  --c-gris-texte: #737373;     /* textes secondaires, sur-titres */
+  --c-gris-trait: #d9d9d9;     /* séparateurs, bordures */
+  --c-gris-fond: #f4f4f4;      /* footer, cartes, blocs */
+  --c-gris-photo: #f2f2f2;     /* fond des photos produit */
+  --c-voile: rgba(0, 0, 0, 0.5); /* fond assombri des fenêtres */
+
+  /* ----- Polices ----- */
+  --font-titre: "Iosevka Charon", "Arial Narrow", sans-serif;
+  --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ----- Échelle typographique (styles de texte Figma) -----
+     Les valeurs mobiles sont les valeurs par défaut (approche mobile first),
+     elles sont agrandies à partir de 992 px plus bas. */
+  --fs-title: 24px;   /* Title : 32 px desktop, 24 px mobile */
+  --fs-h2: 24px;      /* H2 */
+  --fs-h3: 16px;      /* H3 : sur-titres et libellés, en majuscules */
+  --fs-body-l: 16px;  /* Body L : 20 px desktop */
+  --fs-body: 16px;    /* Body */
+  --fs-caption: 14px; /* Caption */
+  --fs-lead: 20px;    /* Lead : bio de l'équipe au survol, 24 px desktop */
+  --lh-texte: 1.25;
+
+  /* ----- Mise en page ----- */
+  --gouttiere: 16px;        /* marge latérale des pages */
+  --nav-hauteur: 56px;      /* hauteur de la barre de navigation fixe */
+  --section-espace: 48px;   /* espace vertical entre deux sections */
+
+  /* ----- Animations ----- */
+  --transition: 0.2s ease;
+}
+
+/* Desktop (breakpoint « lg » de Bootstrap) */
+@media (min-width: 992px) {
+  :root {
+    --fs-title: 32px;
+    --fs-body-l: 20px;
+    --fs-lead: 24px;
+    --gouttiere: 10px;
+    --nav-hauteur: 61px;
+    --section-espace: 120px;
+  }
+}
