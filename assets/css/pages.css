@@ -934,3 +934,111 @@
     padding: 40px;
   }
 }
+
+/* ==========================================================================
+   6. Contact (contact.html)
+   Grille : l'ordre des blocs change entre mobile et desktop.
+   ========================================================================== */
+
+.contact {
+  display: grid;
+  grid-template-areas:
+    "coordonnees"
+    "carte"
+    "formulaire";
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+.coordonnees        { grid-area: coordonnees; }
+.carte-acces        { grid-area: carte; }
+.contact-formulaire { grid-area: formulaire; }
+
+/* ----- Coordonnées ----- */
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.coordonnees-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-style: normal;
+}
+
+.coordonnees-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.coordonnees-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ----- Carte Google Maps ----- */
+/* Sur mobile, l'en-tête de la carte est masqué (maquette) : pas d'espace */
+.carte-acces {
+  display: flex;
+  flex-direction: column;
+}
+
+.carte-acces-cadre {
+  height: 260px;
+  background-color: var(--c-gris-fond);
+}
+
+.carte-acces-cadre iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1); /* carte en noir et blanc, fidèle à la charte */
+}
+
+.contact-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ----- Contact desktop ----- */
+@media (min-width: 992px) {
+  .contact {
+    grid-template-columns: 681fr 801fr;
+    grid-template-areas:
+      "formulaire coordonnees"
+      "carte      carte";
+    gap: 120px 10px;
+    padding-bottom: 120px;
+  }
+
+  .coordonnees {
+    gap: 40px;
+    padding-left: 120px;
+  }
+
+  .coordonnees-bloc {
+    gap: 8px;
+  }
+
+  .coordonnees-ligne {
+    flex-direction: row;
+    gap: 64px;
+  }
+
+  .carte-acces {
+    gap: 24px;
+  }
+
+  .carte-acces-cadre {
+    height: 560px;
+  }
+}
