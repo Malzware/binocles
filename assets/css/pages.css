@@ -1042,3 +1042,23 @@
     height: 560px;
   }
 }
+
+/* ==========================================================================
+   7. Informations légales (mentions-legales.html)
+   ========================================================================== */
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 760px;
+  padding-bottom: var(--section-espace);
+}
+
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* l'ancre (#livraison…) ne passe pas sous la barre fixe */
+  scroll-margin-top: calc(var(--nav-hauteur) + 16px);
+}
