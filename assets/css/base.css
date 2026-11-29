@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Binocles — Base
+   Surcharges globales de Bootstrap, typographie, liens et boutons.
+   Chargée après bootstrap.min.css et variables.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Document
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  /* Les ancres (#rendez-vous…) ne passent pas sous la barre de navigation fixe */
+  scroll-padding-top: var(--nav-hauteur);
+}
+
+body {
+  font-family: var(--font-texte);
+  font-size: var(--fs-body);
+  line-height: var(--lh-texte);
+  color: var(--c-noir);
+  background-color: var(--c-blanc);
+  /* Réserve la place de la barre de navigation fixe */
+  padding-top: var(--nav-hauteur);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Marges latérales communes à toutes les sections */
+.gouttiere {
+  padding-left: var(--gouttiere);
+  padding-right: var(--gouttiere);
+}
+
+/* --------------------------------------------------------------------------
+   2. Typographie : une classe par style de texte Figma
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4,
+.t-title, .t-h2, .t-h3 {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.t-title { font-size: var(--fs-title); }
+.t-h2    { font-size: var(--fs-h2); }
+.t-h3    { font-size: var(--fs-h3); }
+
+/* Sur-titre gris au-dessus des titres de section (« Le cabinet », « Contact »…) */
+.t-surtitre {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  text-transform: uppercase;
+  color: var(--c-gris-texte);
+  margin: 0;
+}
+
+.t-body-l  { font-size: var(--fs-body-l); }
+.t-body    { font-size: var(--fs-body); }
+.t-caption { font-size: var(--fs-caption); }
+.t-lead    { font-size: var(--fs-lead); line-height: 1.3; }
+.t-muted   { color: var(--c-gris-texte); }
+
+p { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   3. Liens
+   Retour visuel au survol et à l'appui : opacité 50 % (composant « Lien »).
+   -------------------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+a:hover,
+a:active,
+.lien:hover,
+.lien:active {
+  color: inherit;
+  opacity: 0.5;
+}
+
+/* Lien souligné (« Tout voir », « Réserver en boutique »…) */
+.lien-souligne {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bouton qui a l'apparence d'un lien texte */
+.lien {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+/* --------------------------------------------------------------------------
+   4. Bouton principal (composant « Bouton »)
+   Par défaut : fond noir, texte blanc.
+   Survol / appui : fond blanc, texte et contour noirs.
+   -------------------------------------------------------------------------- */
+
+.btn-binocles {
+  --bs-btn-padding-x: 24px;
+  --bs-btn-padding-y: 16px;
+  --bs-btn-font-family: var(--font-texte);
+  --bs-btn-font-size: var(--fs-body);
+  --bs-btn-color: var(--c-blanc);
+  --bs-btn-bg: var(--c-encre);
+  --bs-btn-border-color: var(--c-encre);
+  --bs-btn-hover-color: var(--c-encre);
+  --bs-btn-hover-bg: var(--c-blanc);
+  --bs-btn-hover-border-color: var(--c-encre);
+  --bs-btn-active-color: var(--c-encre);
+  --bs-btn-active-bg: var(--c-blanc);
+  --bs-btn-active-border-color: var(--c-encre);
+  --bs-btn-focus-shadow-rgb: 26, 26, 26;
+  --bs-btn-border-radius: 0;
+  text-transform: uppercase;
+  min-height: 52px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Accessibilité : contour de focus visible au clavier
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--c-encre);
+  outline-offset: 2px;
+}
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
