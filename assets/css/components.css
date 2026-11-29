@@ -541,6 +541,26 @@
   gap: 16px;
 }
 
+/* En-tête des pages Équipe et Contact : sur-titre, titre, introduction */
+.entete-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 40px;
+  padding-bottom: 32px;
+}
+
+.entete-page-intro {
+  max-width: 740px;
+}
+
+@media (min-width: 992px) {
+  .entete-page {
+    padding-top: 120px;
+    padding-bottom: 64px;
+  }
+}
+
 /* Deux colonnes égales sur desktop (titre | texte), empilées sur mobile */
 .deux-colonnes {
   display: flex;

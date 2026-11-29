@@ -768,3 +768,169 @@
     margin-top: 0;
   }
 }
+
+/* ==========================================================================
+   5. Équipe (equipe.html)
+   ========================================================================== */
+
+/* ----- Cartes membres : horizontales sur mobile ----- */
+.membres {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+.carte-membre {
+  display: flex;
+  gap: 16px;
+}
+
+.membre-visuel {
+  position: relative;
+  flex: 0 0 130px;
+  height: 174px;
+  overflow: hidden;
+}
+
+.membre-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cadre gris en attendant les photos de l'équipe */
+.membre-photo-attente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  background-color: var(--c-gris-trait);
+  color: var(--c-gris-texte);
+  font-size: var(--fs-caption);
+}
+
+/* Bio en grand sur fond noir : uniquement sur desktop (voir plus bas) */
+.membre-bio-survol {
+  display: none;
+}
+
+.membre-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.membre-role,
+.membre-bio {
+  font-size: var(--fs-caption);
+}
+
+/* ----- Notre histoire ----- */
+.histoire {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 48px;
+}
+
+.histoire-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.histoire-texte {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 24px 20px;
+  background-color: var(--c-gris-fond);
+}
+
+/* ----- Équipe desktop ----- */
+@media (min-width: 992px) {
+  .membres {
+    flex-direction: row;
+    gap: 10px;
+    padding-bottom: 120px;
+  }
+
+  .carte-membre {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .membre-visuel {
+    flex: 0 0 auto;
+    height: 490px;
+  }
+
+  /* La bio est posée sur la photo, invisible jusqu'au survol */
+  .membre-bio-survol {
+    display: flex;
+    align-items: flex-end;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 32px;
+    background-color: var(--c-encre);
+    color: var(--c-blanc);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  /* Survol à la souris, focus clavier ou appui tactile (classe ajoutée par equipe.js) */
+  .carte-membre:hover .membre-bio-survol,
+  .carte-membre:focus-visible .membre-bio-survol,
+  .carte-membre.est-retournee .membre-bio-survol {
+    opacity: 1;
+  }
+
+  .carte-membre:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .membre-infos {
+    gap: 4px;
+    padding-top: 8px;
+  }
+
+  .membre-role {
+    font-size: var(--fs-body);
+  }
+
+  /* La bio sous le nom n'est utile que sur mobile */
+  .membre-bio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .histoire {
+    flex-direction: row;
+    gap: 10px;
+    padding-bottom: 120px;
+  }
+
+  .histoire-photo,
+  .histoire-texte {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .histoire-photo {
+    height: 820px;
+  }
+
+  .histoire-texte {
+    gap: 24px;
+    padding: 40px;
+  }
+}
