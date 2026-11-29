@@ -166,3 +166,146 @@
     padding-bottom: 0;
   }
 }
+
+/* ==========================================================================
+   2. Lunettes — liste des montures (lunettes.html)
+   ========================================================================== */
+
+.catalogue {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.catalogue-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.catalogue-outils {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ----- Filtres : pastilles bordées sur mobile, la pastille active est noire ----- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtre {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid var(--c-noir);
+  background-color: var(--c-blanc);
+  color: var(--c-noir);
+  transition: background-color var(--transition), color var(--transition), opacity var(--transition);
+}
+
+.filtre:hover {
+  background-color: var(--c-gris-fond);
+}
+
+.filtre[aria-pressed="true"] {
+  background-color: var(--c-encre);
+  border-color: var(--c-encre);
+  color: var(--c-blanc);
+}
+
+/* ----- Compteur et tri ----- */
+.catalogue-tri {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tri {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* Liste déroulante native, habillée comme un texte suivi d'un chevron */
+.tri select {
+  appearance: none;
+  border: 0;
+  background: transparent url("../img/icons/chevron.svg") right center / 14px no-repeat;
+  padding: 0 20px 0 0;
+  field-sizing: content; /* largeur ajustée à l'option choisie (navigateurs récents) */
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tri select:hover {
+  opacity: 0.5;
+}
+
+.catalogue-vide {
+  padding: 48px 0;
+}
+
+.voir-plus {
+  margin-top: 16px;
+}
+
+/* ----- Lunettes desktop : titre à gauche, filtres et tri à droite ----- */
+@media (min-width: 992px) {
+  .catalogue {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .catalogue-entete {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+  }
+
+  .catalogue-outils {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .filtres {
+    gap: 24px;
+  }
+
+  /* Sur desktop, les filtres sont de simples liens texte, l'actif souligné */
+  .filtre,
+  .filtre[aria-pressed="true"],
+  .filtre:hover {
+    font-size: var(--fs-h2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-noir);
+  }
+
+  .filtre:hover {
+    opacity: 0.5;
+  }
+
+  .filtre[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Le nombre de montures n'apparaît pas dans la maquette desktop */
+  .catalogue-compteur {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}

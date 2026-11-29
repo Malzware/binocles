@@ -134,6 +134,27 @@ a:active,
   min-height: 52px;
 }
 
+/* Bouton secondaire à contour (« Voir plus de montures »).
+   Survol / appui : fond noir, texte blanc (inverse du bouton principal). */
+.btn-contour {
+  --bs-btn-padding-x: 24px;
+  --bs-btn-padding-y: 16px;
+  --bs-btn-font-family: var(--font-texte);
+  --bs-btn-font-size: var(--fs-body);
+  --bs-btn-color: var(--c-noir);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--c-noir);
+  --bs-btn-hover-color: var(--c-blanc);
+  --bs-btn-hover-bg: var(--c-encre);
+  --bs-btn-hover-border-color: var(--c-encre);
+  --bs-btn-active-color: var(--c-blanc);
+  --bs-btn-active-bg: var(--c-encre);
+  --bs-btn-active-border-color: var(--c-encre);
+  --bs-btn-border-radius: 0;
+  text-transform: uppercase;
+  min-height: 52px;
+}
+
 /* --------------------------------------------------------------------------
    5. Accessibilité : contour de focus visible au clavier
    -------------------------------------------------------------------------- */
