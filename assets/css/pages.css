@@ -309,3 +309,289 @@
     clip: rect(0 0 0 0);
   }
 }
+
+/* ==========================================================================
+   3. Fiche produit (produit.html)
+   ========================================================================== */
+
+/* ----- Galerie (carrousel) : pleine largeur sur mobile, moitié gauche sur desktop ----- */
+.galerie {
+  background-color: var(--c-gris-photo);
+}
+
+.galerie .carousel-item {
+  aspect-ratio: 390 / 488;
+}
+
+.galerie-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Points indicateurs : petits ronds gris, le point actif est noir */
+.galerie-points {
+  margin-bottom: 16px;
+  gap: 6px;
+}
+
+.galerie-points [data-bs-target] {
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--c-gris-texte);
+  opacity: 0.4;
+}
+
+.galerie-points .active {
+  background-color: var(--c-noir);
+  opacity: 1;
+}
+
+/* Flèches : discrètes, visibles au survol de la galerie sur desktop */
+.galerie-fleche {
+  width: 56px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.galerie:hover .galerie-fleche,
+.galerie-fleche:focus-visible {
+  opacity: 1;
+}
+
+.galerie-fleche-icone {
+  width: 24px;
+  height: 24px;
+  background: url("../img/icons/chevron.svg") center / 16px no-repeat;
+  transform: rotate(-90deg);
+}
+
+.galerie-fleche-icone-prev {
+  transform: rotate(90deg);
+}
+
+.galerie-unique .galerie-fleche,
+.galerie-unique .galerie-points {
+  display: none;
+}
+
+/* ----- Informations ----- */
+.fiche-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 16px;
+}
+
+.fiche-basique {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mobile : nom et prix sur la même ligne */
+.fiche-nom-prix {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+/* ----- Coloris : pastilles rondes bicolores ----- */
+.coloris {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.coloris legend {
+  float: left; /* place la légende sur la même ligne que les pastilles */
+  width: auto;
+  margin: 0;
+  font-size: var(--fs-body-l);
+}
+
+.coloris-liste {
+  display: flex;
+  gap: 10px;
+}
+
+.coloris-pastille {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--couleur-1) 50%, var(--couleur-2) 50%);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.coloris-pastille:hover {
+  transform: scale(1.15);
+}
+
+/* Pastille sélectionnée : anneau noir */
+.coloris-input:checked + .coloris-pastille {
+  box-shadow: 0 0 0 2px var(--c-blanc), 0 0 0 3px var(--c-noir);
+}
+
+.coloris-input:focus-visible + .coloris-pastille {
+  outline: 2px solid var(--c-encre);
+  outline-offset: 4px;
+}
+
+.fiche-reserver {
+  align-self: center;
+}
+
+/* ----- Accordéon des détails : « + » fermé, « – » ouvert ----- */
+.fiche-details {
+  --bs-accordion-border-color: var(--c-gris-trait);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--c-noir);
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 17px;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+}
+
+.fiche-details .accordion-button {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--c-noir);
+}
+
+.fiche-details .accordion-button:hover {
+  opacity: 0.5;
+}
+
+.fiche-details .accordion-button::after {
+  content: "+";
+  background: none;
+  width: auto;
+  height: auto;
+  font-family: var(--font-texte);
+  font-size: 20px;
+  font-weight: 400;
+  transform: none;
+}
+
+.fiche-details .accordion-button:not(.collapsed)::after {
+  content: "–";
+  transform: none;
+}
+
+.fiche-details .accordion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+/* ----- Les + Binocles ----- */
+.avantages {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 33px;
+  padding-bottom: 40px;
+}
+
+.avantages-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.avantages-liste li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avantages-liste p {
+  font-size: var(--fs-caption);
+}
+
+/* ----- Notification « ajouté au panier » ----- */
+.toast-binocles {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--c-encre);
+  color: var(--c-blanc);
+}
+
+.toast-binocles .toast-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ----- Fiche produit desktop ----- */
+@media (min-width: 992px) {
+  .fiche {
+    display: grid;
+    grid-template-columns: 740fr 762fr;
+    align-items: start;
+    padding-top: 10px;
+  }
+
+  .galerie .carousel-item {
+    aspect-ratio: 740 / 911;
+  }
+
+  .fiche-infos {
+    gap: 40px;
+    padding: 0 var(--gouttiere) 0 20px;
+  }
+
+  .fiche-basique {
+    gap: 20px;
+  }
+
+  /* Desktop : nom et prix l'un sous l'autre, en grand */
+  .fiche-nom-prix {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .coloris-pastille {
+    width: 27px;
+    height: 27px;
+  }
+
+  .fiche-details .accordion-item {
+    border-bottom: 0;
+  }
+
+  .fiche-details .accordion-body {
+    padding-bottom: 40px;
+  }
+
+  .avantages {
+    margin-top: 10px;
+    border-top: 1px solid var(--c-gris-trait);
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .avantages-liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .avantages-liste p {
+    font-size: var(--fs-body);
+  }
+}

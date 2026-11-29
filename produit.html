@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body data-page="produit">
+<body data-page="lunettes">
 
   <!-- ====================================================================
        EN-TÊTE — barre de navigation commune à toutes les pages
@@ -86,8 +86,120 @@
   </header>
 
   <main id="contenu">
-    <!-- Contenu : Fiche produit -->
+
+    <!-- ==================================================================
+         FICHE PRODUIT — galerie à gauche, informations à droite (desktop)
+         Les textes et photos sont remplis par assets/js/produit.js
+         à partir de l'identifiant dans l'URL : produit.html?id=amaru-c541
+         ================================================================== -->
+    <section class="fiche" aria-labelledby="fiche-nom">
+
+      <!-- Galerie photo : carrousel Bootstrap (glisser, points, flèches) -->
+      <div id="galerie-produit" class="carousel slide galerie" data-bs-touch="true" data-bs-interval="false">
+        <div class="carousel-indicators galerie-points"></div>
+        <div class="carousel-inner"></div>
+        <button class="carousel-control-prev galerie-fleche" type="button" data-bs-target="#galerie-produit" data-bs-slide="prev">
+          <span class="galerie-fleche-icone galerie-fleche-icone-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Photo précédente</span>
+        </button>
+        <button class="carousel-control-next galerie-fleche" type="button" data-bs-target="#galerie-produit" data-bs-slide="next">
+          <span class="galerie-fleche-icone" aria-hidden="true"></span>
+          <span class="visually-hidden">Photo suivante</span>
+        </button>
+      </div>
+
+      <div class="fiche-infos gouttiere">
+        <div class="fiche-basique">
+          <div class="fiche-nom-prix">
+            <h1 id="fiche-nom" class="t-title" data-produit="nom">AMARU - C541</h1>
+            <p class="t-title" data-produit="prix">575 €</p>
+          </div>
+
+          <p class="t-body-l" data-produit="description"></p>
+
+          <!-- Choix du coloris : boutons radio habillés en pastilles -->
+          <fieldset class="coloris">
+            <legend class="t-body-l">Choix du coloris : <span class="visually-hidden" data-produit="coloris-nom"></span></legend>
+            <div class="coloris-liste"></div>
+          </fieldset>
+
+          <button type="button" class="btn btn-binocles w-100" id="ajouter-panier">Ajouter au panier</button>
+          <a class="lien-souligne fiche-reserver" href="contact.html" data-produit="lien-reserver">Réserver en boutique</a>
+        </div>
+
+        <!-- Détails : accordéon Bootstrap, premier volet ouvert -->
+        <div class="accordion accordion-flush fiche-details" id="details-produit">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button t-h2" type="button" data-bs-toggle="collapse" data-bs-target="#detail-materiaux" aria-expanded="true" aria-controls="detail-materiaux">Matériaux</button>
+            </h2>
+            <div id="detail-materiaux" class="accordion-collapse collapse show">
+              <div class="accordion-body t-caption">
+                <p data-produit="materiaux"></p>
+                <p>Comprend un étui de transport, une boîte extérieure et un chiffon de nettoyage.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button t-h2 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-taille" aria-expanded="false" aria-controls="detail-taille">Taille et coupe</button>
+            </h2>
+            <div id="detail-taille" class="accordion-collapse collapse">
+              <div class="accordion-body t-caption">
+                <p data-produit="taille"></p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button t-h2 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-expedition" aria-expanded="false" aria-controls="detail-expedition">Expédition et retour</button>
+            </h2>
+            <div id="detail-expedition" class="accordion-collapse collapse">
+              <div class="accordion-body t-caption">
+                <p>Nous offrons l'envoi en express sur toutes les commandes. Les retours et échanges se font jusqu'à 14 jours après la validation de votre commande et doivent être préalablement approuvés par notre service client.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         AVANTAGES — « Les + Binocles »
+         ================================================================== -->
+    <section class="avantages gouttiere" aria-labelledby="avantages-titre">
+      <h2 id="avantages-titre" class="t-h2">Les + Binocles</h2>
+      <ul class="avantages-liste">
+        <li>
+          <h3 class="t-h3">Livraison express offerte</h3>
+          <p class="t-muted">Expédition sous 24 h, livraison en 48 h partout en France.</p>
+        </li>
+        <li>
+          <h3 class="t-h3">Retours gratuits 30 jours</h3>
+          <p class="t-muted">Changez d’avis : le retour est pris en charge par nos soins.</p>
+        </li>
+        <li>
+          <h3 class="t-h3">Garantie 2 ans</h3>
+          <p class="t-muted">Monture garantie contre tout défaut de fabrication.</p>
+        </li>
+        <li>
+          <h3 class="t-h3">Ajustement offert</h3>
+          <p class="t-muted">Réglage et nettoyage gratuits dans notre boutique de Metz.</p>
+        </li>
+      </ul>
+    </section>
+
   </main>
+
+  <!-- Notification « ajouté au panier » (Bootstrap Toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast-panier" class="toast toast-binocles" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3500">
+      <div class="toast-body">
+        <span><strong data-produit="toast-nom">AMARU - C541</strong> a été ajouté à votre panier.</span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
 
   <!-- ====================================================================
        PIED DE PAGE — commun à toutes les pages
@@ -147,5 +259,8 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/produits.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/produit.js"></script>
 </body>
 </html>
