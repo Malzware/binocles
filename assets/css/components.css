@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Binocles — Composants
+   Éléments réutilisés sur plusieurs pages. Chaque bloc correspond à un
+   composant de la maquette Figma.
+   Sommaire :
+     1. En-tête et navigation
+     2. Pied de page
+   ========================================================================== */
+
+/* ==========================================================================
+   1. En-tête et navigation (composants « NavBar » et « NavBar mobile »)
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--c-blanc);
+}
+
+.site-header .navbar {
+  height: var(--nav-hauteur);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Logo : 131 px de large sur mobile, 164 px sur desktop */
+.site-logo img {
+  width: 131px;
+  height: auto;
+}
+
+.navbar-brand {
+  margin: 0;
+  padding: 0;
+}
+
+/* Bouton burger */
+.navbar-toggler {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ----- Liens principaux (style commun mobile et desktop) ----- */
+.site-header .nav-link {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--c-noir);
+  transition: opacity var(--transition);
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:active {
+  color: var(--c-noir);
+  opacity: 0.5;
+}
+
+.site-header .nav-link:focus {
+  color: var(--c-noir);
+}
+
+/* Page en cours : lien souligné (classe ajoutée par main.js) */
+.site-header .nav-link.active {
+  color: var(--c-noir);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* ----- Menu mobile plein écran (offcanvas) ----- */
+.menu-principal.offcanvas {
+  --bs-offcanvas-width: 100%;
+  --bs-offcanvas-transition: transform 0.3s ease;
+  border: 0;
+}
+
+.menu-principal .offcanvas-header {
+  justify-content: space-between;
+  height: var(--nav-hauteur);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.menu-fermer {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.menu-principal .offcanvas-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px var(--gouttiere) 32px;
+}
+
+.menu-principal .nav-item {
+  border-bottom: 1px solid var(--c-gris-trait);
+}
+
+.menu-principal .nav-link {
+  font-size: var(--fs-h2);
+  padding: 20px 0;
+}
+
+/* Chevron du lien « Lunettes » : pivote quand le sous-menu est ouvert */
+.site-header .dropdown-toggle::after {
+  content: "";
+  border: 0;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  background: url("../img/icons/chevron.svg") center / contain no-repeat;
+  transition: transform var(--transition);
+}
+
+.menu-principal .dropdown-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header .dropdown-toggle.show::after {
+  transform: rotate(180deg);
+}
+
+/* Sous-menu Lunettes en version mobile : liste simple en retrait */
+.menu-principal .sous-menu {
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 20px 16px;
+  margin: 0;
+}
+
+.menu-principal .sous-menu .dropdown-item {
+  font-size: 20px;
+  padding: 6px 0;
+  background: none;
+  transition: opacity var(--transition);
+}
+
+.menu-principal .sous-menu .dropdown-item:hover,
+.menu-principal .sous-menu .dropdown-item:active {
+  color: var(--c-noir);
+  background: none;
+  opacity: 0.5;
+}
+
+.menu-bas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+}
+
+/* ----- Navigation desktop (à partir de 992 px) ----- */
+@media (min-width: 992px) {
+  .site-logo img {
+    width: 164px;
+  }
+
+  /* Le logo est centré dans la barre, indépendamment des deux groupes de liens */
+  .navbar-brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .menu-principal .offcanvas-body {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+  }
+
+  .menu-principal .nav-item {
+    border-bottom: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  /* 32 px sur grand écran, réduit jusqu'à 24 px pour laisser la place au logo */
+  .menu-principal .nav-link {
+    font-size: clamp(24px, 2.2vw, var(--fs-title));
+    padding: 10px 0;
+  }
+
+  /* Point de 6 px entre deux liens d'un même groupe */
+  .nav-groupe .nav-item + .nav-item::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: 0 10px;
+    border-radius: 50%;
+    background-color: var(--c-noir);
+  }
+
+  /* Pas de chevron sur desktop : le sous-menu s'ouvre au survol */
+  .site-header .dropdown-toggle::after {
+    display: none;
+  }
+
+  /* Sous-menu desktop : panneau blanc bordé sous le lien « Lunettes » */
+  .menu-principal .sous-menu {
+    top: 100%;
+    left: -10px;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--c-gris-trait);
+    min-width: 255px;
+  }
+
+  .menu-principal .sous-menu .dropdown-item {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    font-size: var(--fs-h2);
+    text-transform: uppercase;
+    padding: 6px 0;
+  }
+
+  .menu-bas {
+    display: none;
+  }
+}
+
+/* Ouverture du sous-menu au survol (souris uniquement) */
+@media (min-width: 992px) and (hover: hover) {
+  .site-header .dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   2. Pied de page (composants « Footer » et « Footer mobile »)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--c-gris-fond);
+  padding-top: 40px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-haut {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-logo img {
+  width: 164px;
+}
+
+/* ----- Newsletter : champ souligné + bouton texte ----- */
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.newsletter-champ {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--c-noir);
+  padding-bottom: 8px;
+}
+
+.newsletter-champ input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: var(--fs-body);
+  color: var(--c-noir);
+}
+
+.newsletter-champ input::placeholder {
+  color: var(--c-gris-texte);
+}
+
+.newsletter-champ input:focus {
+  outline: none;
+}
+
+.newsletter-champ:focus-within {
+  border-bottom-width: 2px;
+  padding-bottom: 7px;
+}
+
+.newsletter-message:empty {
+  display: none;
+}
+
+.newsletter-message.est-erreur {
+  color: #b00020;
+}
+
+/* ----- Colonnes de liens : 2 colonnes sur mobile, « Légal » en dessous ----- */
+.footer-liens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 16px;
+}
+
+.footer-colonne-legal {
+  grid-column: 1 / -1;
+}
+
+.footer-colonne ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ----- Pied de page desktop ----- */
+@media (min-width: 992px) {
+  .site-footer {
+    padding-top: 48px;
+    padding-bottom: 16px;
+    gap: 80px;
+  }
+
+  .footer-haut {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Largeurs de la maquette (320 px / 440 px) en maximum : les blocs
+     rétrécissent sur les écrans entre 992 et 1440 px pour ne pas déborder */
+  .footer-logo {
+    flex: 0 1 320px;
+    margin-right: 24px;
+  }
+
+  .footer-logo img {
+    width: clamp(164px, 16vw, 246px);
+  }
+
+  .newsletter {
+    flex: 0 1 440px;
+    gap: 16px;
+  }
+
+  .footer-liens {
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(32px, 5vw, 96px);
+    margin-left: 32px;
+  }
+
+  .footer-colonne {
+    white-space: nowrap;
+  }
+
+  .footer-colonne ul {
+    margin-top: 16px;
+  }
+}
