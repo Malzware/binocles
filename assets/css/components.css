@@ -7,6 +7,10 @@
      2. Pied de page
      3. Carte produit et grille de produits
      4. Vidéos
+     5. Mises en page de section (en-tête, deux colonnes)
+     6. Badges et listes
+     7. Formulaires
+     8. Fenêtre de confirmation
    ========================================================================== */
 
 /* ==========================================================================
@@ -517,4 +521,292 @@
   text-transform: uppercase;
   color: var(--c-blanc);
   background-color: var(--c-encre);
+}
+
+/* ==========================================================================
+   5. Mises en page de section
+   ========================================================================== */
+
+/* Espace vertical standard (48 px mobile, 120 px desktop) */
+.section-espace {
+  padding-top: var(--section-espace);
+  padding-bottom: var(--section-espace);
+}
+
+/* En-tête de section : titre à gauche, texte secondaire à droite */
+.section-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Deux colonnes égales sur desktop (titre | texte), empilées sur mobile */
+.deux-colonnes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deux-colonnes-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deux-colonnes-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 992px) {
+  .deux-colonnes {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .deux-colonnes > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .deux-colonnes-texte {
+    gap: 24px;
+  }
+}
+
+/* ==========================================================================
+   6. Badges et listes
+   ========================================================================== */
+
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Badge à contour (« Sur rendez-vous ») */
+.badge-binocles {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 6px 11px;
+  border: 1px solid var(--c-noir);
+}
+
+/* Badge plein (« Remboursé par la Sécu ») */
+.badge-plein {
+  background-color: var(--c-encre);
+  border-color: var(--c-encre);
+  color: var(--c-blanc);
+}
+
+/* Liste précédée de tirets cadratins, comme dans la maquette */
+.liste-tirets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-caption);
+}
+
+.liste-tirets li::before {
+  content: "— ";
+}
+
+@media (min-width: 992px) {
+  .liste-tirets {
+    gap: 8px;
+    font-size: var(--fs-body);
+  }
+}
+
+/* ==========================================================================
+   7. Formulaires (rendez-vous, contact)
+   Champs soulignés sans cadre, libellés en majuscules (style H3).
+   ========================================================================== */
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.champ label {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  text-transform: uppercase;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--c-noir);
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0 0 10px;
+  font-family: var(--font-texte);
+  font-size: var(--fs-body);
+  color: var(--c-noir);
+  transition: border-color var(--transition);
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: var(--c-gris-texte);
+}
+
+/* Retour visuel : le trait s'épaissit au survol et pendant la saisie */
+.champ input:hover,
+.champ select:hover,
+.champ textarea:hover {
+  border-bottom-color: var(--c-gris-texte);
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--c-noir);
+  padding-bottom: 9px;
+}
+
+.champ select {
+  appearance: none;
+  background: url("../img/icons/chevron.svg") right 0 top 3px / 14px no-repeat;
+  padding-right: 24px;
+  cursor: pointer;
+}
+
+.champ textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+/* Deux champs côte à côte sur desktop */
+.champs-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Case à cocher carrée de 18 px */
+.champ-case {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.champ-case input {
+  appearance: none;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1px solid var(--c-noir);
+  background-color: var(--c-blanc);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.champ-case input:checked {
+  background: var(--c-encre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.champ-case label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.champ-case .champ-erreur {
+  flex-basis: 100%;
+}
+
+/* Messages d'erreur : affichés après une tentative d'envoi (was-validated) */
+.champ-erreur {
+  display: none;
+  font-size: var(--fs-caption);
+  color: #b00020;
+}
+
+.was-validated :invalid ~ .champ-erreur {
+  display: block;
+}
+
+.was-validated .champ :invalid,
+.was-validated .champ-case :invalid {
+  border-color: #b00020;
+}
+
+.formulaire .btn-binocles {
+  min-height: 56px;
+}
+
+@media (min-width: 992px) {
+  .formulaire {
+    gap: 32px;
+  }
+
+  .champs-ligne {
+    flex-direction: row;
+  }
+
+  .champs-ligne > .champ {
+    flex: 1 1 0;
+  }
+
+  .champ textarea {
+    min-height: 110px;
+  }
+}
+
+/* ==========================================================================
+   8. Fenêtre de confirmation (composant « Confirmation / Carte »)
+   ========================================================================== */
+
+.modale-confirmation {
+  --bs-backdrop-opacity: 0.5;
+}
+
+.modale-confirmation .modal-dialog {
+  max-width: 560px;
+  padding: 0 8px;
+}
+
+.modale-confirmation .modal-content {
+  border: 0;
+  border-radius: 0;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modale-confirmation .btn-binocles {
+  margin-top: 8px;
+}
+
+@media (min-width: 992px) {
+  .modale-confirmation .modal-content {
+    padding: 48px 40px;
+  }
 }
