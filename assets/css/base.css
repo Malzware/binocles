@@ -156,6 +156,32 @@ a:active,
 }
 
 /* --------------------------------------------------------------------------
+   Masquage visuel selon l'écran : le texte reste lu par les lecteurs d'écran
+   (titres absents d'une maquette mais utiles à la structure de la page).
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .masque-mobile {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .masque-desktop {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    5. Accessibilité : contour de focus visible au clavier
    -------------------------------------------------------------------------- */
 

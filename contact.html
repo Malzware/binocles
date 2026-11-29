@@ -86,8 +86,139 @@
   </header>
 
   <main id="contenu">
-    <!-- Contenu : Page contact -->
+
+    <!-- ==================================================================
+         EN-TÊTE DE PAGE
+         ================================================================== -->
+    <section class="entete-page gouttiere" aria-labelledby="contact-titre">
+      <p class="t-surtitre">Contact</p>
+      <h1 id="contact-titre" class="t-title">Une question ? Écrivez-nous ou passez nous voir</h1>
+      <p class="t-body-l entete-page-intro">
+        <span class="d-none d-lg-inline">Conseil sur une monture, suivi de commande ou rendez-vous au cabinet : notre</span><span class="d-lg-none">Notre</span>
+        équipe vous répond sous 24 h, du lundi au samedi.
+      </p>
+    </section>
+
+    <!-- ==================================================================
+         CONTACT — ordre mobile : coordonnées, carte, formulaire
+                   desktop : formulaire | coordonnées, puis carte
+         ================================================================== -->
+    <div class="contact gouttiere">
+
+      <!-- Coordonnées de la boutique -->
+      <section class="coordonnees" aria-label="Coordonnées de la boutique">
+        <address class="coordonnees-bloc">
+          <h2 class="t-surtitre">La boutique</h2>
+          <p class="t-body-l">Binocles<span class="d-lg-none"> —</span><br class="d-none d-lg-inline"> 12 rue Serpenoise<br>57000 Metz</p>
+        </address>
+
+        <div class="coordonnees-ligne">
+          <div class="coordonnees-bloc">
+            <h2 class="t-surtitre">Téléphone</h2>
+            <p class="t-body-l"><a href="tel:+33387123456">03 87 12 34 56</a></p>
+          </div>
+          <div class="coordonnees-bloc">
+            <h2 class="t-surtitre">Email</h2>
+            <p class="t-body-l"><a href="mailto:bonjour@binocles-metz.fr">bonjour@binocles-metz.fr</a></p>
+          </div>
+        </div>
+
+        <div class="coordonnees-bloc">
+          <h2 class="t-surtitre">Horaires<span class="d-none d-lg-inline"> de la boutique</span></h2>
+          <ul class="coordonnees-liste">
+            <li>Lundi : 14 h – 19 h</li>
+            <li>Mardi – samedi : 10 h – 19 h</li>
+            <li>Dimanche : fermé</li>
+          </ul>
+        </div>
+
+        <div class="coordonnees-bloc">
+          <h2 class="t-surtitre">Suivez-nous</h2>
+          <ul class="coordonnees-liste">
+            <li><a class="lien-souligne" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram — @binocles.metz</a></li>
+            <li><a class="lien-souligne" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook — Binocles Metz</a></li>
+            <li><a class="lien-souligne" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok — @binocles.metz</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Carte Google Maps -->
+      <section class="carte-acces" aria-labelledby="carte-titre">
+        <div class="section-entete">
+          <h2 id="carte-titre" class="t-h2 masque-mobile">Nous trouver</h2>
+          <a class="lien-souligne d-none d-lg-inline" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Serpenoise+57000+Metz" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+        <div class="carte-acces-cadre">
+          <iframe src="https://www.google.com/maps?q=12+rue+Serpenoise,+57000+Metz&amp;z=16&amp;output=embed" title="Plan d'accès à la boutique Binocles, 12 rue Serpenoise à Metz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- Formulaire de contact (formulaires.js) -->
+      <section class="contact-formulaire" aria-labelledby="formulaire-titre">
+        <h2 id="formulaire-titre" class="t-h2 masque-desktop">Écrivez-nous</h2>
+        <form class="formulaire" id="formulaire-contact" novalidate data-confirmation="#modale-message">
+          <div class="champ">
+            <label for="contact-nom">Nom et prénom</label>
+            <input type="text" id="contact-nom" name="nom" placeholder="Jean Dupont" autocomplete="name" required minlength="2">
+            <p class="champ-erreur">Indiquez votre nom et votre prénom.</p>
+          </div>
+
+          <div class="champs-ligne">
+            <div class="champ">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="jean.dupont@mail.fr" autocomplete="email" required>
+              <p class="champ-erreur">Saisissez une adresse email valide.</p>
+            </div>
+            <div class="champ d-none d-lg-flex">
+              <label for="contact-tel">Téléphone (facultatif)</label>
+              <input type="tel" id="contact-tel" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" pattern="^(\+33\s?|0)[1-9](\s?\d{2}){4}$">
+              <p class="champ-erreur">Saisissez un numéro français à 10 chiffres.</p>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="contact-sujet">Sujet</label>
+            <select id="contact-sujet" name="sujet" required>
+              <option value="monture">Question sur une monture</option>
+              <option value="reservation">Réservation en boutique</option>
+              <option value="commande">Suivi de commande</option>
+              <option value="cabinet">Rendez-vous au cabinet</option>
+              <option value="autre">Autre demande</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Votre message…" required minlength="10"></textarea>
+            <p class="champ-erreur">Écrivez votre message (10 caractères minimum).</p>
+          </div>
+
+          <div class="champ-case">
+            <input type="checkbox" id="contact-consentement" name="consentement" required>
+            <label for="contact-consentement">J’accepte que mes données soient utilisées pour traiter ma demande.</label>
+            <p class="champ-erreur">Votre accord est nécessaire pour envoyer le message.</p>
+          </div>
+
+          <button type="submit" class="btn btn-binocles w-100">Envoyer le message</button>
+        </form>
+      </section>
+
+    </div>
+
   </main>
+
+  <!-- Fenêtre de confirmation après l'envoi (composant « Confirmation / Carte ») -->
+  <div class="modal fade modale-confirmation" id="modale-message" tabindex="-1" aria-labelledby="modale-message-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <p class="t-surtitre">Message envoyé</p>
+        <h2 class="t-title" id="modale-message-titre">Merci, on vous répond vite</h2>
+        <p class="t-body-l">Votre message est bien parti. Notre équipe vous répond sous 24 h, du lundi au samedi.</p>
+        <a class="btn btn-binocles w-100" href="index.html">Retour à l’accueil</a>
+        <button type="button" class="lien lien-souligne" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ====================================================================
        PIED DE PAGE — commun à toutes les pages
@@ -147,5 +278,6 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/formulaires.js"></script>
 </body>
 </html>
