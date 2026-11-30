@@ -88,13 +88,16 @@
   <main id="contenu">
 
     <!-- ==================================================================
-         FICHE PRODUIT — galerie à gauche, informations à droite (desktop)
+         FICHE PRODUIT — mobile : carrousel puis informations
+                         desktop : photos empilées à gauche, informations
+                         fixées à droite pendant le défilement
          Les textes et photos sont remplis par assets/js/produit.js
          à partir de l'identifiant dans l'URL : produit.html?id=amaru-c541
          ================================================================== -->
     <section class="fiche" aria-labelledby="fiche-nom">
 
-      <!-- Galerie photo : carrousel Bootstrap (glisser, points, flèches) -->
+      <!-- Galerie photo : carrousel Bootstrap sur mobile (glisser, points),
+           photos les unes sous les autres sur desktop (pages.css) -->
       <div id="galerie-produit" class="carousel slide galerie" data-bs-touch="true" data-bs-interval="false">
         <div class="carousel-indicators galerie-points"></div>
         <div class="carousel-inner"></div>
@@ -111,15 +114,15 @@
       <div class="fiche-infos gouttiere">
         <div class="fiche-basique">
           <div class="fiche-nom-prix">
-            <h1 id="fiche-nom" class="t-title" data-produit="nom">AMARU - C541</h1>
-            <p class="t-title" data-produit="prix">575 €</p>
+            <h1 id="fiche-nom" class="t-lead" data-produit="nom">AMARU - C541</h1>
+            <p class="fiche-prix" data-produit="prix">575 €</p>
           </div>
 
-          <p class="t-body-l" data-produit="description"></p>
+          <p data-produit="description"></p>
 
           <!-- Choix du coloris : boutons radio habillés en pastilles -->
           <fieldset class="coloris">
-            <legend class="t-body-l">Choix du coloris : <span class="visually-hidden" data-produit="coloris-nom"></span></legend>
+            <legend>Choix du coloris : <span class="visually-hidden" data-produit="coloris-nom"></span></legend>
             <div class="coloris-liste"></div>
           </fieldset>
 
@@ -127,22 +130,23 @@
           <a class="lien-souligne fiche-reserver" href="contact.html" data-produit="lien-reserver">Réserver en boutique</a>
         </div>
 
-        <!-- Détails : accordéon Bootstrap, premier volet ouvert -->
+        <!-- Détails : accordéon Bootstrap. Mobile : premier volet ouvert.
+             Desktop : tous les volets ouverts (produit.js), comme la maquette. -->
         <div class="accordion accordion-flush fiche-details" id="details-produit">
           <div class="accordion-item">
             <h2 class="accordion-header">
-              <button class="accordion-button t-h2" type="button" data-bs-toggle="collapse" data-bs-target="#detail-materiaux" aria-expanded="true" aria-controls="detail-materiaux">Matériaux</button>
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#detail-materiaux" aria-expanded="true" aria-controls="detail-materiaux">Matériaux</button>
             </h2>
             <div id="detail-materiaux" class="accordion-collapse collapse show">
               <div class="accordion-body t-caption">
                 <p data-produit="materiaux"></p>
-                <p>Comprend un étui de transport, une boîte extérieure et un chiffon de nettoyage.</p>
+                <p>Coloris <span data-produit="coloris-code">541</span>. Comprend un étui de transport, une boîte extérieure et un chiffon de nettoyage.</p>
               </div>
             </div>
           </div>
           <div class="accordion-item">
             <h2 class="accordion-header">
-              <button class="accordion-button t-h2 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-taille" aria-expanded="false" aria-controls="detail-taille">Taille et coupe</button>
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-taille" aria-expanded="false" aria-controls="detail-taille">Taille et coupe</button>
             </h2>
             <div id="detail-taille" class="accordion-collapse collapse">
               <div class="accordion-body t-caption">
@@ -152,7 +156,7 @@
           </div>
           <div class="accordion-item">
             <h2 class="accordion-header">
-              <button class="accordion-button t-h2 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-expedition" aria-expanded="false" aria-controls="detail-expedition">Expédition et retour</button>
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#detail-expedition" aria-expanded="false" aria-controls="detail-expedition">Expédition et retour</button>
             </h2>
             <div id="detail-expedition" class="accordion-collapse collapse">
               <div class="accordion-body t-caption">
@@ -162,31 +166,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ==================================================================
-         AVANTAGES — « Les + Binocles »
-         ================================================================== -->
-    <section class="avantages gouttiere" aria-labelledby="avantages-titre">
-      <h2 id="avantages-titre" class="t-h2">Les + Binocles</h2>
-      <ul class="avantages-liste">
-        <li>
-          <h3 class="t-h3">Livraison express offerte</h3>
-          <p class="t-muted">Expédition sous 24 h, livraison en 48 h partout en France.</p>
-        </li>
-        <li>
-          <h3 class="t-h3">Retours gratuits 30 jours</h3>
-          <p class="t-muted">Changez d’avis : le retour est pris en charge par nos soins.</p>
-        </li>
-        <li>
-          <h3 class="t-h3">Garantie 2 ans</h3>
-          <p class="t-muted">Monture garantie contre tout défaut de fabrication.</p>
-        </li>
-        <li>
-          <h3 class="t-h3">Ajustement offert</h3>
-          <p class="t-muted">Réglage et nettoyage gratuits dans notre boutique de Metz.</p>
-        </li>
-      </ul>
     </section>
 
   </main>

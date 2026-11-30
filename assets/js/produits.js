@@ -13,6 +13,7 @@
      photo       photo de face (fond gris)
      photoSurvol photo de trois quarts, affichée au survol de la carte
      galerie     photos du carrousel de la fiche produit
+     galeriesColoris  photos propres à un coloris (ex. AMARU bordeaux)
      description texte de présentation de la fiche produit
      coloris     pastilles de couleur proposées sur la fiche produit
      materiaux, taille : contenu de l'accordéon de la fiche produit
@@ -59,17 +60,24 @@ var BINOCLES_PRODUITS = (function () {
         DOSSIER + "amaru-galerie-2.jpg",
         DOSSIER + "amaru-galerie-3.jpg"
       ],
+      galeriesColoris: {
+        C210: [
+          DOSSIER + "amaru-c210-galerie-1.jpg",
+          DOSSIER + "amaru-c210-galerie-2.jpg",
+          DOSSIER + "amaru-c210-galerie-3.jpg"
+        ]
+      },
       description: "Monture unisexe percée de forme rectangulaire avec un double point de perçage sur les bords extérieurs des verres. La monture est dotée de plaquettes de nez en titane et d'embouts de branches épais en acétate.",
       materiaux: "Le cadre métallique est en acier inoxydable argenté (3 µ). Les embouts de branches sont en acétate vert translucide. Les plaquettes sont argentées. Les verres sont en nylon gris dégradé (3,8 mm d'épaisseur) avec traitement antireflet (AR) sur la face intérieure.",
       taille: "Œil : 52 - Pont : 23 - Branche : 145. Monture unisexe percée de forme rectangulaire. Idéale pour les visages moyens à grands."
     }
   };
 
-  /* Coloris proposés sur la fiche produit (pastilles bicolores) */
+  /* Coloris proposés sur la fiche produit (pastilles bicolores de la
+     maquette : couleur du haut, couleur du bas) */
   var COLORIS = [
-    { code: "C541", nom: "Vert et rose", couleurs: ["#8fa58f", "#efcdc0"] },
-    { code: "C210", nom: "Écaille", couleurs: ["#6b4a2f", "#c79a6b"] },
-    { code: "C155", nom: "Miel", couleurs: ["#9b5b34", "#e3b48a"] }
+    { code: "C541", nom: "Vert et rose", couleurs: ["#edd0c3", "#8ba68b"] },
+    { code: "C210", nom: "Bordeaux", couleurs: ["#813f3f", "#ad6666"] }
   ];
 
   /* Les montures du catalogue (24 au total, comme dans la maquette) */
@@ -113,6 +121,7 @@ var BINOCLES_PRODUITS = (function () {
       photo: modele.photo,
       photoSurvol: modele.photoSurvol,
       galerie: modele.galerie || [modele.photo, modele.photoSurvol],
+      galeriesColoris: modele.galeriesColoris || {},
       description: modele.description,
       materiaux: modele.materiaux,
       taille: modele.taille,

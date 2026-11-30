@@ -213,13 +213,10 @@
    3. Fiche produit (produit.html)
    ========================================================================== */
 
-/* ----- Galerie (carrousel) : pleine largeur sur mobile, moitié gauche sur desktop ----- */
-.galerie {
-  background-color: var(--c-gris-photo);
-}
-
+/* ----- Galerie : carrousel sur mobile ----- */
 .galerie .carousel-item {
-  aspect-ratio: 390 / 488;
+  aspect-ratio: 390 / 460;
+  background-color: var(--c-gris-photo);
 }
 
 .galerie-image {
@@ -228,30 +225,31 @@
   object-fit: cover;
 }
 
-/* Points indicateurs : petits ronds gris, le point actif est noir */
+/* Points indicateurs sous la photo : gris, le point actif est noir */
 .galerie-points {
-  margin-bottom: 16px;
-  gap: 6px;
+  position: static;
+  margin: 12px 0 8px;
+  gap: 10px;
 }
 
 .galerie-points [data-bs-target] {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   margin: 0;
   border: 0;
   border-radius: 50%;
-  background-color: var(--c-gris-texte);
-  opacity: 0.4;
+  background-color: var(--c-gris-trait);
+  opacity: 1;
 }
 
 .galerie-points .active {
   background-color: var(--c-noir);
-  opacity: 1;
 }
 
-/* Flèches : discrètes, visibles au survol de la galerie sur desktop */
+/* Flèches : discrètes, visibles au survol (tablette avec souris) */
 .galerie-fleche {
   width: 56px;
+  bottom: 28px; /* ne recouvrent pas les points */
   opacity: 0;
   transition: opacity var(--transition);
 }
@@ -283,6 +281,7 @@
   flex-direction: column;
   gap: 32px;
   padding-top: 16px;
+  padding-bottom: 32px;
 }
 
 .fiche-basique {
@@ -295,8 +294,13 @@
 .fiche-nom-prix {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 16px;
+}
+
+.fiche-prix {
+  font-size: 20px;
+  white-space: nowrap;
 }
 
 /* ----- Coloris : pastilles rondes bicolores ----- */
@@ -313,7 +317,7 @@
   float: left; /* place la légende sur la même ligne que les pastilles */
   width: auto;
   margin: 0;
-  font-size: var(--fs-body-l);
+  font-size: var(--fs-body);
 }
 
 .coloris-liste {
@@ -321,11 +325,12 @@
   gap: 10px;
 }
 
+/* Moitié haute : couleur 1, moitié basse : couleur 2 */
 .coloris-pastille {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--couleur-1) 50%, var(--couleur-2) 50%);
+  background: linear-gradient(to bottom, var(--couleur-1) 50%, var(--couleur-2) 50%);
   cursor: pointer;
   transition: transform var(--transition), box-shadow var(--transition);
 }
@@ -348,22 +353,30 @@
   align-self: center;
 }
 
-/* ----- Accordéon des détails : « + » fermé, « – » ouvert ----- */
+/* ----- Accordéon des détails : titre en Inter + chevron ----- */
 .fiche-details {
   --bs-accordion-border-color: var(--c-gris-trait);
   --bs-accordion-btn-focus-box-shadow: none;
   --bs-accordion-active-bg: transparent;
   --bs-accordion-active-color: var(--c-noir);
   --bs-accordion-btn-padding-x: 0;
-  --bs-accordion-btn-padding-y: 17px;
+  --bs-accordion-btn-padding-y: 16px;
   --bs-accordion-body-padding-x: 0;
   --bs-accordion-body-padding-y: 0;
+  --bs-accordion-btn-icon-width: 14px;
+}
+
+/* Mobile : un trait gris au-dessus de chaque volet */
+.fiche-details .accordion-item {
+  border-top: 1px solid var(--c-gris-trait);
+}
+
+.fiche-details .accordion-item:last-of-type {
+  border-bottom: 0;
 }
 
 .fiche-details .accordion-button {
-  font-family: var(--font-titre);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 20px;
   color: var(--c-noir);
 }
 
@@ -371,20 +384,16 @@
   opacity: 0.5;
 }
 
+/* Chevron vers le bas quand le volet est fermé, vers le haut quand il est ouvert.
+   (L'image est déclarée ici : une variable --bs-accordion-btn-icon serait
+   résolue par rapport au fichier de Bootstrap, hébergé sur le CDN.) */
 .fiche-details .accordion-button::after {
-  content: "+";
-  background: none;
-  width: auto;
-  height: auto;
-  font-family: var(--font-texte);
-  font-size: 20px;
-  font-weight: 400;
+  background-image: url("../img/icons/chevron.svg");
   transform: none;
 }
 
 .fiche-details .accordion-button:not(.collapsed)::after {
-  content: "–";
-  transform: none;
+  transform: rotate(180deg);
 }
 
 .fiche-details .accordion-body {
@@ -392,34 +401,6 @@
   flex-direction: column;
   gap: 16px;
   padding-bottom: 16px;
-}
-
-/* ----- Les + Binocles ----- */
-.avantages {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-top: 33px;
-  padding-bottom: 40px;
-}
-
-.avantages-liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 16px;
-}
-
-.avantages-liste li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.avantages-liste p {
-  font-size: var(--fs-caption);
 }
 
 /* ----- Notification « ajouté au panier » ----- */
@@ -437,20 +418,41 @@
   gap: 16px;
 }
 
-/* ----- Fiche produit desktop ----- */
+/* ----- Fiche produit desktop : photos empilées | informations fixes ----- */
 @media (min-width: 992px) {
   .fiche {
     display: grid;
     grid-template-columns: 740fr 762fr;
     align-items: start;
     padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Toutes les photos sont visibles, les unes sous les autres :
+     le carrousel est neutralisé (pas de glissement ni de points) */
+  .galerie .carousel-inner {
+    display: flex;
+    flex-direction: column;
   }
 
   .galerie .carousel-item {
-    aspect-ratio: 740 / 911;
+    display: block;
+    float: none;
+    margin-right: 0;
+    aspect-ratio: 740 / 987;
+    transform: none !important;
+    transition: none;
   }
 
+  .galerie .galerie-points,
+  .galerie .galerie-fleche {
+    display: none;
+  }
+
+  /* Les informations restent visibles pendant le défilement des photos */
   .fiche-infos {
+    position: sticky;
+    top: var(--nav-hauteur);
     gap: 40px;
     padding: 0 var(--gouttiere) 0 20px;
   }
@@ -459,39 +461,56 @@
     gap: 20px;
   }
 
-  /* Desktop : nom et prix l'un sous l'autre, en grand */
+  /* Desktop : nom et prix l'un sous l'autre */
   .fiche-nom-prix {
     flex-direction: column;
     gap: 20px;
   }
 
-  .coloris-pastille {
-    width: 27px;
-    height: 27px;
+  .coloris {
+    gap: 5px;
   }
 
+  .coloris-liste {
+    gap: 12px;
+    padding-left: 5px;
+  }
+
+  /* Pastilles inclinées à 60° comme dans la maquette */
+  .coloris-pastille {
+    transform: rotate(60deg);
+  }
+
+  .coloris-pastille:hover {
+    transform: rotate(60deg) scale(1.15);
+  }
+
+  .btn-binocles#ajouter-panier {
+    min-height: 50px;
+  }
+
+  /* Pas de traits, chevron collé au titre, 60 px entre les volets */
   .fiche-details .accordion-item {
-    border-bottom: 0;
+    border-top: 0;
+  }
+
+  .fiche-details .accordion-item + .accordion-item {
+    margin-top: 60px;
+  }
+
+  .fiche-details .accordion-button {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .fiche-details .accordion-button::after {
+    margin-left: 0;
   }
 
   .fiche-details .accordion-body {
-    padding-bottom: 40px;
-  }
-
-  .avantages {
-    margin-top: 10px;
-    border-top: 1px solid var(--c-gris-trait);
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .avantages-liste {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .avantages-liste p {
-    font-size: var(--fs-body);
+    padding-top: 10px;
+    padding-bottom: 0;
   }
 }
 
