@@ -322,6 +322,7 @@ body[data-page="accueil"] .site-header.est-defile {
 /* ----- Coloris : pastilles rondes bicolores ----- */
 .coloris {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 0;
@@ -334,10 +335,13 @@ body[data-page="accueil"] .site-header.est-defile {
   width: auto;
   margin: 0;
   font-size: var(--fs-body);
+  white-space: nowrap;
 }
 
+/* Jusqu'à 14 coloris par modèle : les pastilles passent à la ligne */
 .coloris-liste {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 

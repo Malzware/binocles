@@ -21,8 +21,8 @@ Projet de cours « Développement du site mobile » : HTML, CSS, JavaScript et B
 | Page | Fichier | Contenu |
 |---|---|---|
 | Accueil | `index.html` | Hero avec vidéo de campagne en fond, nouveautés, bannière ophtalmologie |
-| Lunettes | `lunettes.html` | 24 montures, gamme choisie dans le sous-menu (soleil, vue, nouveautés), tri par prix |
-| Fiche produit | `produit.html?id=…` | Photos (carrousel sur mobile), coloris, panier, détails en accordéon |
+| Lunettes | `lunettes.html` | 46 modèles (323 coloris), gamme choisie dans le sous-menu (soleil, vue, nouveautés), tri par prix |
+| Fiche produit | `produit.html?id=…&coloris=…` | Photos (carrousel sur mobile), coloris, panier, détails en accordéon |
 | Ophtalmologie | `ophtalmologie.html` | Présentation du cabinet |
 | Rendez-vous | `rendez-vous.html` | Formulaire de prise de rendez-vous au cabinet |
 | Équipe | `equipe.html` | Les 4 membres (bio au survol), notre histoire |
@@ -37,7 +37,7 @@ Projet de cours « Développement du site mobile » : HTML, CSS, JavaScript et B
 
 **Composants interactifs**
 - Carrousel Bootstrap de la fiche produit sur mobile (glisser au doigt, points indicateurs) ; sur desktop, les photos sont empilées et les informations restent visibles pendant le défilement.
-- Pastilles de coloris : le nom, le lien de réservation et, pour AMARU, les photos changent avec le coloris choisi.
+- Pastilles de coloris : chaque modèle propose tous ses coloris ; le nom, le calibre, les photos et le lien de réservation changent avec le coloris choisi (gardé dans l’URL).
 - Gamme de montures choisie dans le sous-menu (`lunettes.html?filtre=soleil`), tri par prix, bouton « Voir plus » sur mobile.
 - Accordéon des détails produit, notification « ajouté au panier » (Toast).
 - Vidéo de campagne en fond du hero de l’accueil : lecture automatique sans son, bouton pause, pas de lecture si le système demande moins d’animations.
@@ -70,14 +70,15 @@ binocles/
 │   │   └── pages.css       styles propres à chaque page
 │   ├── js/
 │   │   ├── main.js         navigation, retour en haut, newsletter
-│   │   ├── produits.js     catalogue des 24 montures
+│   │   ├── produits.js     catalogue : 46 modèles, 323 coloris
 │   │   ├── catalogue.js    création des cartes produit
 │   │   ├── lunettes.js     gamme, tri, « voir plus »
 │   │   ├── produit.js      fiche produit (carrousel, coloris, panier)
 │   │   ├── video.js        vidéo de campagne de l’accueil
 │   │   ├── formulaires.js  validation, confirmation, pré-remplissage
 │   │   └── equipe.js       cartes de l’équipe au toucher et au clavier
-│   ├── img/                logo, icônes, photos (exportés de Figma)
+│   ├── img/                logo, icônes, photos (Figma)
+│   │   └── produits/       photos des montures, un dossier par modèle
 │   └── video/              vidéos du site (à ajouter)
 └── docs/wireframes/        wireframes desktop et mobile
 ```
@@ -102,6 +103,17 @@ Le projet suit un dépôt Git avec une branche par étape, fusionnée dans `main
 Quand la maquette a été retravaillée (version 2), le site a été adapté de la même façon : `refonte/styles-communs` → `refonte/accueil` → `refonte/lunettes` → `refonte/fiche-produit` → `refonte/ophtalmologie-rendez-vous` → `refonte/equipe-contact` → `refonte/verifications-mobile`.
 
 Chaque page a été comparée à sa maquette Figma, en desktop (1512 px) et en mobile (390 px).
+
+## Catalogue des montures
+
+Les photos fournies (978 fichiers nommés `modele-taille-coloris_vue.jpg`) ont été triées par modèle :
+
+- **46 modèles, 323 coloris**. Un modèle = une carte dans la liste et une fiche produit ; ses calibres (ex. DANE 51 et 54) et ses coloris sont des options de la fiche.
+- **Vues** : 1 = face, 2 = trois-quarts (affichée au survol des cartes), 3 = gros plan. Les quatre photos « détail » isolées (vue 4) n’ont pas été gardées.
+- **Écartés** : `project-19-55-c101-copie` (copie exacte de `project-19-50-c101`) et `project-1_1…3` (aucune référence de coloris dans le nom).
+- **Pastilles de coloris** : la couleur de la monture et celle des verres ont été mesurées sur la photo de face.
+- **Gamme « vue »** : les coloris aux verres les plus clairs ; les autres sont classés « soleil ».
+- Les prix et les descriptions sont fictifs. Les photos ont été réduites à 800 × 1067 px (40 Mo au lieu de 77).
 
 ## Difficultés rencontrées
 
