@@ -7,6 +7,22 @@
    1. Accueil (index.html)
    ========================================================================== */
 
+/* ----- Header transparent posé sur le hero (accueil uniquement) -----
+   Le hero commence en haut de la page, sous la barre de navigation fixe.
+   main.js ajoute .est-defile au header dès que la page défile : il devient blanc. */
+body[data-page="accueil"] {
+  padding-top: 0;
+}
+
+body[data-page="accueil"] .site-header {
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+body[data-page="accueil"] .site-header.est-defile {
+  background-color: var(--c-blanc);
+}
+
 /* ----- Hero : vidéo (ou affiche) plein cadre, texte en bas à gauche ----- */
 .hero-accueil {
   position: relative;
@@ -14,7 +30,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  height: 620px;
+  height: calc(620px + var(--nav-hauteur)); /* 620 px visibles sous la barre */
   padding-bottom: 16px;
   overflow: hidden;
 }
@@ -92,9 +108,9 @@
 
 @media (min-width: 992px) {
   .hero-accueil {
-    height: calc(100vh - var(--nav-hauteur));
-    min-height: 560px;
-    max-height: 921px;
+    height: 100vh;
+    min-height: 620px;
+    max-height: 982px;
     padding-bottom: 20px;
   }
 

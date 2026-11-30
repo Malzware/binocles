@@ -5,6 +5,7 @@
    3. Fermeture du menu mobile au clic sur une ancre
    4. Bouton « Retour en haut »
    5. Inscription à la newsletter
+   6. Accueil : header transparent qui devient blanc au défilement
    ========================================================================== */
 
 (function () {
@@ -104,6 +105,23 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     6. Sur l'accueil, le header est transparent au-dessus du hero (CSS).
+        Dès que la page défile, la classe .est-defile le rend blanc.
+     ------------------------------------------------------------------------ */
+  function gererHeaderAccueil() {
+    if (document.body.dataset.page !== "accueil") return;
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    function mettreAJour() {
+      header.classList.toggle("est-defile", window.scrollY > 10);
+    }
+
+    window.addEventListener("scroll", mettreAJour, { passive: true });
+    mettreAJour(); // page rechargée au milieu : état correct dès l'arrivée
+  }
+
   /* Lancement une fois le HTML chargé */
   document.addEventListener("DOMContentLoaded", function () {
     marquerLienActif();
@@ -111,5 +129,6 @@
     fermerMenuSurAncre();
     gererRetourHaut();
     gererNewsletter();
+    gererHeaderAccueil();
   });
 })();
