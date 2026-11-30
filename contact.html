@@ -91,9 +91,9 @@
          EN-TÊTE DE PAGE
          ================================================================== -->
     <section class="entete-page gouttiere" aria-labelledby="contact-titre">
-      <p class="t-surtitre">Contact</p>
+      <p class="t-libelle t-caption">Contact</p>
       <h1 id="contact-titre" class="t-title">Une question ? Écrivez-nous ou passez nous voir</h1>
-      <p class="t-body-l entete-page-intro">
+      <p class="entete-page-intro">
         <span class="d-none d-lg-inline">Conseil sur une monture, suivi de commande ou rendez-vous au cabinet : notre</span><span class="d-lg-none">Notre</span>
         équipe vous répond sous 24 h, du lundi au samedi.
       </p>
@@ -108,23 +108,23 @@
       <!-- Coordonnées de la boutique -->
       <section class="coordonnees" aria-label="Coordonnées de la boutique">
         <address class="coordonnees-bloc">
-          <h2 class="t-surtitre">La boutique</h2>
+          <h2 class="t-libelle">La boutique</h2>
           <p class="t-body-l">Binocles<span class="d-lg-none"> —</span><br class="d-none d-lg-inline"> 12 rue Serpenoise<br>57000 Metz</p>
         </address>
 
         <div class="coordonnees-ligne">
           <div class="coordonnees-bloc">
-            <h2 class="t-surtitre">Téléphone</h2>
+            <h2 class="t-libelle">Téléphone</h2>
             <p class="t-body-l"><a href="tel:+33387123456">03 87 12 34 56</a></p>
           </div>
           <div class="coordonnees-bloc">
-            <h2 class="t-surtitre">Email</h2>
+            <h2 class="t-libelle">Email</h2>
             <p class="t-body-l"><a href="mailto:bonjour@binocles-metz.fr">bonjour@binocles-metz.fr</a></p>
           </div>
         </div>
 
         <div class="coordonnees-bloc">
-          <h2 class="t-surtitre">Horaires<span class="d-none d-lg-inline"> de la boutique</span></h2>
+          <h2 class="t-libelle">Horaires<span class="d-none d-lg-inline"> de la boutique</span></h2>
           <ul class="coordonnees-liste">
             <li>Lundi : 14 h – 19 h</li>
             <li>Mardi – samedi : 10 h – 19 h</li>
@@ -133,7 +133,7 @@
         </div>
 
         <div class="coordonnees-bloc">
-          <h2 class="t-surtitre">Suivez-nous</h2>
+          <h2 class="t-libelle">Suivez-nous</h2>
           <ul class="coordonnees-liste">
             <li><a class="lien-souligne" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram — @binocles.metz</a></li>
             <li><a class="lien-souligne" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook — Binocles Metz</a></li>
@@ -145,8 +145,8 @@
       <!-- Carte Google Maps -->
       <section class="carte-acces" aria-labelledby="carte-titre">
         <div class="section-entete">
-          <h2 id="carte-titre" class="t-h2 masque-mobile">Nous trouver</h2>
-          <a class="lien-souligne d-none d-lg-inline" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Serpenoise+57000+Metz" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          <h2 id="carte-titre" class="t-lead text-uppercase">Nous trouver</h2>
+          <a class="lien-souligne carte-acces-lien" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Serpenoise+57000+Metz" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
         </div>
         <div class="carte-acces-cadre">
           <iframe src="https://www.google.com/maps?q=12+rue+Serpenoise,+57000+Metz&amp;z=16&amp;output=embed" title="Plan d'accès à la boutique Binocles, 12 rue Serpenoise à Metz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -155,8 +155,8 @@
 
       <!-- Formulaire de contact (formulaires.js) -->
       <section class="contact-formulaire" aria-labelledby="formulaire-titre">
-        <h2 id="formulaire-titre" class="t-h2 masque-desktop">Écrivez-nous</h2>
-        <form class="formulaire" id="formulaire-contact" novalidate data-confirmation="#modale-message">
+        <h2 id="formulaire-titre" class="t-lead masque-desktop">Écrivez-nous</h2>
+        <form class="formulaire formulaire-compact" id="formulaire-contact" novalidate data-confirmation="#modale-message">
           <div class="champ">
             <label for="contact-nom">Nom et prénom</label>
             <input type="text" id="contact-nom" name="nom" placeholder="Jean Dupont" autocomplete="name" required minlength="2">
@@ -169,7 +169,7 @@
               <input type="email" id="contact-email" name="email" placeholder="jean.dupont@mail.fr" autocomplete="email" required>
               <p class="champ-erreur">Saisissez une adresse email valide.</p>
             </div>
-            <div class="champ d-none d-lg-flex">
+            <div class="champ">
               <label for="contact-tel">Téléphone (facultatif)</label>
               <input type="tel" id="contact-tel" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" pattern="^(\+33\s?|0)[1-9](\s?\d{2}){4}$">
               <p class="champ-erreur">Saisissez un numéro français à 10 chiffres.</p>

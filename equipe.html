@@ -91,9 +91,9 @@
          EN-TÊTE DE PAGE
          ================================================================== -->
     <section class="entete-page gouttiere" aria-labelledby="equipe-titre">
-      <p class="t-surtitre">L’équipe</p>
+      <p class="t-libelle t-caption">L’équipe</p>
       <h1 id="equipe-titre" class="t-title">Quatre regards, une même exigence</h1>
-      <p class="t-body-l entete-page-intro">Opticien, ophtalmologiste, créatif : chez Binocles, chacun apporte son expertise pour que vous trouviez la monture qui vous ressemble et la vue qui vous convient.</p>
+      <p class="entete-page-intro">Opticien, ophtalmologiste, créatif : chez Binocles, chacun apporte son expertise pour que vous trouviez la monture qui vous ressemble et la vue qui vous convient.</p>
     </section>
 
     <!-- ==================================================================
@@ -159,13 +159,17 @@
          NOTRE HISTOIRE — photo + texte
          ================================================================== -->
     <section class="histoire gouttiere" aria-labelledby="histoire-titre">
-      <img class="histoire-photo" src="assets/img/equipe/boutique.jpg" alt="Monture AMARU posée sur fond clair, sélection de la boutique Binocles" width="1200" height="1800" loading="lazy">
+      <!-- Desktop : intérieur de la boutique. Mobile : une monture de la sélection. -->
+      <picture>
+        <source media="(min-width: 992px)" srcset="assets/img/equipe/histoire.jpg">
+        <img class="histoire-photo" src="assets/img/equipe/histoire-mobile.jpg" alt="La boutique Binocles et sa sélection de montures" width="1200" height="1800" loading="lazy">
+      </picture>
       <div class="histoire-texte">
-        <p class="t-surtitre">Notre histoire</p>
+        <p class="t-libelle">Notre histoire</p>
         <h2 id="histoire-titre" class="t-title">Binocles, opticien indépendant à Metz</h2>
         <p class="t-body-l">Ouverte en 2019 au cœur de Metz, la boutique Binocles est née d’une idée simple : choisir ses lunettes doit être un plaisir, et prendre soin de ses yeux ne devrait jamais être compliqué.</p>
         <p class="t-body-l d-none d-lg-block">Nous sélectionnons des créateurs indépendants, travaillons avec des verres de qualité et accueillons notre cabinet d’ophtalmologie sous le même toit.</p>
-        <a class="t-h2 lien-souligne" href="contact.html">Nous rendre visite</a>
+        <a class="t-lien-l lien-souligne" href="contact.html">Nous rendre visite</a>
       </div>
     </section>
 

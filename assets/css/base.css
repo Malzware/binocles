@@ -85,6 +85,7 @@ h1, h2, h3, h4 {
 .t-caption { font-size: var(--fs-caption); }
 .t-lead    { font-size: var(--fs-lead); line-height: 1.3; } /* titres de section en Inter */
 .t-muted   { color: var(--c-gris-texte); }
+.t-lien-l  { font-size: 20px; } /* grands liens soulignés (« Nous rendre visite ») */
 
 p { margin: 0; }
 
