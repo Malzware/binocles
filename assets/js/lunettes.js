@@ -4,6 +4,7 @@
       lunettes.html?filtre=soleil | vue | nouveautes (sans filtre : tout)
    2. Tri : prix croissant, prix décroissant, nouveautés d'abord
    3. Bouton « Voir plus de montures » (mobile : 8 montures par page)
+   Une carte par modèle ; la fiche produit présente tous ses coloris.
    Nécessite : produits.js et catalogue.js.
    ========================================================================== */
 
@@ -31,31 +32,35 @@
   var grille, titre, compteur, boutonVoirPlus, messageVide, selectTri;
 
   /* ------------------------------------------------------------------------
-     1. Filtrage : renvoie les montures de la gamme choisie
+     1. Filtrage : une carte par modèle. Pour une gamme (soleil, vue), la carte
+        montre le premier coloris de cette gamme ; les modèles qui n'en ont
+        aucun sont écartés.
      ------------------------------------------------------------------------ */
-  function filtrer(produits) {
-    return produits.filter(function (produit) {
+  function filtrer(modeles) {
+    var resultats = [];
+    modeles.forEach(function (modele) {
+      var coloris = modele.coloris[0];
       if (etat.filtre === "soleil" || etat.filtre === "vue") {
-        return produit.categorie === etat.filtre;
+        coloris = modele.coloris.find(function (c) { return c.categorie === etat.filtre; });
+      } else if (etat.filtre === "nouveautes" && !modele.nouveaute) {
+        coloris = null;
       }
-      if (etat.filtre === "nouveautes") {
-        return produit.nouveaute;
-      }
-      return true; // « Tout »
+      if (coloris) resultats.push({ modele: modele, coloris: coloris });
     });
+    return resultats;
   }
 
   /* ------------------------------------------------------------------------
      2. Tri : renvoie une copie triée (le catalogue d'origine n'est pas modifié)
      ------------------------------------------------------------------------ */
-  function trier(produits) {
-    var copie = produits.slice();
+  function trier(resultats) {
+    var copie = resultats.slice();
     if (etat.tri === "prix-croissant") {
-      copie.sort(function (a, b) { return a.prix - b.prix; });
+      copie.sort(function (a, b) { return a.modele.prix - b.modele.prix; });
     } else if (etat.tri === "prix-decroissant") {
-      copie.sort(function (a, b) { return b.prix - a.prix; });
+      copie.sort(function (a, b) { return b.modele.prix - a.modele.prix; });
     } else if (etat.tri === "nouveautes") {
-      copie.sort(function (a, b) { return Number(b.nouveaute) - Number(a.nouveaute); });
+      copie.sort(function (a, b) { return Number(b.modele.nouveaute) - Number(a.modele.nouveaute); });
     }
     return copie;
   }
@@ -65,7 +70,7 @@
      et le bouton « Voir plus ».
      ------------------------------------------------------------------------ */
   function mettreAJour() {
-    var resultats = trier(filtrer(BINOCLES_PRODUITS));
+    var resultats = trier(filtrer(BINOCLES_MODELES));
     // Sur desktop, toutes les montures sont visibles d'un coup (comme la maquette)
     var limite = DESKTOP.matches ? resultats.length : etat.affichees;
 

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Binocles — Fiche produit (produit.html?id=…)
-   1. Lecture de la monture demandée dans l'URL
-   2. Remplissage des textes et du titre de la page
+   Binocles — Fiche produit (produit.html?id=modele&coloris=fichier)
+   1. Lecture du modèle et du coloris demandés dans l'URL
+   2. Textes de la fiche (nom, prix, description, détails)
    3. Galerie photo (carrousel Bootstrap sur mobile, photos empilées sur desktop)
-   4. Choix du coloris : met à jour le nom et, si elles existent, les photos
+   4. Choix du coloris : une pastille par coloris, qui change photos et textes
    5. Détails : tous les volets de l'accordéon ouverts sur desktop
    6. Ajout au panier (notification) et réservation en boutique
    Nécessite : produits.js et catalogue.js.
@@ -12,16 +12,31 @@
 (function () {
   "use strict";
 
-  var ID_PAR_DEFAUT = "amaru-c541";
   var DESKTOP = window.matchMedia("(min-width: 992px)");
 
+  /* Textes communs à toutes les montures (site fictif) */
+  var VERRES = {
+    soleil: "Verres en nylon teinté avec protection UV400 et traitement antireflet sur la face intérieure.",
+    vue: "Verres de démonstration clairs : nos opticiens les remplacent par vos verres correcteurs en boutique."
+  };
+
   /* ------------------------------------------------------------------------
-     1. Monture demandée : ?id=… ou, à défaut, la monture de la maquette
+     1. Modèle et coloris demandés : ?id=…&coloris=…
+        À défaut, le premier modèle du catalogue et son premier coloris.
      ------------------------------------------------------------------------ */
-  function trouverProduit() {
-    var id = new URLSearchParams(window.location.search).get("id") || ID_PAR_DEFAUT;
-    var produit = BINOCLES_PRODUITS.find(function (p) { return p.id === id; });
-    return produit || BINOCLES_PRODUITS.find(function (p) { return p.id === ID_PAR_DEFAUT; });
+  function lireUrl() {
+    var parametres = new URLSearchParams(window.location.search);
+    var modele = BinoclesCatalogue.trouverModele(parametres.get("id")) || BINOCLES_MODELES[0];
+    var coloris = BinoclesCatalogue.trouverColoris(modele, parametres.get("coloris")) || modele.coloris[0];
+    return { modele: modele, coloris: coloris };
+  }
+
+  /* Garde le coloris choisi dans l'URL (lien partageable, rechargement) */
+  function enregistrerUrl(modele, coloris) {
+    var url = new URL(window.location.href);
+    url.searchParams.set("id", modele.id);
+    url.searchParams.set("coloris", coloris.fichier);
+    window.history.replaceState(null, "", url);
   }
 
   /* Remplit tous les éléments [data-produit="cle"] avec le texte donné */
@@ -34,20 +49,32 @@
   /* ------------------------------------------------------------------------
      2. Textes de la fiche
      ------------------------------------------------------------------------ */
-  function afficherTextes(produit) {
-    remplir("prix", BinoclesCatalogue.formaterPrix(produit.prix));
-    remplir("description", produit.description);
-    remplir("materiaux", produit.materiaux);
-    remplir("taille", produit.taille);
-    afficherNom(produit.nom);
+  function afficherModele(modele) {
+    remplir("prix", BinoclesCatalogue.formaterPrix(modele.prix));
+    remplir("description", modele.description);
   }
 
-  /* Nom de la monture (il change avec le coloris : « AMARU - C210 ») */
-  function afficherNom(nom) {
+  function texteTaille(modele, coloris) {
+    if (!coloris.taille) {
+      return "Calibre standard. Nos opticiens ajustent la monture à votre visage en boutique.";
+    }
+    var autres = modele.tailles.filter(function (t) { return t !== coloris.taille; });
+    var texte = "Calibre " + coloris.taille + " mm.";
+    if (autres.length) {
+      texte += " Ce modèle existe aussi en " + autres.join(" et ") + " mm (voir les autres coloris).";
+    }
+    return texte;
+  }
+
+  function afficherColoris(modele, coloris) {
+    var nom = BinoclesCatalogue.nomComplet(modele, coloris);
     document.title = nom + " — Binocles Metz";
     remplir("nom", nom);
     remplir("toast-nom", nom);
-    remplir("coloris-code", (nom.match(/C(\d+)/) || ["", ""])[1]);
+    remplir("coloris-nom", coloris.code);
+    remplir("coloris-code", coloris.code.replace(/^C/, ""));
+    remplir("materiaux", VERRES[coloris.categorie]);
+    remplir("taille", texteTaille(modele, coloris));
 
     // « Réserver en boutique » pré-remplit le formulaire de contact
     var lien = document.querySelector('[data-produit="lien-reserver"]');
@@ -59,10 +86,11 @@
   /* ------------------------------------------------------------------------
      3. Galerie : une diapositive et un point indicateur par photo
      ------------------------------------------------------------------------ */
-  function construireGalerie(produit, photos) {
+  function construireGalerie(modele, coloris) {
     var galerie = document.getElementById("galerie-produit");
     var conteneur = galerie.querySelector(".carousel-inner");
     var points = galerie.querySelector(".carousel-indicators");
+    var photos = coloris.photos;
 
     // Reconstruction (changement de coloris) : on repart d'une galerie vide
     var ancien = bootstrap.Carousel.getInstance(galerie);
@@ -70,14 +98,18 @@
     conteneur.replaceChildren();
     points.replaceChildren();
 
+    var legendes = ["vue de face", "vue de trois quarts", "détail"];
+
     photos.forEach(function (source, index) {
       var diapo = document.createElement("div");
       diapo.className = "carousel-item" + (index === 0 ? " active" : "");
 
       var image = document.createElement("img");
       image.src = source;
-      image.alt = produit.modele + ", photo " + (index + 1) + " sur " + photos.length;
+      image.alt = BinoclesCatalogue.nomComplet(modele, coloris) + ", " + legendes[index];
       image.className = "galerie-image";
+      image.width = 800;
+      image.height = 1067;
       if (index > 0) image.loading = "lazy";
       diapo.appendChild(image);
       conteneur.appendChild(diapo);
@@ -94,67 +126,51 @@
       points.appendChild(point);
     });
 
-    // Une seule photo : flèches et points inutiles
     galerie.classList.toggle("galerie-unique", photos.length < 2);
 
     // Initialise le carrousel maintenant que les diapositives existent
     bootstrap.Carousel.getOrCreateInstance(galerie);
   }
 
-  /* Photos à afficher pour un coloris : les siennes, sinon celles du modèle */
-  function photosDuColoris(produit, code) {
-    return produit.galeriesColoris[code] || produit.galerie;
-  }
-
   /* ------------------------------------------------------------------------
-     4. Coloris : pastilles bicolores (boutons radio)
+     4. Coloris : pastilles bicolores (couleur de la monture en haut, des
+        verres en bas), une par coloris du modèle
      ------------------------------------------------------------------------ */
-  function construireColoris(produit) {
+  function construireColoris(modele, colorisActif) {
     var liste = document.querySelector(".coloris-liste");
-    // Le coloris actif est celui indiqué dans le nom (ex. « C541 »)
-    var codeActif = (produit.nom.match(/C\d+/) || [""])[0];
+    liste.replaceChildren();
 
-    produit.coloris.forEach(function (coloris, index) {
-      var id = "coloris-" + coloris.code;
-      var actif = coloris.code === codeActif || (!codeActif && index === 0);
+    modele.coloris.forEach(function (coloris) {
+      var id = "coloris-" + coloris.fichier;
 
       var input = document.createElement("input");
       input.type = "radio";
       input.name = "coloris";
       input.id = id;
-      input.value = coloris.code;
+      input.value = coloris.fichier;
       input.className = "visually-hidden coloris-input";
-      input.checked = actif;
+      input.checked = coloris === colorisActif;
 
       var pastille = document.createElement("label");
       pastille.htmlFor = id;
       pastille.className = "coloris-pastille";
-      pastille.title = coloris.nom + " (" + coloris.code + ")";
+      pastille.title = coloris.code + (coloris.taille ? " — calibre " + coloris.taille : "");
       pastille.style.setProperty("--couleur-1", coloris.couleurs[0]);
       pastille.style.setProperty("--couleur-2", coloris.couleurs[1]);
 
       var texte = document.createElement("span");
       texte.className = "visually-hidden";
-      texte.textContent = coloris.nom;
+      texte.textContent = pastille.title;
       pastille.appendChild(texte);
 
       input.addEventListener("change", function () {
-        remplir("coloris-nom", coloris.nom);
-        // Le code coloris du nom est remplacé : « AMARU - C541 » → « AMARU - C210 »
-        afficherNom(/C\d+/.test(produit.nom)
-          ? produit.nom.replace(/C\d+/, coloris.code)
-          : produit.nom + " - " + coloris.code);
-        construireGalerie(produit, photosDuColoris(produit, coloris.code));
+        afficherColoris(modele, coloris);
+        construireGalerie(modele, coloris);
+        enregistrerUrl(modele, coloris);
       });
 
       liste.append(input, pastille);
-      if (actif) remplir("coloris-nom", coloris.nom);
     });
-
-    // Si le coloris du nom n'existe pas dans la liste, on coche le premier
-    if (!liste.querySelector("input:checked")) {
-      liste.querySelector("input").checked = true;
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -187,11 +203,11 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("galerie-produit")) return;
 
-    var produit = trouverProduit();
-    var codeActif = (produit.nom.match(/C\d+/) || [""])[0];
-    afficherTextes(produit);
-    construireGalerie(produit, photosDuColoris(produit, codeActif));
-    construireColoris(produit);
+    var choix = lireUrl();
+    afficherModele(choix.modele);
+    afficherColoris(choix.modele, choix.coloris);
+    construireGalerie(choix.modele, choix.coloris);
+    construireColoris(choix.modele, choix.coloris);
     ouvrirDetailsSurDesktop();
     gererPanier();
   });
