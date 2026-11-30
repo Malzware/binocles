@@ -3,8 +3,9 @@
    1. Date minimale : à partir de demain
    2. Validation à l'envoi (champs requis, email, téléphone, jours d'ouverture)
    3. Fenêtre de confirmation, puis remise à zéro du formulaire
-   4. Pré-remplissage : liens « Prendre rendez-vous » des prestations,
-      paramètres d'URL venant de la fiche produit (?sujet=reservation&produit=…)
+   4. Pré-remplissage par l'URL :
+      rendez-vous.html?prestation=depistage
+      contact.html?sujet=reservation&produit=… (depuis la fiche produit)
    Aucune donnée n'est envoyée : le site n'a pas de serveur.
    ========================================================================== */
 
@@ -84,28 +85,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     4a. Liens « Prendre rendez-vous » d'une carte prestation :
-         présélectionnent la prestation dans le formulaire.
+     4. Pré-remplissage : prestation du rendez-vous, ou formulaire de contact
+        ouvert depuis « Réserver en boutique » sur la fiche produit
      ------------------------------------------------------------------------ */
-  function gererLiensPrestation() {
-    document.querySelectorAll("[data-prestation]").forEach(function (lien) {
-      lien.addEventListener("click", function () {
-        var select = document.querySelector("select[name='prestation']");
-        if (select) select.value = lien.dataset.prestation;
-      });
+  function choisirOption(select, valeur) {
+    var existe = Array.prototype.some.call(select.options, function (option) {
+      return option.value === valeur;
     });
+    if (existe) select.value = valeur;
   }
 
-  /* ------------------------------------------------------------------------
-     4b. Formulaire de contact ouvert depuis « Réserver en boutique »
-     ------------------------------------------------------------------------ */
   function preremplirDepuisUrl() {
     var parametres = new URLSearchParams(window.location.search);
+    var prestation = document.querySelector("select[name='prestation']");
     var sujet = document.querySelector("select[name='sujet']");
     var message = document.querySelector("textarea[name='message']");
 
+    if (prestation && parametres.get("prestation")) {
+      choisirOption(prestation, parametres.get("prestation"));
+    }
     if (sujet && parametres.get("sujet")) {
-      sujet.value = parametres.get("sujet");
+      choisirOption(sujet, parametres.get("sujet"));
     }
     if (message && parametres.get("produit")) {
       message.value = "Bonjour, je souhaite réserver la monture « " + parametres.get("produit") + " » pour l’essayer en boutique.";
@@ -117,7 +117,6 @@
       fixerDateMinimale(formulaire);
       gererEnvoi(formulaire);
     });
-    gererLiensPrestation();
     preremplirDepuisUrl();
   });
 })();
