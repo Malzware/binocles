@@ -378,6 +378,7 @@
 .fiche-details .accordion-button {
   font-size: 20px;
   color: var(--c-noir);
+  box-shadow: none; /* pas de trait sous le titre d'un volet ouvert */
 }
 
 .fiche-details .accordion-button:hover {
