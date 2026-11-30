@@ -73,7 +73,7 @@
 
           <!-- Bas du menu mobile : appel à l'action + réseaux sociaux -->
           <div class="menu-bas">
-            <a class="btn btn-binocles w-100" href="ophtalmologie.html#rendez-vous">Prendre rendez-vous</a>
+            <a class="btn btn-binocles w-100" href="rendez-vous.html">Prendre rendez-vous</a>
             <p class="t-caption t-muted">
               <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> ·
               <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a> ·
@@ -88,181 +88,18 @@
   <main id="contenu">
 
     <!-- ==================================================================
-         HERO — photo plein cadre, titre et accès direct au rendez-vous
+         LE CABINET — photo à gauche, présentation à droite (desktop)
          ================================================================== -->
-    <section class="hero-page gouttiere" aria-labelledby="ophtalmo-titre">
-      <img class="hero-page-image" src="assets/img/ophtalmo/hero.jpg" alt="Mains tenant une monture d'essai utilisée pour l'examen de la vue" width="1800" height="1200" fetchpriority="high">
-      <div class="hero-page-texte">
-        <h1 id="ophtalmo-titre" class="t-h2">Service d’ophtalmologie</h1>
-        <a class="t-h2 lien-souligne" href="#rendez-vous">Prendre rendez-vous</a>
-      </div>
-    </section>
+    <section class="cabinet gouttiere" aria-labelledby="cabinet-titre">
+      <img class="cabinet-photo" src="assets/img/ophtalmo/cabinet.jpg" alt="Patiente pendant un examen de vue, une lunette d'essai devant l'œil" width="501" height="750" fetchpriority="high">
 
-    <!-- ==================================================================
-         LE CABINET — présentation (titre à gauche, texte à droite sur desktop)
-         ================================================================== -->
-    <section class="deux-colonnes gouttiere section-espace" aria-labelledby="cabinet-titre">
-      <div class="deux-colonnes-titre">
-        <p class="t-surtitre">Le cabinet</p>
-        <h2 id="cabinet-titre" class="t-title">Un ophtalmologiste au cœur de la boutique</h2>
-      </div>
-      <div class="deux-colonnes-texte t-body-l">
+      <div class="cabinet-texte t-caption">
+        <h1 id="cabinet-titre" class="visually-hidden">Service d’ophtalmologie</h1>
         <p>Chez Binocles, la santé de vos yeux passe avant la monture. Notre cabinet d’ophtalmologie, installé dans la boutique, vous accueille sur rendez-vous pour un examen complet de la vue et le dépistage des pathologies oculaires.</p>
         <p>Votre ordonnance est transmise directement à nos opticiens : vous choisissez votre monture sur place et repartez avec un équipement parfaitement adapté à votre vue.</p>
+        <a class="lien-souligne" href="rendez-vous.html">Prendre rendez-vous.</a>
       </div>
     </section>
-
-    <!-- ==================================================================
-         PRESTATIONS — deux cartes, badges « Sur rendez-vous » et « Sécu »
-         ================================================================== -->
-    <section class="prestations gouttiere" aria-labelledby="prestations-titre">
-      <div class="section-entete">
-        <h2 id="prestations-titre" class="t-h2">Nos prestations</h2>
-        <p class="t-muted d-none d-lg-block">Uniquement sur rendez-vous</p>
-      </div>
-
-      <div class="prestations-cartes">
-        <article class="carte-prestation">
-          <ul class="badges" aria-label="Conditions">
-            <li class="badge-binocles">Sur rendez-vous</li>
-            <li class="badge-binocles badge-plein">Remboursé par la Sécu</li>
-          </ul>
-          <h3 class="t-title">Examen de vue</h3>
-          <p class="t-body-l">Un bilan complet de votre vision, pour adultes et enfants, avec prescription de lunettes ou de lentilles si nécessaire.</p>
-          <ul class="liste-tirets">
-            <li>Mesure de l’acuité visuelle de loin et de près</li>
-            <li>Contrôle de la tension oculaire</li>
-            <li>Prescription de lunettes ou de lentilles</li>
-          </ul>
-          <div class="carte-prestation-bas">
-            <p class="t-muted">Durée : 30 min</p>
-            <a class="lien-souligne" href="#rendez-vous" data-prestation="examen">Prendre rendez-vous</a>
-          </div>
-        </article>
-
-        <article class="carte-prestation">
-          <ul class="badges" aria-label="Conditions">
-            <li class="badge-binocles">Sur rendez-vous</li>
-            <li class="badge-binocles badge-plein">Remboursé par la Sécu</li>
-          </ul>
-          <h3 class="t-title">Dépistage</h3>
-          <p class="t-body-l">Un examen approfondi pour détecter tôt les maladies de l’œil, même sans symptôme. Recommandé dès 40 ans.</p>
-          <ul class="liste-tirets">
-            <li>Glaucome et hypertension oculaire</li>
-            <li>DMLA (dégénérescence maculaire)</li>
-            <li>Rétinopathie diabétique</li>
-          </ul>
-          <div class="carte-prestation-bas">
-            <p class="t-muted">Durée : 45 min</p>
-            <a class="lien-souligne" href="#rendez-vous" data-prestation="depistage">Prendre rendez-vous</a>
-          </div>
-        </article>
-
-        <!-- Bandeau Sécurité sociale : présent uniquement dans la maquette mobile -->
-        <aside class="bandeau-secu d-lg-none">
-          <p class="t-h2">Remboursé par la Sécurité sociale</p>
-          <p class="t-caption">Consultations conventionnées secteur 1 : prises en charge par l’Assurance maladie et votre mutuelle. Pensez à votre carte Vitale.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         VIDÉO — visite du cabinet (lecteur chargé au clic par video.js)
-         ================================================================== -->
-    <section class="section-video gouttiere" aria-labelledby="video-titre">
-      <div class="section-entete">
-        <h2 id="video-titre" class="t-h2">Visite du cabinet</h2>
-        <p class="t-muted d-none d-sm-block">Découvrez le cabinet en vidéo</p>
-      </div>
-      <div class="lecteur-video ratio ratio-16x9" data-src="assets/video/visite-cabinet.mp4" data-poster="assets/img/ophtalmo/video-poster.jpg">
-        <button type="button" class="lecteur-video-bouton" aria-label="Lire la vidéo de visite du cabinet">
-          <img class="lecteur-video-poster" src="assets/img/ophtalmo/video-poster.jpg" alt="" loading="lazy">
-          <img class="lecteur-video-icone" src="assets/img/icons/play-large.svg" alt="" width="96" height="96">
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         PRISE DE RENDEZ-VOUS — informations + formulaire (forms.js)
-         ================================================================== -->
-    <section class="rendez-vous deux-colonnes gouttiere section-espace" id="rendez-vous" aria-labelledby="rdv-titre">
-      <div class="rendez-vous-infos">
-        <p class="t-surtitre d-none d-lg-block">Rendez-vous</p>
-        <h2 id="rdv-titre" class="t-title">Prendre rendez-vous</h2>
-        <p class="t-body-l d-none d-lg-block">Choisissez votre prestation et un créneau : nous vous confirmons le rendez-vous par email sous 24 h.</p>
-        <p class="d-lg-none">Réponse par email sous 24 h. Cabinet ouvert du mardi au vendredi (9 h – 12 h / 14 h – 18 h) et le samedi matin.</p>
-        <div class="horaires d-none d-lg-flex">
-          <h3 class="t-h3">Horaires du cabinet</h3>
-          <p>Mardi – vendredi : 9 h – 12 h / 14 h – 18 h</p>
-          <p>Samedi : 9 h – 13 h</p>
-          <p class="t-muted">Pensez à apporter votre carte Vitale et votre ancienne ordonnance.</p>
-        </div>
-      </div>
-
-      <form class="formulaire" id="formulaire-rdv" novalidate data-confirmation="#modale-rdv">
-        <div class="champ">
-          <label for="rdv-nom">Nom et prénom</label>
-          <input type="text" id="rdv-nom" name="nom" placeholder="Jean Dupont" autocomplete="name" required minlength="2">
-          <p class="champ-erreur">Indiquez votre nom et votre prénom.</p>
-        </div>
-
-        <div class="champs-ligne">
-          <div class="champ">
-            <label for="rdv-email">Email</label>
-            <input type="email" id="rdv-email" name="email" placeholder="jean.dupont@mail.fr" autocomplete="email" required>
-            <p class="champ-erreur">Saisissez une adresse email valide.</p>
-          </div>
-          <div class="champ">
-            <label for="rdv-tel">Téléphone</label>
-            <input type="tel" id="rdv-tel" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel" required pattern="^(\+33\s?|0)[1-9](\s?\d{2}){4}$">
-            <p class="champ-erreur">Saisissez un numéro français à 10 chiffres.</p>
-          </div>
-        </div>
-
-        <div class="champs-ligne">
-          <div class="champ">
-            <label for="rdv-prestation">Prestation</label>
-            <select id="rdv-prestation" name="prestation" required>
-              <option value="examen">Examen de vue</option>
-              <option value="depistage">Dépistage</option>
-            </select>
-          </div>
-          <div class="champ">
-            <label for="rdv-date">Date souhaitée</label>
-            <input type="date" id="rdv-date" name="date" required data-jours-ouverts="2,3,4,5,6">
-            <p class="champ-erreur">Choisissez une date à venir, du mardi au samedi.</p>
-          </div>
-        </div>
-
-        <div class="champ">
-          <label for="rdv-message">Message (facultatif)</label>
-          <textarea id="rdv-message" name="message" rows="4" placeholder="Précisez votre demande…"></textarea>
-        </div>
-
-        <div class="champ-case">
-          <input type="checkbox" id="rdv-consentement" name="consentement" required>
-          <label for="rdv-consentement">J’accepte que mes données soient utilisées pour traiter ma demande.</label>
-          <p class="champ-erreur">Votre accord est nécessaire pour envoyer la demande.</p>
-        </div>
-
-        <button type="submit" class="btn btn-binocles w-100">Prendre rendez-vous</button>
-      </form>
-    </section>
-
-  </main>
-
-  <!-- Fenêtre de confirmation après l'envoi (composant « Confirmation / Carte ») -->
-  <div class="modal fade modale-confirmation" id="modale-rdv" tabindex="-1" aria-labelledby="modale-rdv-titre" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <p class="t-surtitre">Demande envoyée</p>
-        <h2 class="t-title" id="modale-rdv-titre">Rendez-vous demandé</h2>
-        <p class="t-body-l">Nous avons bien reçu votre demande. Vous recevrez la confirmation de votre créneau par email sous 24 h.</p>
-        <a class="btn btn-binocles w-100" href="index.html">Retour à l’accueil</a>
-        <button type="button" class="lien lien-souligne" data-bs-dismiss="modal">Fermer</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ====================================================================
        PIED DE PAGE — commun à toutes les pages
@@ -322,7 +159,5 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/video.js"></script>
-  <script src="assets/js/formulaires.js"></script>
 </body>
 </html>

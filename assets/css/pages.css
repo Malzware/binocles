@@ -518,172 +518,99 @@
    4. Ophtalmologie (ophtalmologie.html)
    ========================================================================== */
 
-/* ----- Hero : photo plein cadre, texte en bas à gauche ----- */
-.hero-page {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: 480px;
-  padding-bottom: 16px;
-  overflow: hidden;
-}
-
-.hero-page-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-page-texte {
-  position: relative;
+/* ----- Le cabinet : photo puis texte (mobile), deux colonnes (desktop) ----- */
+.cabinet {
   display: flex;
   flex-direction: column;
-}
-
-/* ----- Prestations ----- */
-.prestations {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.prestations-cartes {
-  display: grid;
-  gap: 16px;
-}
-
-.carte-prestation {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px 20px;
-  background-color: var(--c-gris-fond);
-}
-
-.carte-prestation-bas {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
+  gap: 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--c-gris-trait);
-  font-size: var(--fs-caption);
+  padding-bottom: 48px;
 }
 
-/* Bandeau Sécurité sociale (mobile) */
-.bandeau-secu {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  background-color: var(--c-encre);
-  color: var(--c-blanc);
-}
-
-/* ----- Vidéo : affiche assombrie + bouton lecture centré ----- */
-.section-video {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 48px;
-}
-
-.lecteur-video {
-  background-color: var(--c-encre);
-  overflow: hidden;
-}
-
-.lecteur-video-bouton {
-  border: 0;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.lecteur-video-poster {
+.cabinet-photo {
   width: 100%;
-  height: 100%;
+  height: 440px;
   object-fit: cover;
-  filter: brightness(0.65); /* voile noir à 35 % de la maquette */
+  object-position: 50% 35%;
 }
 
-.lecteur-video-icone {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 64px;
-  height: 64px;
-  transform: translate(-50%, -50%);
-  transition: transform var(--transition);
-}
-
-.lecteur-video-bouton:hover .lecteur-video-icone {
-  transform: translate(-50%, -50%) scale(1.1);
-}
-
-.lecteur-video-media {
-  object-fit: cover;
-}
-
-/* ----- Prise de rendez-vous ----- */
-.rendez-vous-infos {
+.cabinet-texte {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.horaires {
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 24px;
-}
-
-.rendez-vous .formulaire {
-  margin-top: 8px;
+.cabinet-texte a {
+  align-self: flex-start;
 }
 
 @media (min-width: 992px) {
-  .hero-page {
-    height: 760px;
+  .cabinet {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
     padding-bottom: 10px;
   }
 
-  .prestations-cartes {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .cabinet-photo,
+  .cabinet-texte {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
-  .prestations {
-    gap: 24px;
+  .cabinet-photo {
+    height: auto;
+    aspect-ratio: 741 / 891;
   }
 
-  .carte-prestation {
-    gap: 24px;
-    padding: 40px;
+  /* Colonne de texte étroite, centrée dans la moitié droite */
+  .cabinet-texte {
+    align-items: center;
   }
 
-  .carte-prestation-bas {
-    font-size: var(--fs-body);
+  .cabinet-texte > * {
+    width: 272px;
   }
+}
 
-  .section-video {
-    gap: 24px;
-    padding-top: 120px;
-  }
+/* ==========================================================================
+   4 bis. Prise de rendez-vous (rendez-vous.html)
+   ========================================================================== */
 
-  .lecteur-video-icone {
-    width: 96px;
-    height: 96px;
-  }
+.rendez-vous {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
 
+.rendez-vous-bouton {
+  width: 100%;
+}
+
+.rendez-vous-retour {
+  align-self: flex-start;
+}
+
+@media (min-width: 992px) {
+  /* Formulaire de 712 px centré, comme la maquette */
   .rendez-vous {
-    padding-top: 61px;
+    gap: 32px;
+    max-width: calc(712px + 2 * var(--gouttiere));
+    margin: 0 auto;
+    padding-top: 150px;
+    padding-bottom: 150px;
   }
 
-  .rendez-vous .formulaire {
-    margin-top: 0;
+  /* Bouton de 200 px : le libellé tient sur une ligne avec un retrait réduit */
+  .rendez-vous-bouton {
+    --bs-btn-padding-x: 4px;
+    align-self: flex-start;
+    width: auto;
+    min-width: 200px;
+    white-space: nowrap;
   }
 }
 

@@ -6,11 +6,9 @@
      1. En-tête et navigation
      2. Pied de page
      3. Carte produit et grille de produits
-     4. Vidéos
-     5. Mises en page de section (en-tête, deux colonnes)
-     6. Badges et listes
-     7. Formulaires
-     8. Fenêtre de confirmation
+     4. Mises en page de section (en-têtes)
+     5. Formulaires
+     6. Fenêtre de confirmation
    ========================================================================== */
 
 /* ==========================================================================
@@ -479,52 +477,8 @@
 }
 
 /* ==========================================================================
-   4. Vidéos : fenêtre modale et message de remplacement
+   4. Mises en page de section
    ========================================================================== */
-
-.modal-video .modal-content {
-  border: 0;
-  border-radius: 0;
-  background-color: var(--c-encre);
-  color: var(--c-blanc);
-}
-
-.modal-video .modal-header {
-  border-bottom: 0;
-}
-
-.modal-video .btn-close {
-  filter: invert(1);
-}
-
-.modal-video video {
-  object-fit: cover;
-  background-color: var(--c-noir);
-}
-
-/* Affiché par video.js quand le fichier vidéo est introuvable */
-.video-erreur {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 24px;
-  text-align: center;
-  font-size: var(--fs-lead);
-  color: var(--c-blanc);
-  background-color: var(--c-encre);
-}
-
-/* ==========================================================================
-   5. Mises en page de section
-   ========================================================================== */
-
-/* Espace vertical standard (48 px mobile, 120 px desktop) */
-.section-espace {
-  padding-top: var(--section-espace);
-  padding-bottom: var(--section-espace);
-}
 
 /* En-tête de section : titre à gauche, texte secondaire à droite */
 .section-entete {
@@ -554,96 +508,8 @@
   }
 }
 
-/* Deux colonnes égales sur desktop (titre | texte), empilées sur mobile */
-.deux-colonnes {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.deux-colonnes-titre {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.deux-colonnes-texte {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-@media (min-width: 992px) {
-  .deux-colonnes {
-    flex-direction: row;
-    gap: 10px;
-  }
-
-  .deux-colonnes > * {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .deux-colonnes-texte {
-    gap: 24px;
-  }
-}
-
 /* ==========================================================================
-   6. Badges et listes
-   ========================================================================== */
-
-.badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Badge à contour (« Sur rendez-vous ») */
-.badge-binocles {
-  font-family: var(--font-titre);
-  font-weight: 700;
-  font-size: var(--fs-h3);
-  text-transform: uppercase;
-  line-height: 1.2;
-  padding: 6px 11px;
-  border: 1px solid var(--c-noir);
-}
-
-/* Badge plein (« Remboursé par la Sécu ») */
-.badge-plein {
-  background-color: var(--c-encre);
-  border-color: var(--c-encre);
-  color: var(--c-blanc);
-}
-
-/* Liste précédée de tirets cadratins, comme dans la maquette */
-.liste-tirets {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: var(--fs-caption);
-}
-
-.liste-tirets li::before {
-  content: "— ";
-}
-
-@media (min-width: 992px) {
-  .liste-tirets {
-    gap: 8px;
-    font-size: var(--fs-body);
-  }
-}
-
-/* ==========================================================================
-   7. Formulaires (rendez-vous, contact)
+   5. Formulaires (rendez-vous, contact)
    Champs soulignés sans cadre, libellés en Inter.
    ========================================================================== */
 
@@ -801,7 +667,7 @@
 }
 
 /* ==========================================================================
-   8. Fenêtre de confirmation (composant « Confirmation / Carte »)
+   6. Fenêtre de confirmation (composant « Confirmation / Carte »)
    ========================================================================== */
 
 .modale-confirmation {
