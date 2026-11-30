@@ -7,7 +7,7 @@
    1. Accueil (index.html)
    ========================================================================== */
 
-/* ----- Hero : affiche plein cadre, texte en bas à gauche, lecture à droite ----- */
+/* ----- Hero : vidéo (ou affiche) plein cadre, texte en bas à gauche ----- */
 .hero-accueil {
   position: relative;
   display: flex;
@@ -19,7 +19,7 @@
   overflow: hidden;
 }
 
-.hero-accueil-image {
+.hero-accueil-media {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -28,34 +28,20 @@
   object-position: 55% 20%;
 }
 
-/* Texte blanc sur mobile pour rester lisible sur la photo */
+/* Texte blanc sur mobile : la photo est sombre à cet endroit */
 .hero-accueil-texte,
-.hero-accueil-lecture {
+.hero-accueil-pause {
   position: relative;
   color: var(--c-blanc);
 }
 
-.hero-accueil-texte:hover {
-  color: var(--c-blanc);
-}
-
-.hero-accueil-lecture {
+.hero-accueil-texte {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.hero-accueil-lecture img {
-  width: 48px;
-  height: 48px;
-  transition: transform var(--transition);
-}
-
-.hero-accueil-lecture:hover img {
-  transform: scale(1.08);
-}
-
-/* ----- Nos derniers arrivages ----- */
+/* ----- Nouveautés ----- */
 .arrivages {
   display: flex;
   flex-direction: column;
@@ -64,29 +50,19 @@
   padding-bottom: 32px;
 }
 
-.arrivages-entete {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 /* Sur mobile, seules les 4 premières montures sont affichées */
 .arrivages .carte-produit:nth-child(n + 5) {
   display: none;
 }
 
-/* ----- Bannière ophtalmologie ----- */
+/* ----- Bannière ophtalmologie : photo plein cadre, texte en bas à gauche ----- */
 .banniere-ophtalmo {
   position: relative;
   display: flex;
   align-items: flex-end;
   height: 440px;
-  padding-bottom: 24px;
+  padding-bottom: 16px;
   overflow: hidden;
-}
-
-.banniere-ophtalmo:hover {
-  opacity: 1;
 }
 
 .banniere-ophtalmo-image {
@@ -95,23 +71,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s ease;
-}
-
-.banniere-ophtalmo:hover .banniere-ophtalmo-image {
-  transform: scale(1.03);
 }
 
 .banniere-ophtalmo-texte {
   position: relative;
-  transition: opacity var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.banniere-ophtalmo:hover .banniere-ophtalmo-texte {
-  opacity: 0.5;
-}
-
-/* ----- Accueil desktop ----- */
+/* ----- Accueil tablette et desktop ----- */
 @media (min-width: 768px) {
   .arrivages .carte-produit:nth-child(n + 5) {
     display: block;
@@ -126,44 +95,39 @@
     height: calc(100vh - var(--nav-hauteur));
     min-height: 560px;
     max-height: 921px;
-    padding-bottom: 10px;
-  }
-
-  .hero-accueil-texte,
-  .hero-accueil-lecture,
-  .hero-accueil-texte:hover {
-    color: var(--c-noir);
-  }
-
-  .hero-accueil-lecture img {
-    width: 56px;
-    height: 56px;
-  }
-
-  /* Sur desktop, la maquette n'affiche pas l'en-tête de la section */
-  .arrivages {
-    padding-top: 20px;
     padding-bottom: 20px;
   }
 
+  .hero-accueil-texte,
+  .hero-accueil-pause {
+    color: var(--c-noir);
+  }
+
+  .hero-accueil-texte {
+    gap: 10px;
+  }
+
+  .arrivages {
+    gap: 0;
+    padding-top: 10px;
+    padding-bottom: 34px;
+  }
+
   .arrivages-entete {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+    padding: 20px 0;
   }
 
   .arrivages .carte-produit:nth-child(n + 5) {
     display: block;
   }
 
-  /* Bannière : texte en haut à gauche, photo sur toute la largeur */
   .banniere-ophtalmo {
-    height: 636px;
-    align-items: flex-start;
-    padding-top: 10px;
-    padding-bottom: 0;
+    height: 800px;
+    padding-bottom: 10px;
+  }
+
+  .banniere-ophtalmo-texte {
+    gap: 10px;
   }
 }
 

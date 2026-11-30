@@ -1,80 +1,56 @@
 /* ==========================================================================
-   Binocles — Vidéos
-   1. Vidéo en fenêtre modale (hero de l'accueil, bouton « Lire la vidéo »)
-   2. Lecteur intégré (section « Visite du cabinet » de la page Ophtalmologie)
-   Si le fichier vidéo est absent, un message remplace le lecteur.
+   Binocles — Vidéo de campagne (hero de l'accueil)
+   La vidéo se lance seule, sans son et en boucle (attributs HTML).
+   - Si le fichier est absent, l'affiche (poster) reste visible.
+   - Si l'utilisateur a demandé moins d'animations, la vidéo ne se lance pas.
+   - Un bouton permet de mettre en pause ou de relancer la lecture.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var MESSAGE_ABSENTE = "La vidéo sera bientôt disponible.";
+  var MOINS_ANIMATIONS = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Affiche un message à la place d'une vidéo qui ne peut pas être lue */
-  function signalerErreur(video) {
-    var message = document.createElement("p");
-    message.className = "video-erreur";
-    message.textContent = MESSAGE_ABSENTE;
-    video.replaceWith(message);
-  }
+  function gererVideoHero() {
+    var hero = document.querySelector(".hero-accueil");
+    if (!hero) return;
 
-  /* ------------------------------------------------------------------------
-     1. Fenêtre modale Bootstrap : lecture à l'ouverture, pause à la fermeture
-     ------------------------------------------------------------------------ */
-  function gererVideosModales() {
-    document.querySelectorAll(".modal-video").forEach(function (modale) {
-      var video = modale.querySelector("video");
-      if (!video) return;
+    var video = hero.querySelector(".hero-accueil-media");
+    var bouton = hero.querySelector(".hero-accueil-pause");
+    if (!video || !bouton) return;
 
-      video.addEventListener("error", function () { signalerErreur(video); }, true);
+    // Réglage système « réduire les animations » : pas de lecture automatique
+    if (MOINS_ANIMATIONS.matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
 
-      modale.addEventListener("shown.bs.modal", function () {
-        if (!video.isConnected) return;
-        // Premier affichage : on lance le chargement (preload="none" dans le HTML)
-        if (video.readyState === 0) video.load();
+    // Le bouton n'apparaît que si la vidéo a pu être chargée
+    // (il reste caché tant que le fichier vidéo n'existe pas)
+    video.addEventListener("loadeddata", function () {
+      bouton.hidden = false;
+      bouton.textContent = video.paused ? "Lire la vidéo" : "Mettre en pause";
+    });
+
+    video.addEventListener("playing", function () {
+      bouton.hidden = false;
+      bouton.textContent = "Mettre en pause";
+    });
+
+    video.addEventListener("pause", function () {
+      bouton.textContent = "Lire la vidéo";
+    });
+
+    bouton.addEventListener("click", function () {
+      if (video.paused) {
         var lecture = video.play();
         // play() renvoie une promesse rejetée si la lecture est impossible
         if (lecture && lecture.catch) lecture.catch(function () {});
-      });
-
-      modale.addEventListener("hide.bs.modal", function () {
-        if (video.isConnected) video.pause();
-      });
+      } else {
+        video.pause();
+      }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     2. Lecteur intégré : l'affiche (poster + bouton lecture) est remplacée
-        par la balise <video> au clic, pour ne charger la vidéo qu'à la demande.
-     ------------------------------------------------------------------------ */
-  function gererLecteursIntegres() {
-    document.querySelectorAll(".lecteur-video").forEach(function (lecteur) {
-      var bouton = lecteur.querySelector(".lecteur-video-bouton");
-      if (!bouton) return;
-
-      bouton.addEventListener("click", function () {
-        var video = document.createElement("video");
-        video.controls = true;
-        video.playsInline = true;
-        video.poster = lecteur.dataset.poster || "";
-        video.className = "lecteur-video-media";
-
-        var source = document.createElement("source");
-        source.src = lecteur.dataset.src;
-        source.type = "video/mp4";
-        // L'erreur de chargement est émise par la balise <source>
-        source.addEventListener("error", function () { signalerErreur(video); });
-        video.appendChild(source);
-
-        bouton.replaceWith(video);
-        var lecture = video.play();
-        if (lecture && lecture.catch) lecture.catch(function () {});
-      });
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    gererVideosModales();
-    gererLecteursIntegres();
-  });
+  document.addEventListener("DOMContentLoaded", gererVideoHero);
 })();

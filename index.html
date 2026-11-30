@@ -88,30 +88,30 @@
   <main id="contenu">
 
     <!-- ==================================================================
-         HERO — affiche de la vidéo de campagne + bouton de lecture
+         HERO — vidéo de campagne en fond (lecture automatique, sans son).
+         Tant que le fichier vidéo est absent, l'affiche (poster) s'affiche.
          ================================================================== -->
     <section class="hero-accueil gouttiere" aria-labelledby="hero-titre">
-      <img class="hero-accueil-image" src="assets/img/home/hero-poster.jpg" alt="Femme portant des lunettes de soleil noires de la collection Meta Glasses by Lisa" width="1400" height="933" fetchpriority="high">
+      <video class="hero-accueil-media" autoplay muted loop playsinline preload="metadata" poster="assets/img/home/hero-poster.jpg" aria-hidden="true">
+        <source src="assets/video/binocles-campagne.mp4" type="video/mp4">
+      </video>
 
-      <a class="hero-accueil-texte" href="lunettes.html?filtre=nouveautes">
-        <h1 id="hero-titre" class="t-h2">Meta glasses by Lisa</h1>
-        <span class="t-h2 lien-souligne">Disponible dès maintenant</span>
-      </a>
+      <div class="hero-accueil-texte">
+        <h1 id="hero-titre" class="t-lead">Rayban x Meta</h1>
+        <a class="t-body-l lien-souligne" href="lunettes.html?filtre=nouveautes">Découvrir dès maintenant</a>
+      </div>
 
-      <button type="button" class="hero-accueil-lecture lien" data-bs-toggle="modal" data-bs-target="#modale-video-accueil">
-        <span class="t-h2 d-none d-lg-inline">Lire la vidéo</span>
-        <img src="assets/img/icons/play.svg" alt="" width="56" height="56">
-        <span class="visually-hidden d-lg-none">Lire la vidéo</span>
-      </button>
+      <!-- Bouton pause : affiché par video.js seulement si la vidéo est lue -->
+      <button type="button" class="hero-accueil-pause lien t-caption" hidden>Mettre en pause</button>
     </section>
 
     <!-- ==================================================================
-         PRODUITS — nos derniers arrivages (cartes générées par catalogue.js)
+         NOUVEAUTÉS — cartes générées par catalogue.js
          ================================================================== -->
     <section class="arrivages gouttiere" aria-labelledby="arrivages-titre">
-      <div class="arrivages-entete">
-        <h2 id="arrivages-titre" class="t-h2">Nos derniers arrivages</h2>
-        <a class="lien-souligne" href="lunettes.html">Tout voir</a>
+      <div class="section-entete arrivages-entete">
+        <h2 id="arrivages-titre" class="t-lead text-uppercase">Nouveautés</h2>
+        <a class="t-body-l lien-souligne" href="lunettes.html">Voir la collection</a>
       </div>
       <!-- 4 cartes sur mobile, 8 sur desktop -->
       <div class="grille-produits" data-catalogue data-limite="8"></div>
@@ -120,38 +120,18 @@
     <!-- ==================================================================
          BANNIÈRE — service d'ophtalmologie
          ================================================================== -->
-    <a class="banniere-ophtalmo gouttiere" href="ophtalmologie.html">
+    <section class="banniere-ophtalmo gouttiere" aria-labelledby="banniere-titre">
       <picture>
         <source media="(min-width: 992px)" srcset="assets/img/home/banniere-ophtalmo.jpg">
         <img class="banniere-ophtalmo-image" src="assets/img/home/banniere-ophtalmo-mobile.jpg" alt="Matériel d'examen de la vue du cabinet d'ophtalmologie" width="1600" height="1068" loading="lazy">
       </picture>
-      <span class="banniere-ophtalmo-texte">
-        <span class="t-h2 d-block">Service d’ophtalmologie</span>
-        <span class="t-h2 lien-souligne">Découvrir</span>
-      </span>
-    </a>
+      <div class="banniere-ophtalmo-texte">
+        <h2 id="banniere-titre" class="t-lead">Service d’ophtalmologie</h2>
+        <a class="t-body-l lien-souligne" href="rendez-vous.html">Prendre rendez-vous</a>
+      </div>
+    </section>
 
   </main>
-
-  <!-- Fenêtre modale de la vidéo de campagne (Bootstrap Modal) -->
-  <div class="modal fade modal-video" id="modale-video-accueil" tabindex="-1" aria-labelledby="modale-video-titre" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title t-h3" id="modale-video-titre">Meta glasses by Lisa</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer la vidéo"></button>
-        </div>
-        <div class="modal-body p-0">
-          <div class="ratio ratio-16x9">
-            <video controls playsinline preload="none" poster="assets/img/home/hero-poster.jpg">
-              <source src="assets/video/binocles-campagne.mp4" type="video/mp4">
-              Votre navigateur ne permet pas de lire cette vidéo.
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ====================================================================
        PIED DE PAGE — commun à toutes les pages
