@@ -51,9 +51,7 @@
 
 /* ----- Liens principaux (style commun mobile et desktop) ----- */
 .site-header .nav-link {
-  font-family: var(--font-titre);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-family: var(--font-texte);
   color: var(--c-noir);
   transition: opacity var(--transition);
 }
@@ -73,7 +71,7 @@
   color: var(--c-noir);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
 }
 
 /* ----- Menu mobile plein écran (offcanvas) ----- */
@@ -107,7 +105,8 @@
 }
 
 .menu-principal .nav-link {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-lead);
+  line-height: 1.3;
   padding: 20px 0;
 }
 
@@ -189,9 +188,9 @@
     align-items: center;
   }
 
-  /* 32 px sur grand écran, réduit jusqu'à 24 px pour laisser la place au logo */
   .menu-principal .nav-link {
-    font-size: clamp(24px, 2.2vw, var(--fs-title));
+    font-size: var(--fs-body-l);
+    line-height: 1.2;
     padding: 10px 0;
   }
 
@@ -221,10 +220,7 @@
   }
 
   .menu-principal .sous-menu .dropdown-item {
-    font-family: var(--font-titre);
-    font-weight: 700;
-    font-size: var(--fs-h2);
-    text-transform: uppercase;
+    font-size: var(--fs-body-l);
     padding: 6px 0;
   }
 
@@ -515,10 +511,7 @@
   height: 100%;
   padding: 24px;
   text-align: center;
-  font-family: var(--font-titre);
-  font-weight: 700;
-  font-size: var(--fs-h2);
-  text-transform: uppercase;
+  font-size: var(--fs-lead);
   color: var(--c-blanc);
   background-color: var(--c-encre);
 }
@@ -651,7 +644,7 @@
 
 /* ==========================================================================
    7. Formulaires (rendez-vous, contact)
-   Champs soulignés sans cadre, libellés en majuscules (style H3).
+   Champs soulignés sans cadre, libellés en Inter.
    ========================================================================== */
 
 .formulaire {
@@ -668,10 +661,7 @@
 }
 
 .champ label {
-  font-family: var(--font-titre);
-  font-weight: 700;
-  font-size: var(--fs-h3);
-  text-transform: uppercase;
+  font-size: var(--fs-body);
 }
 
 .champ input,
@@ -719,6 +709,13 @@
 .champ textarea {
   resize: vertical;
   min-height: 96px;
+}
+
+/* Formulaire de contact : champs en texte plus petit (Caption) */
+.formulaire-compact .champ input,
+.formulaire-compact .champ select,
+.formulaire-compact .champ textarea {
+  font-size: var(--fs-caption);
 }
 
 /* Deux champs côte à côte sur desktop */
@@ -796,6 +793,10 @@
 
   .champ textarea {
     min-height: 110px;
+  }
+
+  .formulaire-compact .champ textarea {
+    min-height: 160px;
   }
 }
 

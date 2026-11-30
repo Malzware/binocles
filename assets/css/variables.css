@@ -28,7 +28,7 @@
   --fs-body-l: 16px;  /* Body L : 20 px desktop */
   --fs-body: 16px;    /* Body */
   --fs-caption: 14px; /* Caption */
-  --fs-lead: 20px;    /* Lead : bio de l'équipe au survol, 24 px desktop */
+  --fs-lead: 24px;    /* Lead : titres de section en Inter, bio de l'équipe */
   --lh-texte: 1.25;
 
   /* ----- Mise en page ----- */
@@ -45,7 +45,6 @@
   :root {
     --fs-title: 32px;
     --fs-body-l: 20px;
-    --fs-lead: 24px;
     --gouttiere: 10px;
     --nav-hauteur: 61px;
     --section-espace: 120px;

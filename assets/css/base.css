@@ -41,20 +41,29 @@ video {
    2. Typographie : une classe par style de texte Figma
    -------------------------------------------------------------------------- */
 
-h1, h2, h3, h4,
+/* Les titres HTML n'ont pas de style propre : leur apparence dépend de la
+   classe utilisée (la maquette mélange titres Iosevka et titres Inter). */
+h1, h2, h3, h4 {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  margin: 0;
+}
+
+/* Titres en Iosevka Charon, majuscules */
 .t-title, .t-h2, .t-h3 {
   font-family: var(--font-titre);
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;
-  margin: 0;
 }
 
-.t-title { font-size: var(--fs-title); }
-.t-h2    { font-size: var(--fs-h2); }
+.t-title { font-size: var(--fs-title); }   /* titres de page, cartes de confirmation */
+.t-h2    { font-size: var(--fs-h2); }      /* noms des membres de l'équipe */
 .t-h3    { font-size: var(--fs-h3); }
 
-/* Sur-titre gris au-dessus des titres de section (« Le cabinet », « Contact »…) */
+/* Sur-titre gris en Iosevka (colonnes du footer, cartes de confirmation) */
 .t-surtitre {
   font-family: var(--font-titre);
   font-weight: 700;
@@ -64,10 +73,17 @@ h1, h2, h3, h4,
   margin: 0;
 }
 
+/* Libellé gris en Inter (« L'équipe », « La boutique », « Téléphone »…) */
+.t-libelle {
+  font-size: var(--fs-body);
+  color: var(--c-gris-texte);
+  margin: 0;
+}
+
 .t-body-l  { font-size: var(--fs-body-l); }
 .t-body    { font-size: var(--fs-body); }
 .t-caption { font-size: var(--fs-caption); }
-.t-lead    { font-size: var(--fs-lead); line-height: 1.3; }
+.t-lead    { font-size: var(--fs-lead); line-height: 1.3; } /* titres de section en Inter */
 .t-muted   { color: var(--c-gris-texte); }
 
 p { margin: 0; }
