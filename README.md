@@ -111,7 +111,7 @@ Les photos fournies (978 fichiers nommés `modele-taille-coloris_vue.jpg`) ont �
 - **46 modèles, 323 coloris**. Un modèle = une carte dans la liste et une fiche produit ; ses calibres (ex. DANE 51 et 54) et ses coloris sont des options de la fiche.
 - **Vues** : 1 = face, 2 = trois-quarts (affichée au survol des cartes), 3 = gros plan. Les quatre photos « détail » isolées (vue 4) n’ont pas été gardées.
 - **Écartés** : `project-19-55-c101-copie` (copie exacte de `project-19-50-c101`) et `project-1_1…3` (aucune référence de coloris dans le nom).
-- **Pastilles de coloris** : la couleur de la monture et celle des verres ont été mesurées sur la photo de face.
+- **Pastilles de coloris** : les deux couleurs principales de la monture ont été mesurées sur la photo de face, en excluant le fond, les verres, l’ombre portée et les reflets. Une monture d’une seule teinte donne une pastille unie.
 - **Gamme « vue »** : les coloris aux verres les plus clairs ; les autres sont classés « soleil ».
 - Les prix et les descriptions sont fictifs. Les photos ont été réduites à 800 × 1067 px (40 Mo au lieu de 77).
 

@@ -133,8 +133,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Coloris : pastilles bicolores (couleur de la monture en haut, des
-        verres en bas), une par coloris du modèle
+     4. Coloris : pastilles bicolores (couleur principale de la monture en
+        haut, couleur secondaire en bas), une par coloris du modèle
      ------------------------------------------------------------------------ */
   function construireColoris(modele, colorisActif) {
     var liste = document.querySelector(".coloris-liste");

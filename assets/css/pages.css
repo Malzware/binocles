@@ -345,7 +345,7 @@ body[data-page="accueil"] .site-header.est-defile {
   gap: 10px;
 }
 
-/* Moitié haute : couleur 1, moitié basse : couleur 2 */
+/* Moitié haute : couleur principale de la monture, moitié basse : couleur secondaire */
 .coloris-pastille {
   width: 20px;
   height: 20px;
