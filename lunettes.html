@@ -88,32 +88,24 @@
   <main id="contenu">
 
     <!-- ==================================================================
-         EN-TÊTE — titre, filtres par gamme et tri par prix
-         Les filtres et le tri sont gérés par assets/js/lunettes.js
+         EN-TÊTE — titre, nombre de montures et tri par prix
+         La gamme (soleil, vue, nouveautés) se choisit dans le sous-menu
+         « Lunettes » : lunettes.html?filtre=soleil. Voir assets/js/lunettes.js
          ================================================================== -->
     <section class="catalogue gouttiere" aria-labelledby="catalogue-titre">
       <div class="catalogue-entete">
-        <h1 id="catalogue-titre" class="t-h2">Nos derniers arrivages</h1>
+        <h1 id="catalogue-titre" class="t-lead">Nos derniers arrivages</h1>
 
-        <div class="catalogue-outils">
-          <div class="filtres" role="group" aria-label="Filtrer par gamme">
-            <button type="button" class="filtre" data-filtre="tout" aria-pressed="true">Tout</button>
-            <button type="button" class="filtre" data-filtre="soleil" aria-pressed="false">Soleil</button>
-            <button type="button" class="filtre" data-filtre="vue" aria-pressed="false">Vue</button>
-            <button type="button" class="filtre" data-filtre="nouveautes" aria-pressed="false">Nouveautés</button>
-          </div>
-
-          <div class="catalogue-tri">
-            <p class="catalogue-compteur t-caption t-muted" aria-live="polite"><span data-compteur>24</span> montures</p>
-            <label class="tri">
-              <span>Trier<span class="d-none d-lg-inline"> par</span> :</span>
-              <select id="tri" name="tri">
-                <option value="prix-croissant">prix croissant</option>
-                <option value="prix-decroissant">prix décroissant</option>
-                <option value="nouveautes">nouveautés d’abord</option>
-              </select>
-            </label>
-          </div>
+        <div class="catalogue-tri">
+          <p class="catalogue-compteur t-caption t-muted" aria-live="polite"><span data-compteur>24</span> montures</p>
+          <label class="tri">
+            <span>Trier<span class="d-none d-lg-inline"> par</span> :</span>
+            <select id="tri" name="tri">
+              <option value="prix-croissant">prix croissant</option>
+              <option value="prix-decroissant">prix décroissant</option>
+              <option value="nouveautes">nouveautés d’abord</option>
+            </select>
+          </label>
         </div>
       </div>
 
