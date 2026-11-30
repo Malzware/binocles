@@ -1,9 +1,9 @@
 /* ==========================================================================
    Binocles — Page Lunettes (liste des montures)
-   1. Filtres par gamme : Tout / Soleil / Vue / Nouveautés
+   1. Filtre par gamme, choisi dans le sous-menu « Lunettes » :
+      lunettes.html?filtre=soleil | vue | nouveautes (sans filtre : tout)
    2. Tri : prix croissant, prix décroissant, nouveautés d'abord
    3. Bouton « Voir plus de montures » (mobile : 8 montures par page)
-   Le filtre peut être choisi depuis le sous-menu : lunettes.html?filtre=soleil
    Nécessite : produits.js et catalogue.js.
    ========================================================================== */
 
@@ -20,7 +20,15 @@
     affichees: PAR_PAGE_MOBILE
   };
 
-  var grille, compteur, boutonVoirPlus, messageVide, boutonsFiltre, selectTri;
+  /* Titre de la page selon la gamme choisie */
+  var TITRES = {
+    tout: "Nos derniers arrivages",
+    soleil: "Lunettes de soleil",
+    vue: "Lunettes de vue",
+    nouveautes: "Nouveautés"
+  };
+
+  var grille, titre, compteur, boutonVoirPlus, messageVide, selectTri;
 
   /* ------------------------------------------------------------------------
      1. Filtrage : renvoie les montures de la gamme choisie
@@ -67,21 +75,14 @@
     messageVide.hidden = resultats.length > 0;
     boutonVoirPlus.hidden = limite >= resultats.length;
 
-    // État visuel des boutons de filtre
-    boutonsFiltre.forEach(function (bouton) {
-      bouton.setAttribute("aria-pressed", String(bouton.dataset.filtre === etat.filtre));
-    });
   }
 
-  /* Garde le filtre dans l'URL, pour pouvoir partager ou recharger la page */
-  function enregistrerFiltreDansUrl() {
-    var url = new URL(window.location.href);
-    if (etat.filtre === "tout") {
-      url.searchParams.delete("filtre");
-    } else {
-      url.searchParams.set("filtre", etat.filtre);
+  /* Affiche le nom de la gamme dans le titre et l'onglet du navigateur */
+  function afficherTitre() {
+    titre.textContent = TITRES[etat.filtre];
+    if (etat.filtre !== "tout") {
+      document.title = TITRES[etat.filtre] + " — Binocles Metz";
     }
-    window.history.replaceState(null, "", url);
   }
 
   /* Lit le filtre demandé dans l'URL (liens du sous-menu « Lunettes ») */
@@ -97,15 +98,6 @@
      Écouteurs d'événements
      ------------------------------------------------------------------------ */
   function brancherEvenements() {
-    boutonsFiltre.forEach(function (bouton) {
-      bouton.addEventListener("click", function () {
-        etat.filtre = bouton.dataset.filtre;
-        etat.affichees = PAR_PAGE_MOBILE; // on repart de la première page
-        enregistrerFiltreDansUrl();
-        mettreAJour();
-      });
-    });
-
     selectTri.addEventListener("change", function () {
       etat.tri = selectTri.value;
       mettreAJour();
@@ -124,13 +116,14 @@
     grille = document.getElementById("grille-lunettes");
     if (!grille) return;
 
+    titre = document.getElementById("catalogue-titre");
     compteur = document.querySelector("[data-compteur]");
     boutonVoirPlus = document.querySelector(".voir-plus");
     messageVide = document.querySelector(".catalogue-vide");
-    boutonsFiltre = document.querySelectorAll(".filtre");
     selectTri = document.getElementById("tri");
 
     lireFiltreDepuisUrl();
+    afficherTitre();
     brancherEvenements();
     mettreAJour();
   });
