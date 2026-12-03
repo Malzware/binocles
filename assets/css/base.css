@@ -38,11 +38,12 @@ video {
 }
 
 /* --------------------------------------------------------------------------
-   2. Typographie : une classe par style de texte Figma
+   2. Typographie : deux familles aux rôles strictement séparés
+      - Iosevka Charon (700, majuscules) : tous les titres et sur-titres
+      - Inter (400 / 500) : textes courants, navigation, prix, liens et formulaires
    -------------------------------------------------------------------------- */
 
-/* Les titres HTML n'ont pas de style propre : leur apparence dépend de la
-   classe utilisée (la maquette mélange titres Iosevka et titres Inter). */
+/* Les titres HTML héritent puis reçoivent leur niveau via les classes .t-* */
 h1, h2, h3, h4 {
   font-family: inherit;
   font-size: inherit;
@@ -51,31 +52,26 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
-/* Titres en Iosevka Charon, majuscules */
+/* Titres en Iosevka Charon, gras, majuscules */
 .t-title, .t-h2, .t-h3 {
   font-family: var(--font-titre);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--lh-titre);
   text-transform: uppercase;
 }
 
-.t-title { font-size: var(--fs-title); }   /* titres de page, cartes de confirmation */
-.t-h2    { font-size: var(--fs-h2); }      /* noms des membres de l'équipe */
-.t-h3    { font-size: var(--fs-h3); }
+.t-title { font-size: var(--fs-title); }   /* H1 principaux */
+.t-h2    { font-size: var(--fs-h2); }      /* titres de section, noms d'équipe */
+.t-h3    { font-size: var(--fs-h3); }      /* accordéons, titre du panier */
 
-/* Sur-titre gris en Iosevka (colonnes du footer, cartes de confirmation) */
+/* Sur-titre gris en Iosevka : harmonisé sur tout le site (en-têtes, coordonnées, footer, panier) */
 .t-surtitre {
   font-family: var(--font-titre);
   font-weight: 700;
-  font-size: var(--fs-h3);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-titre);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--c-gris-texte);
-  margin: 0;
-}
-
-/* Libellé gris en Inter (« L'équipe », « La boutique », « Téléphone »…) */
-.t-libelle {
-  font-size: var(--fs-body);
   color: var(--c-gris-texte);
   margin: 0;
 }
@@ -83,9 +79,8 @@ h1, h2, h3, h4 {
 .t-body-l  { font-size: var(--fs-body-l); }
 .t-body    { font-size: var(--fs-body); }
 .t-caption { font-size: var(--fs-caption); }
-.t-lead    { font-size: var(--fs-lead); line-height: 1.3; } /* titres de section en Inter */
 .t-muted   { color: var(--c-gris-texte); }
-.t-lien-l  { font-size: 20px; } /* grands liens soulignés (« Nous rendre visite ») */
+.t-lien-l  { font-size: var(--fs-body-l); } /* grands liens soulignés */
 
 p { margin: 0; }
 

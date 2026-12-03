@@ -317,7 +317,7 @@
 }
 
 .fiche-prix {
-  font-size: 20px;
+  font-size: var(--fs-body-l);
   white-space: nowrap;
 }
 
@@ -375,7 +375,7 @@
   align-self: center;
 }
 
-/* ----- Accordéon des détails : titre en Inter + chevron ----- */
+/* ----- Accordéon des détails : titre en Iosevka (t-h3) + chevron ----- */
 .fiche-details {
   --bs-accordion-border-color: var(--c-gris-trait);
   --bs-accordion-btn-focus-box-shadow: none;
@@ -398,7 +398,11 @@
 }
 
 .fiche-details .accordion-button {
-  font-size: 20px;
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-titre);
+  text-transform: uppercase;
   color: var(--c-noir);
   box-shadow: none; /* pas de trait sous le titre d'un volet ouvert */
 }
@@ -428,21 +432,6 @@
   flex-direction: column;
   gap: 16px;
   padding-bottom: 16px;
-}
-
-/* ----- Notification « ajouté au panier » ----- */
-.toast-binocles {
-  border: 0;
-  border-radius: 0;
-  background-color: var(--c-encre);
-  color: var(--c-blanc);
-}
-
-.toast-binocles .toast-body {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
 }
 
 /* ----- Fiche produit desktop : photos empilées | informations fixes ----- */
@@ -566,7 +555,23 @@
 .cabinet-texte {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+}
+
+.cabinet-avantages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--c-gris-texte);
+  font-size: var(--fs-caption);
+}
+
+.cabinet-avantages li::before {
+  content: "— ";
+  color: var(--c-noir);
 }
 
 .cabinet-texte a {
@@ -593,17 +598,14 @@
     aspect-ratio: 741 / 891;
   }
 
-  /* Colonne de texte étroite, centrée dans la moitié droite */
+  /* Colonne de texte lisible et équilibrée, centrée dans la moitié droite */
   .cabinet-texte {
-    align-items: center;
+    align-items: flex-start;
+    padding: 0 clamp(32px, 8vw, 120px);
   }
 
   .cabinet-texte > * {
-    width: 272px;
-  }
-
-  .cabinet-texte a {
-    align-self: center;
+    max-width: 460px;
   }
 }
 
@@ -615,8 +617,14 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-top: 48px;
+  padding-top: 40px;
   padding-bottom: 48px;
+}
+
+.rendez-vous-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .rendez-vous-bouton {
@@ -633,8 +641,12 @@
     gap: 32px;
     max-width: calc(712px + 2 * var(--gouttiere));
     margin: 0 auto;
-    padding-top: 150px;
-    padding-bottom: 150px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .rendez-vous-entete {
+    gap: 16px;
   }
 
   /* Bouton de 200 px : le libellé tient sur une ligne avec un retrait réduit */
@@ -870,15 +882,11 @@
   gap: 16px;
 }
 
-/* Mobile : titre puis lien en dessous, en petit */
+/* Mobile : titre puis lien en dessous */
 .carte-acces .section-entete {
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-}
-
-.carte-acces-lien {
-  font-size: var(--fs-caption);
+  gap: 8px;
 }
 
 .carte-acces-cadre {
@@ -938,10 +946,6 @@
   .carte-acces .section-entete {
     flex-direction: row;
     align-items: center;
-  }
-
-  .carte-acces-lien {
-    font-size: var(--fs-body-l);
   }
 
   .carte-acces-cadre {

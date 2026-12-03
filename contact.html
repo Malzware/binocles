@@ -26,8 +26,8 @@
 
   <!-- ====================================================================
        EN-TÊTE — barre de navigation commune à toutes les pages
-       Desktop : liens à gauche et à droite, logo au centre, sous-menu au survol.
-       Mobile : logo + bouton burger qui ouvre un menu plein écran (offcanvas).
+       Desktop : 3 liens à gauche, logo au centre, 3 éléments à droite (dont Panier).
+       Mobile : logo + accès Panier + bouton burger (menu plein écran offcanvas).
        ==================================================================== -->
   <header class="site-header fixed-top">
     <nav class="navbar navbar-expand-lg gouttiere" aria-label="Navigation principale">
@@ -35,9 +35,12 @@
         <img src="assets/img/logo-binocles.svg" alt="Binocles" width="164" height="39">
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-label="Ouvrir le menu">
-        <img src="assets/img/icons/burger.svg" alt="" width="28" height="28">
-      </button>
+      <div class="navbar-actions-mobile">
+        <button class="nav-link nav-panier" type="button" data-bs-toggle="offcanvas" data-bs-target="#tiroir-panier" aria-controls="tiroir-panier">Panier (<span data-panier-compteur>0</span>)</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <img src="assets/img/icons/burger.svg" alt="" width="28" height="28">
+        </button>
+      </div>
 
       <div class="offcanvas offcanvas-end menu-principal" tabindex="-1" id="menu-principal" aria-labelledby="menu-principal-titre">
         <!-- En-tête du menu mobile (masqué sur desktop) -->
@@ -51,7 +54,7 @@
         </div>
 
         <div class="offcanvas-body">
-          <!-- Groupe gauche : Lunettes (avec sous-menu) · Ophtalmologie -->
+          <!-- Groupe gauche : Lunettes (avec sous-menu) · Ophtalmologie · Rendez-vous -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="lunettes.html" data-page-lien="lunettes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Lunettes</a>
@@ -63,12 +66,16 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="ophtalmologie.html" data-page-lien="ophtalmologie">Ophtalmologie</a></li>
+            <li class="nav-item"><a class="nav-link" href="rendez-vous.html" data-page-lien="rendez-vous">Rendez-vous</a></li>
           </ul>
 
-          <!-- Groupe droit : Équipe · Contact -->
+          <!-- Groupe droit : Équipe · Contact · Panier -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item"><a class="nav-link" href="equipe.html" data-page-lien="equipe">Équipe</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html" data-page-lien="contact">Contact</a></li>
+            <li class="nav-item d-none d-lg-flex">
+              <button class="nav-link nav-panier" type="button" data-bs-toggle="offcanvas" data-bs-target="#tiroir-panier" aria-controls="tiroir-panier">Panier (<span data-panier-compteur>0</span>)</button>
+            </li>
           </ul>
 
           <!-- Bas du menu mobile : appel à l'action + réseaux sociaux -->
@@ -91,9 +98,9 @@
          EN-TÊTE DE PAGE
          ================================================================== -->
     <section class="entete-page gouttiere" aria-labelledby="contact-titre">
-      <p class="t-libelle t-caption">Contact</p>
+      <p class="t-surtitre">Contact</p>
       <h1 id="contact-titre" class="t-title">Une question ? Écrivez-nous ou passez nous voir</h1>
-      <p class="entete-page-intro">
+      <p class="entete-page-intro t-body-l">
         <span class="d-none d-lg-inline">Conseil sur une monture, suivi de commande ou rendez-vous au cabinet : notre</span><span class="d-lg-none">Notre</span>
         équipe vous répond sous 24 h, du lundi au samedi.
       </p>
@@ -108,23 +115,23 @@
       <!-- Coordonnées de la boutique -->
       <section class="coordonnees" aria-label="Coordonnées de la boutique">
         <address class="coordonnees-bloc">
-          <h2 class="t-libelle">La boutique</h2>
+          <h2 class="t-surtitre">La boutique</h2>
           <p class="t-body-l">Binocles<span class="d-lg-none"> —</span><br class="d-none d-lg-inline"> 12 rue Serpenoise<br>57000 Metz</p>
         </address>
 
         <div class="coordonnees-ligne">
           <div class="coordonnees-bloc">
-            <h2 class="t-libelle">Téléphone</h2>
+            <h2 class="t-surtitre">Téléphone</h2>
             <p class="t-body-l"><a href="tel:+33387123456">03 87 12 34 56</a></p>
           </div>
           <div class="coordonnees-bloc">
-            <h2 class="t-libelle">Email</h2>
+            <h2 class="t-surtitre">Email</h2>
             <p class="t-body-l"><a href="mailto:bonjour@binocles-metz.fr">bonjour@binocles-metz.fr</a></p>
           </div>
         </div>
 
         <div class="coordonnees-bloc">
-          <h2 class="t-libelle">Horaires<span class="d-none d-lg-inline"> de la boutique</span></h2>
+          <h2 class="t-surtitre">Horaires<span class="d-none d-lg-inline"> de la boutique</span></h2>
           <ul class="coordonnees-liste">
             <li>Lundi : 14 h – 19 h</li>
             <li>Mardi – samedi : 10 h – 19 h</li>
@@ -133,7 +140,7 @@
         </div>
 
         <div class="coordonnees-bloc">
-          <h2 class="t-libelle">Suivez-nous</h2>
+          <h2 class="t-surtitre">Suivez-nous</h2>
           <ul class="coordonnees-liste">
             <li><a class="lien-souligne" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram — @binocles.metz</a></li>
             <li><a class="lien-souligne" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook — Binocles Metz</a></li>
@@ -145,8 +152,8 @@
       <!-- Carte Google Maps -->
       <section class="carte-acces" aria-labelledby="carte-titre">
         <div class="section-entete">
-          <h2 id="carte-titre" class="t-lead text-uppercase">Nous trouver</h2>
-          <a class="lien-souligne carte-acces-lien" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Serpenoise+57000+Metz" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          <h2 id="carte-titre" class="t-h2">Nous trouver</h2>
+          <a class="t-lien-l lien-souligne" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+Serpenoise+57000+Metz" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
         </div>
         <div class="carte-acces-cadre">
           <iframe src="https://www.google.com/maps?q=12+rue+Serpenoise,+57000+Metz&amp;z=16&amp;output=embed" title="Plan d'accès à la boutique Binocles, 12 rue Serpenoise à Metz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -155,7 +162,7 @@
 
       <!-- Formulaire de contact (formulaires.js) -->
       <section class="contact-formulaire" aria-labelledby="formulaire-titre">
-        <h2 id="formulaire-titre" class="t-lead masque-desktop">Écrivez-nous</h2>
+        <h2 id="formulaire-titre" class="t-h2 masque-desktop">Écrivez-nous</h2>
         <form class="formulaire formulaire-compact" id="formulaire-contact" novalidate data-confirmation="#modale-message">
           <div class="champ">
             <label for="contact-nom">Nom et prénom</label>
@@ -211,10 +218,64 @@
   <div class="modal fade modale-confirmation" id="modale-message" tabindex="-1" aria-labelledby="modale-message-titre" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <p class="t-libelle t-caption">Message envoyé</p>
-        <h2 class="t-title" id="modale-message-titre">Merci, on vous répond vite</h2>
+        <p class="t-surtitre">Message envoyé</p>
+        <h2 class="t-h2" id="modale-message-titre">Merci, on vous répond vite</h2>
         <p class="t-body-l">Votre message est bien parti. Notre équipe vous répond sous 24 h, du lundi au samedi.</p>
         <a class="btn btn-binocles w-100" href="index.html">Retour à l’accueil</a>
+        <button type="button" class="lien lien-souligne" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       TIROIR PANIER — panneau latéral droit commun à toutes les pages (panier.js)
+       ==================================================================== -->
+  <aside class="offcanvas offcanvas-end tiroir-panier" tabindex="-1" id="tiroir-panier" aria-labelledby="tiroir-panier-titre">
+    <div class="panier-entete">
+      <h2 id="tiroir-panier-titre" class="t-h3">Panier (<span data-panier-compteur>0</span>)</h2>
+      <button type="button" class="menu-fermer" data-bs-dismiss="offcanvas" aria-label="Fermer le panier">
+        <img src="assets/img/icons/close.svg" alt="" width="24" height="24">
+      </button>
+    </div>
+
+    <div class="offcanvas-body panier-corps">
+      <div class="panier-vide">
+        <p class="t-muted">Votre panier est vide.</p>
+        <a class="lien-souligne" href="lunettes.html">Découvrir la collection</a>
+      </div>
+
+      <p class="t-surtitre panier-libelle-produit" hidden>Produit</p>
+      <ul class="panier-liste" hidden></ul>
+    </div>
+
+    <div class="panier-pied" hidden>
+      <button type="button" class="panier-note-toggle" id="panier-note-toggle" aria-expanded="false" aria-controls="panier-note-zone">
+        <span>Ajouter des notes de commande</span>
+        <span class="panier-note-icone" aria-hidden="true">+</span>
+      </button>
+      <div class="panier-note-zone" id="panier-note-zone" hidden>
+        <label class="visually-hidden" for="panier-note">Notes de commande</label>
+        <textarea id="panier-note" placeholder="Précisions de livraison, correction, message cadeau…"></textarea>
+      </div>
+
+      <div class="panier-soustotal">
+        <span class="panier-soustotal-libelle">Sous-total</span>
+        <span class="panier-soustotal-montant" data-panier-soustotal>0 € EUR</span>
+      </div>
+
+      <button type="button" class="btn btn-binocles w-100" id="panier-payer">Procéder au paiement</button>
+      <p class="panier-mention t-caption t-muted">hors taxes et frais de livraison</p>
+    </div>
+  </aside>
+
+  <!-- Confirmation de commande fictive (site de démonstration sans paiement) -->
+  <div class="modal fade modale-confirmation" id="modale-commande" tabindex="-1" aria-labelledby="modale-commande-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <p class="t-surtitre">Commande enregistrée</p>
+        <h2 class="t-h2" id="modale-commande-titre">Merci pour votre visite</h2>
+        <p class="t-body-l">Binocles est un site de démonstration : votre sélection a bien été validée sans aucun paiement réel.</p>
+        <a class="btn btn-binocles w-100" href="lunettes.html">Continuer la visite</a>
         <button type="button" class="lien lien-souligne" data-bs-dismiss="modal">Fermer</button>
       </div>
     </div>
@@ -278,6 +339,7 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/panier.js"></script>
   <script src="assets/js/formulaires.js"></script>
 </body>
 </html>

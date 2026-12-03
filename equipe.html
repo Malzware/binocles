@@ -26,8 +26,8 @@
 
   <!-- ====================================================================
        EN-TÊTE — barre de navigation commune à toutes les pages
-       Desktop : liens à gauche et à droite, logo au centre, sous-menu au survol.
-       Mobile : logo + bouton burger qui ouvre un menu plein écran (offcanvas).
+       Desktop : 3 liens à gauche, logo au centre, 3 éléments à droite (dont Panier).
+       Mobile : logo + accès Panier + bouton burger (menu plein écran offcanvas).
        ==================================================================== -->
   <header class="site-header fixed-top">
     <nav class="navbar navbar-expand-lg gouttiere" aria-label="Navigation principale">
@@ -35,9 +35,12 @@
         <img src="assets/img/logo-binocles.svg" alt="Binocles" width="164" height="39">
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-label="Ouvrir le menu">
-        <img src="assets/img/icons/burger.svg" alt="" width="28" height="28">
-      </button>
+      <div class="navbar-actions-mobile">
+        <button class="nav-link nav-panier" type="button" data-bs-toggle="offcanvas" data-bs-target="#tiroir-panier" aria-controls="tiroir-panier">Panier (<span data-panier-compteur>0</span>)</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <img src="assets/img/icons/burger.svg" alt="" width="28" height="28">
+        </button>
+      </div>
 
       <div class="offcanvas offcanvas-end menu-principal" tabindex="-1" id="menu-principal" aria-labelledby="menu-principal-titre">
         <!-- En-tête du menu mobile (masqué sur desktop) -->
@@ -51,7 +54,7 @@
         </div>
 
         <div class="offcanvas-body">
-          <!-- Groupe gauche : Lunettes (avec sous-menu) · Ophtalmologie -->
+          <!-- Groupe gauche : Lunettes (avec sous-menu) · Ophtalmologie · Rendez-vous -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="lunettes.html" data-page-lien="lunettes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Lunettes</a>
@@ -63,12 +66,16 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="ophtalmologie.html" data-page-lien="ophtalmologie">Ophtalmologie</a></li>
+            <li class="nav-item"><a class="nav-link" href="rendez-vous.html" data-page-lien="rendez-vous">Rendez-vous</a></li>
           </ul>
 
-          <!-- Groupe droit : Équipe · Contact -->
+          <!-- Groupe droit : Équipe · Contact · Panier -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item"><a class="nav-link" href="equipe.html" data-page-lien="equipe">Équipe</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html" data-page-lien="contact">Contact</a></li>
+            <li class="nav-item d-none d-lg-flex">
+              <button class="nav-link nav-panier" type="button" data-bs-toggle="offcanvas" data-bs-target="#tiroir-panier" aria-controls="tiroir-panier">Panier (<span data-panier-compteur>0</span>)</button>
+            </li>
           </ul>
 
           <!-- Bas du menu mobile : appel à l'action + réseaux sociaux -->
@@ -91,9 +98,9 @@
          EN-TÊTE DE PAGE
          ================================================================== -->
     <section class="entete-page gouttiere" aria-labelledby="equipe-titre">
-      <p class="t-libelle t-caption">L’équipe</p>
+      <p class="t-surtitre">L’équipe</p>
       <h1 id="equipe-titre" class="t-title">Quatre regards, une même exigence</h1>
-      <p class="entete-page-intro">Opticien, ophtalmologiste, créatif : chez Binocles, chacun apporte son expertise pour que vous trouviez la monture qui vous ressemble et la vue qui vous convient.</p>
+      <p class="entete-page-intro t-body-l">Opticien, ophtalmologiste, créatif : chez Binocles, chacun apporte son expertise pour que vous trouviez la monture qui vous ressemble et la vue qui vous convient.</p>
     </section>
 
     <!-- ==================================================================
@@ -108,7 +115,7 @@
       <article class="carte-membre" tabindex="0" aria-describedby="bio-victor">
         <div class="membre-visuel">
           <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
-          <p class="membre-bio-survol t-lead" aria-hidden="true">Passionné de design et de lunetterie, Victor a fondé Binocles pour réunir à Metz des montures pointues et un vrai service de santé visuelle.</p>
+          <p class="membre-bio-survol t-body-l" aria-hidden="true">Passionné de design et de lunetterie, Victor a fondé Binocles pour réunir à Metz des montures pointues et un vrai service de santé visuelle.</p>
         </div>
         <div class="membre-infos">
           <h2 class="t-h2">Victor Briaux</h2>
@@ -120,7 +127,7 @@
       <article class="carte-membre" tabindex="0" aria-describedby="bio-enzo">
         <div class="membre-visuel">
           <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
-          <p class="membre-bio-survol t-lead" aria-hidden="true">Enzo vous conseille sur le choix de vos verres et de votre monture, puis réalise l’ajustement en boutique.</p>
+          <p class="membre-bio-survol t-body-l" aria-hidden="true">Enzo vous conseille sur le choix de vos verres et de votre monture, puis réalise l’ajustement en boutique.</p>
         </div>
         <div class="membre-infos">
           <h2 class="t-h2">Enzo Mauricio</h2>
@@ -132,7 +139,7 @@
       <article class="carte-membre" tabindex="0" aria-describedby="bio-quentin">
         <div class="membre-visuel">
           <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
-          <p class="membre-bio-survol t-lead" aria-hidden="true">Quentin assure les examens de vue et les dépistages. Il veille à ce que chaque patient reparte avec un diagnostic clair.</p>
+          <p class="membre-bio-survol t-body-l" aria-hidden="true">Quentin assure les examens de vue et les dépistages. Il veille à ce que chaque patient reparte avec un diagnostic clair.</p>
         </div>
         <div class="membre-infos">
           <h2 class="t-h2">Quentin Chudeau</h2>
@@ -144,7 +151,7 @@
       <article class="carte-membre" tabindex="0" aria-describedby="bio-george">
         <div class="membre-visuel">
           <div class="membre-photo membre-photo-attente"><span>Photo à venir</span></div>
-          <p class="membre-bio-survol t-lead" aria-hidden="true">George imagine l’identité de Binocles, des vitrines au site web, et sélectionne les collections de la boutique.</p>
+          <p class="membre-bio-survol t-body-l" aria-hidden="true">George imagine l’identité de Binocles, des vitrines au site web, et sélectionne les collections de la boutique.</p>
         </div>
         <div class="membre-infos">
           <h2 class="t-h2">George Kitoka Mokemba</h2>
@@ -165,8 +172,8 @@
         <img class="histoire-photo" src="assets/img/equipe/histoire-mobile.jpg" alt="La boutique Binocles et sa sélection de montures" width="1200" height="1800" loading="lazy">
       </picture>
       <div class="histoire-texte">
-        <p class="t-libelle">Notre histoire</p>
-        <h2 id="histoire-titre" class="t-title">Binocles, opticien indépendant à Metz</h2>
+        <p class="t-surtitre">Notre histoire</p>
+        <h2 id="histoire-titre" class="t-h2">Binocles, opticien indépendant à Metz</h2>
         <p class="t-body-l">Ouverte en 2019 au cœur de Metz, la boutique Binocles est née d’une idée simple : choisir ses lunettes doit être un plaisir, et prendre soin de ses yeux ne devrait jamais être compliqué.</p>
         <p class="t-body-l d-none d-lg-block">Nous sélectionnons des créateurs indépendants, travaillons avec des verres de qualité et accueillons notre cabinet d’ophtalmologie sous le même toit.</p>
         <a class="t-lien-l lien-souligne" href="contact.html">Nous rendre visite</a>
@@ -174,6 +181,60 @@
     </section>
 
   </main>
+
+  <!-- ====================================================================
+       TIROIR PANIER — panneau latéral droit commun à toutes les pages (panier.js)
+       ==================================================================== -->
+  <aside class="offcanvas offcanvas-end tiroir-panier" tabindex="-1" id="tiroir-panier" aria-labelledby="tiroir-panier-titre">
+    <div class="panier-entete">
+      <h2 id="tiroir-panier-titre" class="t-h3">Panier (<span data-panier-compteur>0</span>)</h2>
+      <button type="button" class="menu-fermer" data-bs-dismiss="offcanvas" aria-label="Fermer le panier">
+        <img src="assets/img/icons/close.svg" alt="" width="24" height="24">
+      </button>
+    </div>
+
+    <div class="offcanvas-body panier-corps">
+      <div class="panier-vide">
+        <p class="t-muted">Votre panier est vide.</p>
+        <a class="lien-souligne" href="lunettes.html">Découvrir la collection</a>
+      </div>
+
+      <p class="t-surtitre panier-libelle-produit" hidden>Produit</p>
+      <ul class="panier-liste" hidden></ul>
+    </div>
+
+    <div class="panier-pied" hidden>
+      <button type="button" class="panier-note-toggle" id="panier-note-toggle" aria-expanded="false" aria-controls="panier-note-zone">
+        <span>Ajouter des notes de commande</span>
+        <span class="panier-note-icone" aria-hidden="true">+</span>
+      </button>
+      <div class="panier-note-zone" id="panier-note-zone" hidden>
+        <label class="visually-hidden" for="panier-note">Notes de commande</label>
+        <textarea id="panier-note" placeholder="Précisions de livraison, correction, message cadeau…"></textarea>
+      </div>
+
+      <div class="panier-soustotal">
+        <span class="panier-soustotal-libelle">Sous-total</span>
+        <span class="panier-soustotal-montant" data-panier-soustotal>0 € EUR</span>
+      </div>
+
+      <button type="button" class="btn btn-binocles w-100" id="panier-payer">Procéder au paiement</button>
+      <p class="panier-mention t-caption t-muted">hors taxes et frais de livraison</p>
+    </div>
+  </aside>
+
+  <!-- Confirmation de commande fictive (site de démonstration sans paiement) -->
+  <div class="modal fade modale-confirmation" id="modale-commande" tabindex="-1" aria-labelledby="modale-commande-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <p class="t-surtitre">Commande enregistrée</p>
+        <h2 class="t-h2" id="modale-commande-titre">Merci pour votre visite</h2>
+        <p class="t-body-l">Binocles est un site de démonstration : votre sélection a bien été validée sans aucun paiement réel.</p>
+        <a class="btn btn-binocles w-100" href="lunettes.html">Continuer la visite</a>
+        <button type="button" class="lien lien-souligne" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ====================================================================
        PIED DE PAGE — commun à toutes les pages
@@ -233,6 +294,7 @@
   <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/panier.js"></script>
   <script src="assets/js/equipe.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
      4. Mises en page de section (en-têtes)
      5. Formulaires
      6. Fenêtre de confirmation
+     7. Tiroir Panier (offcanvas latéral droit)
    ========================================================================== */
 
 /* ==========================================================================
@@ -36,6 +37,23 @@
   padding: 0;
 }
 
+/* Dans l'en-tête, aucun changement de niveau de gris au survol */
+.site-header .site-logo:hover,
+.site-header .site-logo:active,
+.site-header .navbar-toggler:hover,
+.site-header .navbar-toggler:active,
+.site-header .menu-fermer:hover,
+.site-header .menu-fermer:active {
+  opacity: 1;
+}
+
+/* Actions mobiles à droite de la barre (Panier + bouton burger) */
+.navbar-actions-mobile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 /* Bouton burger */
 .navbar-toggler {
   border: 0;
@@ -48,20 +66,37 @@
 }
 
 /* ----- Liens principaux (style commun mobile et desktop) ----- */
+/* Retour visuel au survol dans le header : soulignement du texte uniquement,
+   sans éclaircir ni modifier le niveau de gris. */
 .site-header .nav-link {
   font-family: var(--font-texte);
   color: var(--c-noir);
-  transition: opacity var(--transition);
+  background: none;
+  border: 0;
+  text-decoration: none;
 }
 
 .site-header .nav-link:hover,
-.site-header .nav-link:active {
+.site-header .nav-link:active,
+.site-header .nav-link:focus-visible {
   color: var(--c-noir);
-  opacity: 0.5;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .site-header .nav-link:focus {
   color: var(--c-noir);
+}
+
+/* Bouton Panier dans l'en-tête (mobile et desktop) */
+.site-header .nav-panier {
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+  padding: 10px 0;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 /* Page en cours : lien souligné (classe ajoutée par main.js) */
@@ -90,6 +125,7 @@
   background: none;
   border: 0;
   padding: 0;
+  cursor: pointer;
 }
 
 .menu-principal .offcanvas-body {
@@ -103,7 +139,7 @@
 }
 
 .menu-principal .nav-link {
-  font-size: var(--fs-lead);
+  font-size: var(--fs-h2);
   line-height: 1.3;
   padding: 20px 0;
 }
@@ -138,17 +174,21 @@
 }
 
 .menu-principal .sous-menu .dropdown-item {
-  font-size: 20px;
+  font-size: var(--fs-body);
+  color: var(--c-noir);
   padding: 6px 0;
   background: none;
-  transition: opacity var(--transition);
 }
 
 .menu-principal .sous-menu .dropdown-item:hover,
-.menu-principal .sous-menu .dropdown-item:active {
+.menu-principal .sous-menu .dropdown-item:active,
+.menu-principal .sous-menu .dropdown-item:focus-visible {
   color: var(--c-noir);
   background: none;
-  opacity: 0.5;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .menu-bas {
@@ -158,10 +198,21 @@
   padding-top: 32px;
 }
 
+.menu-bas a:not(.btn):hover,
+.menu-bas a:not(.btn):active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ----- Navigation desktop (à partir de 992 px) ----- */
 @media (min-width: 992px) {
   .site-logo img {
     width: 164px;
+  }
+
+  .navbar-actions-mobile {
+    display: none;
   }
 
   /* Le logo est centré dans la barre, indépendamment des deux groupes de liens */
@@ -214,11 +265,11 @@
     margin: 0;
     padding: 20px;
     border: 1px solid var(--c-gris-trait);
-    min-width: 255px;
+    min-width: 240px;
   }
 
   .menu-principal .sous-menu .dropdown-item {
-    font-size: var(--fs-body);
+    font-size: var(--fs-caption);
     padding: 6px 0;
   }
 
@@ -472,7 +523,7 @@
   }
 
   .carte-produit-prix {
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--c-gris-texte);
   }
 }
 
@@ -580,13 +631,7 @@
   min-height: 96px;
 }
 
-/* Formulaire de contact : champs en texte plus petit (Caption) */
-.formulaire-compact .champ input,
-.formulaire-compact .champ select,
-.formulaire-compact .champ textarea {
-  font-size: var(--fs-caption);
-}
-
+/* Formulaire de contact : zone de message légèrement plus haute */
 .formulaire-compact .champ textarea {
   min-height: 120px;
 }
@@ -677,10 +722,6 @@
     align-items: center;
   }
 
-  .champ-case label {
-    font-size: var(--fs-body);
-  }
-
   .formulaire .btn-binocles {
     min-height: 56px;
   }
@@ -724,5 +765,201 @@
 
   .modale-confirmation .modal-content {
     padding: 48px 40px;
+  }
+}
+
+/* ==========================================================================
+   7. Tiroir Panier (composant Bootstrap Offcanvas latéral droit)
+   ========================================================================== */
+
+.tiroir-panier.offcanvas {
+  --bs-offcanvas-width: 100%;
+  --bs-offcanvas-bg: var(--c-blanc);
+  --bs-offcanvas-transition: transform 0.3s ease;
+  border-left: 1px solid var(--c-gris-trait);
+}
+
+.panier-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--c-gris-trait);
+}
+
+.panier-entete .menu-fermer:hover,
+.panier-entete .menu-fermer:active {
+  opacity: 0.5;
+}
+
+.panier-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.panier-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.panier-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panier-article {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.panier-article-photo {
+  flex: 0 0 84px;
+  aspect-ratio: 4 / 5;
+  background-color: var(--c-gris-photo);
+  overflow: hidden;
+}
+
+.panier-article-photo:hover,
+.panier-article-photo:active {
+  opacity: 1;
+}
+
+.panier-article-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panier-article-infos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.panier-article-nom {
+  font-size: var(--fs-body);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.panier-article-prix {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+/* Sélecteur de quantité encadré (1 à 10) */
+.panier-qte {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 96px;
+  padding: 9px 36px 9px 12px;
+  border: 1px solid var(--c-noir);
+  border-radius: 0;
+  background: var(--c-blanc) url("../img/icons/chevron.svg") right 12px center / 12px no-repeat;
+  font-family: var(--font-texte);
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+  color: var(--c-noir);
+  cursor: pointer;
+}
+
+.panier-retirer {
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+/* Pied du tiroir : notes, sous-total, paiement, mention */
+.panier-pied {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--c-gris-trait);
+  background-color: var(--c-blanc);
+}
+
+.panier-note-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-texte);
+  font-size: var(--fs-caption);
+  color: var(--c-noir);
+  cursor: pointer;
+}
+
+.panier-note-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panier-note-icone {
+  font-size: var(--fs-body);
+  line-height: 1;
+}
+
+.panier-note-zone textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-gris-trait);
+  border-radius: 0;
+  font-family: var(--font-texte);
+  font-size: var(--fs-body);
+  color: var(--c-noir);
+  resize: vertical;
+}
+
+.panier-note-zone textarea:focus {
+  outline: none;
+  border-color: var(--c-noir);
+}
+
+.panier-soustotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 4px;
+}
+
+.panier-soustotal-libelle {
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panier-soustotal-montant {
+  font-size: var(--fs-body-l);
+  font-weight: 500;
+}
+
+.panier-mention {
+  font-style: italic;
+}
+
+@media (min-width: 576px) {
+  .tiroir-panier.offcanvas {
+    --bs-offcanvas-width: 440px;
   }
 }

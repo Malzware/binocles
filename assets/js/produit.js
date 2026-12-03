@@ -5,14 +5,15 @@
    3. Galerie photo (carrousel Bootstrap sur mobile, photos empilées sur desktop)
    4. Choix du coloris : une pastille par coloris, qui change photos et textes
    5. Détails : tous les volets de l'accordéon ouverts sur desktop
-   6. Ajout au panier (notification) et réservation en boutique
-   Nécessite : produits.js et catalogue.js.
+   6. Ajout au panier (tiroir latéral) et réservation en boutique
+   Nécessite : produits.js, catalogue.js et panier.js.
    ========================================================================== */
 
 (function () {
   "use strict";
 
   var DESKTOP = window.matchMedia("(min-width: 992px)");
+  var selection = { modele: null, coloris: null };
 
   /* Textes communs à toutes les montures (site fictif) */
   var VERRES = {
@@ -67,10 +68,12 @@
   }
 
   function afficherColoris(modele, coloris) {
+    selection.modele = modele;
+    selection.coloris = coloris;
+
     var nom = BinoclesCatalogue.nomComplet(modele, coloris);
     document.title = nom + " — Binocles Metz";
     remplir("nom", nom);
-    remplir("toast-nom", nom);
     remplir("coloris-nom", coloris.code);
     remplir("coloris-code", coloris.code.replace(/^C/, ""));
     remplir("materiaux", VERRES[coloris.categorie]);
@@ -188,15 +191,23 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Ajout au panier : notification (pas de vrai panier, site sans serveur)
+     6. Ajout au panier : ajoute la monture sélectionnée puis ouvre le tiroir
      ------------------------------------------------------------------------ */
   function gererPanier() {
     var bouton = document.getElementById("ajouter-panier");
-    var toast = document.getElementById("toast-panier");
-    if (!bouton || !toast) return;
+    if (!bouton || typeof BinoclesPanier === "undefined") return;
 
     bouton.addEventListener("click", function () {
-      bootstrap.Toast.getOrCreateInstance(toast).show();
+      if (!selection.modele || !selection.coloris) return;
+
+      BinoclesPanier.ajouter({
+        id: selection.modele.id,
+        coloris: selection.coloris.fichier,
+        nom: BinoclesCatalogue.nomComplet(selection.modele, selection.coloris),
+        prix: selection.modele.prix,
+        image: selection.coloris.photos[0]
+      });
+      BinoclesPanier.ouvrir();
     });
   }
 

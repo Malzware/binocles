@@ -32,29 +32,30 @@ Projet de cours « Développement du site mobile » : HTML, CSS, JavaScript et B
 ## Fonctionnalités
 
 **Navigation** (toutes les pages)
-- Barre fixe avec sous-menu « Lunettes » : déroulant au survol sur desktop, menu plein écran (offcanvas) sur mobile.
-- Lien de la page en cours souligné, bouton « Retour en haut », inscription à la newsletter vérifiée en JavaScript.
+- Barre fixe équilibrée (3 liens à gauche : Lunettes, Ophtalmologie, Rendez-vous ; logo au centre ; 3 accès à droite : Équipe, Contact, Panier), sous-menu « Lunettes » déroulant au survol sur desktop, menu plein écran (offcanvas) sur mobile.
+- Survol des liens de l’en-tête par soulignement du texte uniquement, lien de la page en cours souligné, bouton « Retour en haut », inscription à la newsletter vérifiée en JavaScript.
 
 **Composants interactifs**
+- Tiroir Panier latéral (Bootstrap Offcanvas) accessible depuis l’en-tête sur toutes les pages et sauvegardé dans `localStorage` : ajout depuis la fiche produit, sélection de quantité (1 à 10), suppression, notes de commande dépliables, calcul du sous-total et modale de confirmation.
 - Carrousel Bootstrap de la fiche produit sur mobile (glisser au doigt, points indicateurs) ; sur desktop, les photos sont empilées et les informations restent visibles pendant le défilement.
 - Pastilles de coloris : chaque modèle propose tous ses coloris ; le nom, le calibre, les photos et le lien de réservation changent avec le coloris choisi (gardé dans l’URL).
 - Gamme de montures choisie dans le sous-menu (`lunettes.html?filtre=soleil`), tri par prix, bouton « Voir plus » sur mobile.
-- Accordéon des détails produit, notification « ajouté au panier » (Toast).
+- Accordéon des détails produit.
 - Vidéo de campagne en fond du hero de l’accueil : lecture automatique sans son, bouton pause, pas de lecture si le système demande moins d’animations.
 - Cartes de l’équipe : la biographie remplace la photo au survol, au toucher ou au clavier.
 - Formulaires de rendez-vous et de contact : validation des champs, des jours d’ouverture du cabinet, puis fenêtre de confirmation.
 - Liens qui pré-remplissent les formulaires : `rendez-vous.html?prestation=depistage` choisit la prestation, « Réserver en boutique » remplit le message de contact.
 
-**Retour visuel** : liens à 50 % d’opacité au survol ou à l’appui, boutons qui s’inversent (noir ↔ blanc), photo produit de trois quarts au survol, champs dont le trait s’épaissit pendant la saisie.
+**Retour visuel** : soulignement au survol dans l’en-tête, liens à 50 % d’opacité au survol dans le contenu, boutons qui s’inversent (noir ↔ blanc), photo produit de trois quarts au survol, champs dont le trait s’épaissit pendant la saisie.
 
 ## Technologies
 
 - HTML5 sémantique, encodage UTF-8.
-- CSS3 et **Bootstrap 5.3.3** (CDN jsDelivr) : grille, navbar, offcanvas, dropdown, carousel, accordion, modal, toast, ratio.
+- CSS3 et **Bootstrap 5.3.3** (CDN jsDelivr) : grille, navbar, offcanvas (menu mobile et tiroir panier), dropdown, carousel, accordion, modal.
 - JavaScript natif (sans framework), un fichier par fonctionnalité.
-- Polices : Iosevka Charon (titres) et Inter (textes).
+- Polices : Iosevka Charon (tous les titres et sur-titres) et Inter (textes courants, navigation et formulaires).
 - Carte Google Maps intégrée en `iframe`, sans clé d’API.
-- Aucun serveur : les formulaires sont vérifiés dans le navigateur, rien n’est envoyé.
+- Aucun serveur : le panier est persisté en `localStorage` et les formulaires sont vérifiés dans le navigateur, rien n’est envoyé.
 
 ## Organisation des fichiers
 
@@ -64,16 +65,17 @@ binocles/
 │   rendez-vous.html, equipe.html, contact.html, mentions-legales.html
 ├── assets/
 │   ├── css/
-│   │   ├── variables.css   couleurs, polices, tailles (repris de Figma)
+│   │   ├── variables.css   couleurs, polices, échelle typographique
 │   │   ├── base.css        typographie, liens, boutons, accessibilité
-│   │   ├── components.css  navigation, footer, cartes, formulaires, fenêtres
+│   │   ├── components.css  navigation, footer, cartes, formulaires, fenêtres, panier
 │   │   └── pages.css       styles propres à chaque page
 │   ├── js/
 │   │   ├── main.js         navigation, retour en haut, newsletter
+│   │   ├── panier.js       tiroir panier latéral (localStorage, quantités, notes, sous-total)
 │   │   ├── produits.js     catalogue : 46 modèles, 323 coloris
 │   │   ├── catalogue.js    création des cartes produit
 │   │   ├── lunettes.js     gamme, tri, « voir plus »
-│   │   ├── produit.js      fiche produit (carrousel, coloris, panier)
+│   │   ├── produit.js      fiche produit (carrousel, coloris, ajout au panier)
 │   │   ├── video.js        vidéo de campagne de l’accueil
 │   │   ├── formulaires.js  validation, confirmation, pré-remplissage
 │   │   └── equipe.js       cartes de l’équipe au toucher et au clavier
@@ -121,7 +123,7 @@ Les photos fournies (978 fichiers nommés `modele-taille-coloris_vue.jpg`) ont �
 - **Sous-menu au survol et au toucher** : Bootstrap ouvre les menus au clic. Sur desktop, le sous-menu s’ouvre au survol en CSS et un clic sur « Lunettes » mène à la page ; sur mobile, le clic déplie le sous-menu.
 - **Une galerie, deux comportements** : sur la fiche produit, la maquette demande un carrousel sur mobile et des photos empilées sur desktop. Le même carrousel Bootstrap est utilisé, neutralisé en CSS à partir de 992 px.
 - **Bio de l’équipe au survol** : le survol n’existe pas sur écran tactile. Un appui sur la carte affiche la bio, et le clavier est aussi pris en charge.
-- **Site sans serveur** : le panier, l’envoi des formulaires et la newsletter sont simulés (notification et fenêtre de confirmation).
+- **Site sans serveur** : le panier est géré côté client (`localStorage`), et l’envoi des formulaires, de la commande et de la newsletter est simulé par une fenêtre de confirmation.
 - **Hébergement** : Glitch, cité dans la consigne, n’héberge plus de projets depuis 2025. Le site est publié sur GitHub Pages.
 
 ## Reste à faire

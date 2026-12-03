@@ -19,17 +19,15 @@
   --font-titre: "Iosevka Charon", "Arial Narrow", sans-serif;
   --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ----- Échelle typographique (styles de texte Figma) -----
-     Les valeurs mobiles sont les valeurs par défaut (approche mobile first),
-     elles sont agrandies à partir de 992 px plus bas. */
-  --fs-title: 24px;   /* Title : 32 px desktop, 24 px mobile */
-  --fs-h2: 24px;      /* H2 */
-  --fs-h3: 16px;      /* H3 : sur-titres et libellés, en majuscules */
-  --fs-body-l: 16px;  /* Body L : 20 px desktop */
-  --fs-body: 16px;    /* Body */
-  --fs-caption: 14px; /* Caption */
-  --fs-lead: 24px;    /* Lead : titres de section en Inter, bio de l'équipe */
-  --lh-texte: 1.25;
+  /* ----- Échelle typographique harmonisée (mobile first → agrandie dès 992 px) ----- */
+  --fs-title: 24px;   /* Titres principaux H1 (32 px sur desktop) */
+  --fs-h2: 20px;      /* Titres de section H2 (24 px sur desktop) */
+  --fs-h3: 16px;      /* Sous-titres H3, accordéons, tiroir panier (18 px sur desktop) */
+  --fs-body-l: 16px;  /* Chapeaux, prix fiche, grands liens (20 px sur desktop) */
+  --fs-body: 16px;    /* Corps de texte, formulaires, boutons */
+  --fs-caption: 14px; /* Navigation desktop, sur-titres, métadonnées, légendes */
+  --lh-titre: 1.2;
+  --lh-texte: 1.4;
 
   /* ----- Mise en page ----- */
   --gouttiere: 16px;        /* marge latérale des pages */
@@ -44,6 +42,8 @@
 @media (min-width: 992px) {
   :root {
     --fs-title: 32px;
+    --fs-h2: 24px;
+    --fs-h3: 18px;
     --fs-body-l: 20px;
     --gouttiere: 10px;
     --nav-hauteur: 61px;
