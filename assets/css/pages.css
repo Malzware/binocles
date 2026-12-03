@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Styles propres à chaque page
+   Binocles - Styles propres à chaque page
    Une section par page, dans l'ordre de la navigation.
    ========================================================================== */
 
@@ -147,7 +147,7 @@
 }
 
 /* ==========================================================================
-   2. Lunettes — liste des montures (lunettes.html)
+   2. Lunettes - liste des montures (lunettes.html)
    ========================================================================== */
 
 .catalogue {
@@ -541,13 +541,16 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-height: calc(100vh - var(--nav-hauteur));
+  min-height: calc(100svh - var(--nav-hauteur));
   padding-top: 16px;
   padding-bottom: 48px;
 }
 
 .cabinet-photo {
   width: 100%;
-  height: 440px;
+  height: 58vh;
+  min-height: 460px;
   object-fit: cover;
   object-position: 50% 35%;
 }
@@ -559,19 +562,14 @@
 }
 
 .cabinet-avantages {
-  list-style: none;
+  list-style: disc;
   margin: 0;
-  padding: 0;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   color: var(--c-gris-texte);
   font-size: var(--fs-caption);
-}
-
-.cabinet-avantages li::before {
-  content: "— ";
-  color: var(--c-noir);
 }
 
 .cabinet-texte a {
@@ -580,26 +578,30 @@
 
 @media (min-width: 992px) {
   .cabinet {
-    flex-direction: row;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
     gap: 10px;
+    min-height: calc(100vh - var(--nav-hauteur));
     padding-top: 10px;
     padding-bottom: 10px;
   }
 
   .cabinet-photo,
   .cabinet-texte {
-    flex: 1 1 0;
     min-width: 0;
   }
 
+  /* L'image remplit toute la moitié gauche sur la hauteur visible pour repousser le footer sous la ligne de flottaison */
   .cabinet-photo {
-    height: auto;
-    aspect-ratio: 741 / 891;
+    width: 100%;
+    height: calc(100vh - var(--nav-hauteur) - 20px);
+    min-height: 640px;
   }
 
-  /* Colonne de texte lisible et équilibrée, centrée dans la moitié droite */
+  /* Colonne de texte lisible et centrée verticalement dans la moitié droite */
   .cabinet-texte {
+    justify-content: center;
     align-items: flex-start;
     padding: 0 clamp(32px, 8vw, 120px);
   }

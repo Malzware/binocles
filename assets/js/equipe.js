@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Page Équipe
+   Binocles - Page Équipe
    Sur desktop, la biographie remplace la photo au survol (CSS :hover).
    Les écrans tactiles n'ont pas de survol : un appui sur la carte affiche
    la biographie, un second appui (ou un appui sur une autre carte) la masque.

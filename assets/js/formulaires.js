@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Formulaires (prise de rendez-vous et contact)
+   Binocles - Formulaires (prise de rendez-vous et contact)
    1. Date minimale : à partir de demain
    2. Validation à l'envoi (champs requis, email, téléphone, jours d'ouverture)
    3. Fenêtre de confirmation, puis remise à zéro du formulaire

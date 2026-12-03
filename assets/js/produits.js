@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Catalogue des montures
+   Binocles - Catalogue des montures
    Données utilisées par l'accueil, la page Lunettes et la fiche produit.
    Le site n'a pas de serveur : le catalogue est un simple tableau JavaScript.
 

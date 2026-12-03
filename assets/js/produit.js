@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Fiche produit (produit.html?id=modele&coloris=fichier)
+   Binocles - Fiche produit (produit.html?id=modele&coloris=fichier)
    1. Lecture du modèle et du coloris demandés dans l'URL
    2. Textes de la fiche (nom, prix, description, détails)
    3. Galerie photo (carrousel Bootstrap sur mobile, photos empilées sur desktop)
@@ -72,7 +72,7 @@
     selection.coloris = coloris;
 
     var nom = BinoclesCatalogue.nomComplet(modele, coloris);
-    document.title = nom + " — Binocles Metz";
+    document.title = nom + " - Binocles Metz";
     remplir("nom", nom);
     remplir("coloris-nom", coloris.code);
     remplir("coloris-code", coloris.code.replace(/^C/, ""));
@@ -157,7 +157,7 @@
       var pastille = document.createElement("label");
       pastille.htmlFor = id;
       pastille.className = "coloris-pastille";
-      pastille.title = coloris.code + (coloris.taille ? " — calibre " + coloris.taille : "");
+      pastille.title = coloris.code + (coloris.taille ? " - calibre " + coloris.taille : "");
       pastille.style.setProperty("--couleur-1", coloris.couleurs[0]);
       pastille.style.setProperty("--couleur-2", coloris.couleurs[1]);
 

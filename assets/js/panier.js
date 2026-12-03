@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Panier latéral (tiroir Offcanvas commun à toutes les pages)
+   Binocles - Panier latéral (tiroir Offcanvas commun à toutes les pages)
    1. Persistance des articles et des notes de commande dans localStorage
    2. Ajout, changement de quantité (1 à 10) et suppression d'un article
    3. Mise à jour en direct du compteur d'en-tête et du sous-total

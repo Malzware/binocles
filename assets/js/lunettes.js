@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Page Lunettes (liste des montures)
+   Binocles - Page Lunettes (liste des montures)
    1. Filtre par gamme, choisi dans le sous-menu « Lunettes » :
       lunettes.html?filtre=soleil | vue | nouveautes (sans filtre : tout)
    2. Tri : prix croissant, prix décroissant, nouveautés d'abord
@@ -86,7 +86,7 @@
   function afficherTitre() {
     titre.textContent = TITRES[etat.filtre];
     if (etat.filtre !== "tout") {
-      document.title = TITRES[etat.filtre] + " — Binocles Metz";
+      document.title = TITRES[etat.filtre] + " - Binocles Metz";
     }
   }
 

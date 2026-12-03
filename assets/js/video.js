@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Vidéo de campagne (hero de l'accueil)
+   Binocles - Vidéo de campagne (hero de l'accueil)
    La vidéo se lance seule, sans son et en boucle (attributs HTML).
    - Si le fichier est absent, l'affiche (poster) reste visible.
    - Si l'utilisateur a demandé moins d'animations, la vidéo ne se lance pas.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Scripts communs à toutes les pages
+   Binocles - Scripts communs à toutes les pages
    1. Lien actif dans la navigation
    2. Sous-menu « Lunettes » : clic direct vers la page sur desktop
    3. Fermeture du menu mobile au clic sur une ancre

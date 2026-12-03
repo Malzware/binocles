@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Binocles — Affichage des montures
+   Binocles - Affichage des montures
    Fonctions communes autour du catalogue (produits.js) :
    - nom affiché d'un coloris : « DANE (51) - C302 »
    - recherche d'un modèle ou d'un coloris
