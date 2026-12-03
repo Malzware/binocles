@@ -147,6 +147,9 @@ a:active,
   --bs-btn-active-border-color: var(--c-encre);
   --bs-btn-focus-shadow-rgb: 26, 26, 26;
   --bs-btn-border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-transform: uppercase;
   min-height: 52px;
 }
@@ -168,6 +171,9 @@ a:active,
   --bs-btn-active-bg: var(--c-encre);
   --bs-btn-active-border-color: var(--c-encre);
   --bs-btn-border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-transform: uppercase;
   min-height: 52px;
 }

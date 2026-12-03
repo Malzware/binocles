@@ -7,22 +7,6 @@
    1. Accueil (index.html)
    ========================================================================== */
 
-/* ----- Header transparent posé sur le hero (accueil uniquement) -----
-   Le hero commence en haut de la page, sous la barre de navigation fixe.
-   main.js ajoute .est-defile au header dès que la page défile : il devient blanc. */
-body[data-page="accueil"] {
-  padding-top: 0;
-}
-
-body[data-page="accueil"] .site-header {
-  background-color: transparent;
-  transition: background-color 0.3s ease;
-}
-
-body[data-page="accueil"] .site-header.est-defile {
-  background-color: var(--c-blanc);
-}
-
 /* ----- Hero : vidéo (ou affiche) plein cadre, texte en bas à gauche ----- */
 .hero-accueil {
   position: relative;
@@ -30,7 +14,7 @@ body[data-page="accueil"] .site-header.est-defile {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  height: calc(620px + var(--nav-hauteur)); /* 620 px visibles sous la barre */
+  height: 620px;
   padding-bottom: 16px;
   overflow: hidden;
 }
@@ -54,7 +38,7 @@ body[data-page="accueil"] .site-header.est-defile {
 .hero-accueil-texte {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
 }
 
 /* ----- Nouveautés ----- */
@@ -107,6 +91,21 @@ body[data-page="accueil"] .site-header.est-defile {
 }
 
 @media (min-width: 992px) {
+  /* Header transparent posé sur le hero (desktop accueil uniquement) :
+     main.js ajoute .est-defile au header dès que la page défile : il devient blanc. */
+  body[data-page="accueil"] {
+    padding-top: 0;
+  }
+
+  body[data-page="accueil"] .site-header {
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+  }
+
+  body[data-page="accueil"] .site-header.est-defile {
+    background-color: var(--c-blanc);
+  }
+
   .hero-accueil {
     height: 100vh;
     min-height: 620px;
@@ -153,7 +152,7 @@ body[data-page="accueil"] .site-header.est-defile {
 
 .catalogue {
   padding-top: 24px;
-  padding-bottom: 48px;
+  padding-bottom: 32px;
 }
 
 .catalogue-entete {
@@ -173,12 +172,14 @@ body[data-page="accueil"] .site-header.est-defile {
 .tri {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   cursor: pointer;
 }
 
 /* Liste déroulante native, habillée comme un texte suivi d'un chevron */
 .tri select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   border: 0;
   background: transparent url("../img/icons/chevron.svg") right center / 14px no-repeat;
@@ -204,7 +205,7 @@ body[data-page="accueil"] .site-header.est-defile {
 /* ----- Lunettes desktop : titre à gauche, tri à droite ----- */
 @media (min-width: 992px) {
   .catalogue {
-    padding-top: 20px;
+    padding-top: 10px;
     padding-bottom: 10px;
   }
 
@@ -212,7 +213,8 @@ body[data-page="accueil"] .site-header.est-defile {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 10px;
+    padding: 40px 0;
+    margin-bottom: 10px;
   }
 
   /* Le nombre de montures n'apparaît pas dans la maquette desktop */
@@ -413,6 +415,10 @@ body[data-page="accueil"] .site-header.est-defile {
   transform: none;
 }
 
+.fiche-details .accordion-button:not(.collapsed) {
+  padding-bottom: 12px;
+}
+
 .fiche-details .accordion-button:not(.collapsed)::after {
   transform: rotate(180deg);
 }
@@ -444,6 +450,7 @@ body[data-page="accueil"] .site-header.est-defile {
   .fiche {
     display: grid;
     grid-template-columns: 740fr 762fr;
+    gap: 10px;
     align-items: start;
     padding-top: 10px;
     padding-bottom: 10px;
@@ -473,9 +480,9 @@ body[data-page="accueil"] .site-header.est-defile {
   /* Les informations restent visibles pendant le défilement des photos */
   .fiche-infos {
     position: sticky;
-    top: var(--nav-hauteur);
+    top: calc(var(--nav-hauteur) + 10px);
     gap: 40px;
-    padding: 0 var(--gouttiere) 0 20px;
+    padding: 0 clamp(32px, 10vw, 150px) 100px;
   }
 
   .fiche-basique {
@@ -510,7 +517,7 @@ body[data-page="accueil"] .site-header.est-defile {
     min-height: 50px;
   }
 
-  /* Pas de traits, chevron collé au titre, 60 px entre les volets */
+  /* Pas de traits, chevron aligné à droite, 60 px entre les volets */
   .fiche-details .accordion-item {
     border-top: 0;
   }
@@ -519,14 +526,15 @@ body[data-page="accueil"] .site-header.est-defile {
     margin-top: 60px;
   }
 
-  .fiche-details .accordion-button {
-    justify-content: flex-start;
+  .fiche-details .accordion-button,
+  .fiche-details .accordion-button:not(.collapsed) {
+    justify-content: space-between;
     gap: 8px;
     padding: 0;
   }
 
   .fiche-details .accordion-button::after {
-    margin-left: 0;
+    margin-left: auto;
   }
 
   .fiche-details .accordion-body {
@@ -592,6 +600,10 @@ body[data-page="accueil"] .site-header.est-defile {
 
   .cabinet-texte > * {
     width: 272px;
+  }
+
+  .cabinet-texte a {
+    align-self: center;
   }
 }
 
@@ -780,18 +792,19 @@ body[data-page="accueil"] .site-header.est-defile {
   }
 
   .histoire {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding-bottom: 120px;
   }
 
-  .histoire-photo,
+  .histoire > picture,
   .histoire-texte {
-    flex: 1 1 0;
     min-width: 0;
   }
 
   .histoire-photo {
+    width: 100%;
     height: 820px;
   }
 
@@ -884,22 +897,29 @@ body[data-page="accueil"] .site-header.est-defile {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  border-top: 1px solid var(--c-gris-trait);
+  padding-top: 40px;
 }
 
 /* ----- Contact desktop ----- */
 @media (min-width: 992px) {
   .contact {
-    grid-template-columns: 681fr 801fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
       "formulaire coordonnees"
       "carte      carte";
     gap: 120px 10px;
-    padding-bottom: 120px;
+    padding-bottom: 10px;
+  }
+
+  .contact-formulaire {
+    border-top: 0;
+    padding-top: 0;
   }
 
   .coordonnees {
     gap: 40px;
-    padding-left: 120px;
+    padding-left: clamp(40px, 8vw, 120px);
   }
 
   .coordonnees-bloc {
