@@ -349,7 +349,6 @@
 }
 
 .fiche-details {
-  --bs-accordion-border-color: var(--c-gris-trait);
   --bs-accordion-btn-focus-box-shadow: none;
   --bs-accordion-active-bg: transparent;
   --bs-accordion-active-color: var(--c-noir);
