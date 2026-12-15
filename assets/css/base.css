@@ -1,16 +1,10 @@
-/* ==========================================================================
-   Binocles - Base
-   Surcharges globales de Bootstrap, typographie, liens et boutons.
-   Chargée après bootstrap.min.css et variables.css.
-   ========================================================================== */
+/* Styles de base, typographie, liens et boutons */
 
-/* --------------------------------------------------------------------------
-   1. Document
-   -------------------------------------------------------------------------- */
+/* Document */
 
 html {
   scroll-behavior: smooth;
-  /* Les ancres (#rendez-vous…) ne passent pas sous la barre de navigation fixe */
+  /* Décale les ancres sous la barre fixe */
   scroll-padding-top: var(--nav-hauteur);
 }
 
@@ -20,7 +14,7 @@ body {
   line-height: var(--lh-texte);
   color: var(--c-noir);
   background-color: var(--c-blanc);
-  /* Réserve la place de la barre de navigation fixe */
+  /* Compense la barre de navigation fixe */
   padding-top: var(--nav-hauteur);
   -webkit-font-smoothing: antialiased;
 }
@@ -31,19 +25,13 @@ video {
   max-width: 100%;
 }
 
-/* Marges latérales communes à toutes les sections */
 .gouttiere {
   padding-left: var(--gouttiere);
   padding-right: var(--gouttiere);
 }
 
-/* --------------------------------------------------------------------------
-   2. Typographie : deux familles aux rôles strictement séparés
-      - Iosevka Charon (700, majuscules) : tous les titres et sur-titres
-      - Inter (400 / 500) : textes courants, navigation, prix, liens et formulaires
-   -------------------------------------------------------------------------- */
+/* Typographie */
 
-/* Les titres HTML héritent puis reçoivent leur niveau via les classes .t-* */
 h1, h2, h3, h4 {
   font-family: inherit;
   font-size: inherit;
@@ -52,7 +40,6 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
-/* Titres en Iosevka Charon, gras, majuscules */
 .t-title, .t-h2, .t-h3 {
   font-family: var(--font-titre);
   font-weight: 700;
@@ -60,11 +47,10 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
 }
 
-.t-title { font-size: var(--fs-title); }   /* H1 principaux */
-.t-h2    { font-size: var(--fs-h2); }      /* titres de section, noms d'équipe */
-.t-h3    { font-size: var(--fs-h3); }      /* accordéons, titre du panier */
+.t-title { font-size: var(--fs-title); }
+.t-h2    { font-size: var(--fs-h2); }
+.t-h3    { font-size: var(--fs-h3); }
 
-/* Sur-titre gris en Iosevka : harmonisé sur tout le site (en-têtes, coordonnées, footer, panier) */
 .t-surtitre {
   font-family: var(--font-titre);
   font-weight: 700;
@@ -80,14 +66,11 @@ h1, h2, h3, h4 {
 .t-body    { font-size: var(--fs-body); }
 .t-caption { font-size: var(--fs-caption); }
 .t-muted   { color: var(--c-gris-texte); }
-.t-lien-l  { font-size: var(--fs-body-l); } /* grands liens soulignés */
+.t-lien-l  { font-size: var(--fs-body-l); }
 
 p { margin: 0; }
 
-/* --------------------------------------------------------------------------
-   3. Liens
-   Retour visuel au survol et à l'appui : opacité 50 % (composant « Lien »).
-   -------------------------------------------------------------------------- */
+/* Liens */
 
 a {
   color: inherit;
@@ -103,13 +86,11 @@ a:active,
   opacity: 0.5;
 }
 
-/* Lien souligné (« Tout voir », « Réserver en boutique »…) */
 .lien-souligne {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Bouton qui a l'apparence d'un lien texte */
 .lien {
   background: none;
   border: 0;
@@ -120,11 +101,7 @@ a:active,
   transition: opacity var(--transition);
 }
 
-/* --------------------------------------------------------------------------
-   4. Bouton principal (composant « Bouton »)
-   Par défaut : fond noir, texte blanc.
-   Survol / appui : fond blanc, texte et contour noirs.
-   -------------------------------------------------------------------------- */
+/* Boutons */
 
 .btn-binocles {
   --bs-btn-padding-x: 24px;
@@ -149,8 +126,6 @@ a:active,
   min-height: 52px;
 }
 
-/* Bouton secondaire à contour (« Voir plus de montures »).
-   Survol / appui : fond noir, texte blanc (inverse du bouton principal). */
 .btn-contour {
   --bs-btn-padding-x: 24px;
   --bs-btn-padding-y: 16px;
@@ -173,10 +148,7 @@ a:active,
   min-height: 52px;
 }
 
-/* --------------------------------------------------------------------------
-   Masquage visuel selon l'écran : le texte reste lu par les lecteurs d'écran
-   (titres absents d'une maquette mais utiles à la structure de la page).
-   -------------------------------------------------------------------------- */
+/* Masque visuellement tout en restant lisible par les lecteurs d'écran */
 @media (max-width: 991.98px) {
   .masque-mobile {
     position: absolute !important;
@@ -199,16 +171,14 @@ a:active,
   }
 }
 
-/* --------------------------------------------------------------------------
-   5. Accessibilité : contour de focus visible au clavier
-   -------------------------------------------------------------------------- */
+/* Accessibilité */
 
 :focus-visible {
   outline: 2px solid var(--c-encre);
   outline-offset: 2px;
 }
 
-/* Respecte le réglage « réduire les animations » du système */
+/* Respecte la préférence de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,

@@ -1,46 +1,36 @@
-/* ==========================================================================
-   Binocles - Affichage des montures
-   Fonctions communes autour du catalogue (produits.js) :
-   - nom affiché d'un coloris : « DANE (51) - C302 »
-   - recherche d'un modèle ou d'un coloris
-   - création des cartes produit
-   Les éléments portant l'attribut data-catalogue sont remplis avec les
-   nouveautés : data-limite="8" → les 8 premiers modèles.
-   Nécessite : produits.js chargé avant ce fichier.
-   ========================================================================== */
+/* Fonctions utilitaires du catalogue et génération des cartes produit */
 
 var BinoclesCatalogue = (function () {
   "use strict";
 
-  /* Formate un prix en euros à la française : 480 → « 480 € » */
+  // Formate un prix en euros : 480 -> "480 €"
   function formaterPrix(prix) {
     return prix.toLocaleString("fr-FR") + " €";
   }
 
-  /* Nom affiché d'une monture : modèle, calibre s'il est connu, coloris */
+  // Nom affiché d'une monture (modèle, calibre, coloris)
   function nomComplet(modele, coloris) {
     var taille = coloris.taille ? " (" + coloris.taille + ")" : "";
     return modele.nom + taille + " - " + coloris.code;
   }
 
-  /* Recherche d'un modèle par son identifiant (null s'il n'existe pas) */
+  // Recherche un modèle par id
   function trouverModele(id) {
     return BINOCLES_MODELES.find(function (modele) { return modele.id === id; }) || null;
   }
 
-  /* Recherche d'un coloris par son nom de fichier (ex. « 51-c302 ») */
+  // Recherche un coloris par nom de fichier
   function trouverColoris(modele, fichier) {
     return modele.coloris.find(function (coloris) { return coloris.fichier === fichier; }) || null;
   }
 
-  /* Adresse de la fiche produit d'un coloris */
+  // Lien vers la fiche produit d'un coloris
   function lienFiche(modele, coloris) {
     return "produit.html?id=" + encodeURIComponent(modele.id) +
       "&coloris=" + encodeURIComponent(coloris.fichier);
   }
 
-  /* Crée la carte d'une monture (composant « Carte produit » de la maquette).
-     La photo de trois quarts apparaît au survol (voir components.css). */
+  // Crée une carte produit (photo face + trois-quarts au survol)
   function creerCarte(modele, coloris) {
     var carte = document.createElement("article");
     carte.className = "carte-produit";
@@ -83,7 +73,7 @@ var BinoclesCatalogue = (function () {
     return carte;
   }
 
-  /* Remplit une grille. Chaque élément de la liste est { modele, coloris }. */
+  // Remplit une grille avec une liste de { modele, coloris }
   function afficher(grille, liste) {
     var fragment = document.createDocumentFragment();
     liste.forEach(function (element) {
@@ -92,8 +82,7 @@ var BinoclesCatalogue = (function () {
     grille.replaceChildren(fragment);
   }
 
-  /* Grilles simples (« Nouveautés » sur l'accueil) : premier coloris de chaque
-     modèle nouveau, dans l'ordre du catalogue */
+  // Remplit les grilles [data-catalogue] (nouveautés sur l'accueil)
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-catalogue]").forEach(function (grille) {
       var nouveautes = BINOCLES_MODELES.filter(function (modele) { return modele.nouveaute; });
@@ -104,7 +93,6 @@ var BinoclesCatalogue = (function () {
     });
   });
 
-  /* Fonctions réutilisées par la page Lunettes et la fiche produit */
   return {
     formaterPrix: formaterPrix,
     nomComplet: nomComplet,

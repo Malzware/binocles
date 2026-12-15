@@ -1,39 +1,11 @@
-/* ==========================================================================
-   Binocles - Catalogue des montures
-   Données utilisées par l'accueil, la page Lunettes et la fiche produit.
-   Le site n'a pas de serveur : le catalogue est un simple tableau JavaScript.
-
-   Généré à partir des photos fournies (dossier « images_johndalia ») :
-   46 modèles, 323 coloris. Les photos sont rangées par modèle :
-     assets/img/produits/<modèle>/<taille->coloris-<vue>.jpg
-     vue 1 = face, vue 2 = trois-quarts (survol des cartes), vue 3 = gros plan
-
-   Champs d'un modèle :
-     id          identifiant utilisé dans l'URL (produit.html?id=…)
-     nom         nom affiché
-     prix        prix en euros (fictif)
-     nouveaute   true si le modèle fait partie des nouveautés
-     tailles     calibres disponibles (mm), vide si non précisé
-     description texte de la fiche produit
-     coloris     liste des coloris, créés par la fonction c() ci-dessous
-
-   Champs d'un coloris :
-     fichier     nom de base des photos (ex. « 51-c302 »)
-     code        référence affichée (ex. « C302 »)
-     taille      calibre en mm, ou null
-     categorie   "soleil" ou "vue" (verres clairs), pour les filtres
-     couleurs    [principale, secondaire] : couleurs de la monture mesurées
-                 sur la photo de face (fond, verres, ombre et reflets exclus) ;
-                 les deux sont identiques pour une monture d'une seule teinte
-     photos      chemins des photos (vues 1 à 3)
-   ========================================================================== */
+/* Catalogue des montures (46 modèles, 323 coloris) */
 
 var BINOCLES_MODELES = (function () {
   "use strict";
 
   var DOSSIER = "assets/img/produits/";
 
-  /* Crée un coloris (les photos sont ajoutées plus bas, une fois le modèle connu) */
+  // Helper pour déclarer un coloris
   function c(fichier, code, taille, categorie, couleurs, nbPhotos) {
     return {
       fichier: fichier,
@@ -831,7 +803,7 @@ var BINOCLES_MODELES = (function () {
   }
   ];
 
-  /* Chemins des photos : assets/img/produits/<modèle>/<fichier>-<vue>.jpg */
+  // Génère les chemins des photos : assets/img/produits/<id>/<fichier>-<vue>.jpg
   modeles.forEach(function (modele) {
     modele.coloris.forEach(function (coloris) {
       coloris.photos = [];

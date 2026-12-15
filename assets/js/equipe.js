@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Binocles - Page Équipe
-   Sur desktop, la biographie remplace la photo au survol (CSS :hover).
-   Les écrans tactiles n'ont pas de survol : un appui sur la carte affiche
-   la biographie, un second appui (ou un appui sur une autre carte) la masque.
-   Au clavier : Entrée ou Espace sur une carte fait de même.
-   ========================================================================== */
+/* Cartes équipe : affichage de la bio au toucher et au clavier */
 
 (function () {
   "use strict";
@@ -13,7 +7,7 @@
 
   function basculer(carte, cartes) {
     var dejaActive = carte.classList.contains(CLASSE_ACTIVE);
-    // Une seule carte retournée à la fois
+    // Une seule carte ouverte à la fois
     cartes.forEach(function (autre) { autre.classList.remove(CLASSE_ACTIVE); });
     if (!dejaActive) carte.classList.add(CLASSE_ACTIVE);
   }
@@ -22,7 +16,7 @@
     var cartes = document.querySelectorAll(".carte-membre");
 
     cartes.forEach(function (carte) {
-      // Appui sur écran tactile
+      // Écran tactile
       carte.addEventListener("click", function () {
         if (window.matchMedia("(hover: none)").matches) {
           basculer(carte, cartes);

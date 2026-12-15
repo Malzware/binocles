@@ -1,13 +1,4 @@
-/* ==========================================================================
-   Binocles - Fiche produit (produit.html?id=modele&coloris=fichier)
-   1. Lecture du modèle et du coloris demandés dans l'URL
-   2. Textes de la fiche (nom, prix, description, détails)
-   3. Galerie photo (carrousel Bootstrap sur mobile, photos empilées sur desktop)
-   4. Choix du coloris : une pastille par coloris, qui change photos et textes
-   5. Détails : tous les volets de l'accordéon ouverts sur desktop
-   6. Ajout au panier (tiroir latéral) et réservation en boutique
-   Nécessite : produits.js, catalogue.js et panier.js.
-   ========================================================================== */
+/* Fiche produit : chargement depuis l'URL, galerie, coloris et panier */
 
 (function () {
   "use strict";
@@ -15,16 +6,13 @@
   var DESKTOP = window.matchMedia("(min-width: 992px)");
   var selection = { modele: null, coloris: null };
 
-  /* Textes communs à toutes les montures (site fictif) */
+  // Descriptions par type de verres
   var VERRES = {
     soleil: "Verres en nylon teinté avec protection UV400 et traitement antireflet sur la face intérieure.",
     vue: "Verres de démonstration clairs : nos opticiens les remplacent par vos verres correcteurs en boutique."
   };
 
-  /* ------------------------------------------------------------------------
-     1. Modèle et coloris demandés : ?id=…&coloris=…
-        À défaut, le premier modèle du catalogue et son premier coloris.
-     ------------------------------------------------------------------------ */
+  // Récupère le modèle et le coloris depuis ?id=&coloris=
   function lireUrl() {
     var parametres = new URLSearchParams(window.location.search);
     var modele = BinoclesCatalogue.trouverModele(parametres.get("id")) || BINOCLES_MODELES[0];
@@ -32,7 +20,7 @@
     return { modele: modele, coloris: coloris };
   }
 
-  /* Garde le coloris choisi dans l'URL (lien partageable, rechargement) */
+  // Met à jour l'URL sans recharger la page
   function enregistrerUrl(modele, coloris) {
     var url = new URL(window.location.href);
     url.searchParams.set("id", modele.id);
@@ -40,16 +28,14 @@
     window.history.replaceState(null, "", url);
   }
 
-  /* Remplit tous les éléments [data-produit="cle"] avec le texte donné */
+  // Injecte du texte dans les éléments [data-produit="cle"]
   function remplir(cle, texte) {
     document.querySelectorAll('[data-produit="' + cle + '"]').forEach(function (el) {
       el.textContent = texte;
     });
   }
 
-  /* ------------------------------------------------------------------------
-     2. Textes de la fiche
-     ------------------------------------------------------------------------ */
+  // Mise à jour des informations de la fiche
   function afficherModele(modele) {
     remplir("prix", BinoclesCatalogue.formaterPrix(modele.prix));
     remplir("description", modele.description);
@@ -79,23 +65,21 @@
     remplir("materiaux", VERRES[coloris.categorie]);
     remplir("taille", texteTaille(modele, coloris));
 
-    // « Réserver en boutique » pré-remplit le formulaire de contact
+    // Pré-remplit le formulaire de contact pour réserver ce modèle
     var lien = document.querySelector('[data-produit="lien-reserver"]');
     if (lien) {
       lien.href = "contact.html?sujet=reservation&produit=" + encodeURIComponent(nom);
     }
   }
 
-  /* ------------------------------------------------------------------------
-     3. Galerie : une diapositive et un point indicateur par photo
-     ------------------------------------------------------------------------ */
+  // Construit les slides et indicateurs du carrousel Bootstrap
   function construireGalerie(modele, coloris) {
     var galerie = document.getElementById("galerie-produit");
     var conteneur = galerie.querySelector(".carousel-inner");
     var points = galerie.querySelector(".carousel-indicators");
     var photos = coloris.photos;
 
-    // Reconstruction (changement de coloris) : on repart d'une galerie vide
+    // Détruit l'ancienne instance avant de reconstruire la galerie
     var ancien = bootstrap.Carousel.getInstance(galerie);
     if (ancien) ancien.dispose();
     conteneur.replaceChildren();
@@ -131,14 +115,10 @@
 
     galerie.classList.toggle("galerie-unique", photos.length < 2);
 
-    // Initialise le carrousel maintenant que les diapositives existent
     bootstrap.Carousel.getOrCreateInstance(galerie);
   }
 
-  /* ------------------------------------------------------------------------
-     4. Coloris : pastilles bicolores (couleur principale de la monture en
-        haut, couleur secondaire en bas), une par coloris du modèle
-     ------------------------------------------------------------------------ */
+  // Génère les pastilles radio bicolores
   function construireColoris(modele, colorisActif) {
     var liste = document.querySelector(".coloris-liste");
     liste.replaceChildren();
@@ -176,9 +156,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     5. Accordéon : sur desktop, la maquette affiche tous les détails ouverts
-     ------------------------------------------------------------------------ */
+  // Ouvre tous les volets de l'accordéon sur desktop
   function ouvrirDetailsSurDesktop() {
     if (!DESKTOP.matches) return;
     document.querySelectorAll("#details-produit .accordion-collapse").forEach(function (volet) {
@@ -190,9 +168,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Ajout au panier : ajoute la monture sélectionnée puis ouvre le tiroir
-     ------------------------------------------------------------------------ */
+  // Ajoute la sélection au panier et ouvre le tiroir
   function gererPanier() {
     var bouton = document.getElementById("ajouter-panier");
     if (!bouton || typeof BinoclesPanier === "undefined") return;

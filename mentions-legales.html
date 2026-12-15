@@ -7,16 +7,16 @@
   <meta name="description" content="Mentions légales, conditions générales, confidentialité et livraison de Binocles, opticien fictif à Metz.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- Polices : Iosevka Charon (titres) et Inter (textes) -->
+  <!-- Polices -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka-charon@5.3.0/latin-700.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 
-  <!-- Bootstrap 5.3.3 -->
+  <!-- Bootstrap 5 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-  <!-- Styles du site (ordre : variables → base → composants → pages) -->
+  <!-- Styles -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -24,11 +24,7 @@
 </head>
 <body data-page="legal">
 
-  <!-- ====================================================================
-       EN-TÊTE - barre de navigation commune à toutes les pages
-       Desktop : 3 liens à gauche, logo au centre, 3 éléments à droite (dont Panier).
-       Mobile : logo + accès Panier + bouton burger (menu plein écran offcanvas).
-       ==================================================================== -->
+  <!-- En-tête et navigation -->
   <header class="site-header fixed-top">
     <nav class="navbar navbar-expand-lg gouttiere" aria-label="Navigation principale">
       <a class="navbar-brand site-logo" href="index.html" aria-label="Binocles, retour à l'accueil">
@@ -43,7 +39,7 @@
       </div>
 
       <div class="offcanvas offcanvas-end menu-principal" tabindex="-1" id="menu-principal" aria-labelledby="menu-principal-titre">
-        <!-- En-tête du menu mobile (masqué sur desktop) -->
+        <!-- Menu mobile -->
         <div class="offcanvas-header gouttiere">
           <a class="site-logo" href="index.html" id="menu-principal-titre" aria-label="Binocles, retour à l'accueil">
             <img src="assets/img/logo-binocles.svg" alt="Binocles" width="164" height="39">
@@ -54,7 +50,6 @@
         </div>
 
         <div class="offcanvas-body">
-          <!-- Groupe gauche : Lunettes (avec sous-menu) · Ophtalmologie · Rendez-vous -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="lunettes.html" data-page-lien="lunettes" role="button" data-bs-toggle="dropdown" aria-expanded="false">Lunettes</a>
@@ -69,7 +64,6 @@
             <li class="nav-item"><a class="nav-link" href="rendez-vous.html" data-page-lien="rendez-vous">Rendez-vous</a></li>
           </ul>
 
-          <!-- Groupe droit : Équipe · Contact · Panier -->
           <ul class="navbar-nav nav-groupe">
             <li class="nav-item"><a class="nav-link" href="equipe.html" data-page-lien="equipe">Équipe</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html" data-page-lien="contact">Contact</a></li>
@@ -78,7 +72,6 @@
             </li>
           </ul>
 
-          <!-- Bas du menu mobile : appel à l'action + réseaux sociaux -->
           <div class="menu-bas">
             <a class="btn btn-binocles w-100" href="rendez-vous.html">Prendre rendez-vous</a>
             <p class="t-caption t-muted">
@@ -94,10 +87,7 @@
 
   <main id="contenu">
 
-    <!-- ==================================================================
-         INFORMATIONS LÉGALES - une section par lien du pied de page
-         Binocles est une entreprise fictive (projet de cours).
-         ================================================================== -->
+    <!-- Informations légales -->
     <section class="entete-page gouttiere" aria-labelledby="legal-titre">
       <p class="t-surtitre">Légal</p>
       <h1 id="legal-titre" class="t-title">Informations légales</h1>
@@ -129,9 +119,7 @@
 
   </main>
 
-  <!-- ====================================================================
-       TIROIR PANIER - panneau latéral droit commun à toutes les pages (panier.js)
-       ==================================================================== -->
+  <!-- Tiroir panier -->
   <aside class="offcanvas offcanvas-end tiroir-panier" tabindex="-1" id="tiroir-panier" aria-labelledby="tiroir-panier-titre">
     <div class="panier-entete">
       <h2 id="tiroir-panier-titre" class="t-h3">Panier (<span data-panier-compteur>0</span>)</h2>
@@ -170,7 +158,7 @@
     </div>
   </aside>
 
-  <!-- Confirmation de commande fictive (site de démonstration sans paiement) -->
+  <!-- Confirmation de commande -->
   <div class="modal fade modale-confirmation" id="modale-commande" tabindex="-1" aria-labelledby="modale-commande-titre" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -183,16 +171,13 @@
     </div>
   </div>
 
-  <!-- ====================================================================
-       PIED DE PAGE - commun à toutes les pages
-       ==================================================================== -->
+  <!-- Pied de page -->
   <footer class="site-footer gouttiere">
     <div class="footer-haut">
       <a class="site-logo footer-logo" href="index.html" aria-label="Binocles, retour à l'accueil">
         <img src="assets/img/logo-binocles.svg" alt="Binocles" width="246" height="58">
       </a>
 
-      <!-- Inscription à la newsletter (traitée en JavaScript, sans serveur) -->
       <form class="newsletter" novalidate>
         <label class="t-surtitre" for="newsletter-email">Newsletter</label>
         <div class="newsletter-champ">
@@ -238,7 +223,7 @@
     </div>
   </footer>
 
-  <!-- Bootstrap (inclut Popper pour le menu déroulant) puis scripts du site -->
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/panier.js"></script>

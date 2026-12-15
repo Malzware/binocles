@@ -1,27 +1,16 @@
-/* ==========================================================================
-   Binocles - Formulaires (prise de rendez-vous et contact)
-   1. Date minimale : à partir de demain
-   2. Validation à l'envoi (champs requis, email, téléphone, jours d'ouverture)
-   3. Fenêtre de confirmation, puis remise à zéro du formulaire
-   4. Pré-remplissage par l'URL :
-      rendez-vous.html?prestation=depistage
-      contact.html?sujet=reservation&produit=… (depuis la fiche produit)
-   Aucune donnée n'est envoyée : le site n'a pas de serveur.
-   ========================================================================== */
+/* Formulaires de rendez-vous et contact : validation, modale et pré-remplissage URL */
 
 (function () {
   "use strict";
 
-  /* Date au format AAAA-MM-JJ attendu par <input type="date"> */
+  // Formate une date en AAAA-MM-JJ
   function formaterDate(date) {
     var mois = String(date.getMonth() + 1).padStart(2, "0");
     var jour = String(date.getDate()).padStart(2, "0");
     return date.getFullYear() + "-" + mois + "-" + jour;
   }
 
-  /* ------------------------------------------------------------------------
-     1. Les rendez-vous se prennent au plus tôt pour le lendemain
-     ------------------------------------------------------------------------ */
+  // Empêche de choisir une date passée ou aujourd'hui
   function fixerDateMinimale(formulaire) {
     formulaire.querySelectorAll("input[type='date']").forEach(function (champ) {
       var demain = new Date();
@@ -30,17 +19,12 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     2. Validation
-        Les règles simples (required, type="email", pattern) sont celles du
-        HTML ; on ajoute ici la règle des jours d'ouverture du cabinet.
-     ------------------------------------------------------------------------ */
+  // Vérifie les jours d'ouverture via data-jours-ouverts (0 = dim ... 6 = sam)
   function verifierJourOuvert(champ) {
     if (!champ.dataset.joursOuverts || !champ.value) {
       champ.setCustomValidity("");
       return;
     }
-    // getDay() : 0 = dimanche, 1 = lundi … 6 = samedi
     var jours = champ.dataset.joursOuverts.split(",").map(Number);
     var jour = new Date(champ.value + "T12:00:00").getDay();
     champ.setCustomValidity(jours.indexOf(jour) === -1 ? "Cabinet fermé ce jour-là" : "");
@@ -51,17 +35,14 @@
     return formulaire.checkValidity();
   }
 
-  /* Affiche les erreurs (classe Bootstrap was-validated) et place le
-     curseur dans le premier champ à corriger */
+  // Active l'affichage des erreurs Bootstrap et focus le premier champ invalide
   function signalerErreurs(formulaire) {
     formulaire.classList.add("was-validated");
     var premier = formulaire.querySelector(":invalid");
     if (premier) premier.focus();
   }
 
-  /* ------------------------------------------------------------------------
-     3. Envoi : confirmation dans une fenêtre modale Bootstrap
-     ------------------------------------------------------------------------ */
+  // Validation à l'envoi et ouverture de la modale de confirmation
   function gererEnvoi(formulaire) {
     formulaire.addEventListener("submit", function (evenement) {
       evenement.preventDefault();
@@ -78,16 +59,13 @@
       formulaire.classList.remove("was-validated");
     });
 
-    // Une fois les erreurs affichées, elles se mettent à jour pendant la saisie
+    // Revalide le jour pendant la saisie
     formulaire.addEventListener("input", function (evenement) {
       if (evenement.target.dataset.joursOuverts) verifierJourOuvert(evenement.target);
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. Pré-remplissage : prestation du rendez-vous, ou formulaire de contact
-        ouvert depuis « Réserver en boutique » sur la fiche produit
-     ------------------------------------------------------------------------ */
+  // Pré-remplit les champs depuis les paramètres d'URL (?prestation=, ?sujet=, ?produit=)
   function choisirOption(select, valeur) {
     var existe = Array.prototype.some.call(select.options, function (option) {
       return option.value === valeur;

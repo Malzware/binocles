@@ -1,20 +1,6 @@
-/* ==========================================================================
-   Binocles - Composants
-   Éléments réutilisés sur plusieurs pages. Chaque bloc correspond à un
-   composant de la maquette Figma.
-   Sommaire :
-     1. En-tête et navigation
-     2. Pied de page
-     3. Carte produit et grille de produits
-     4. Mises en page de section (en-têtes)
-     5. Formulaires
-     6. Fenêtre de confirmation
-     7. Tiroir Panier (offcanvas latéral droit)
-   ========================================================================== */
+/* Composants réutilisables */
 
-/* ==========================================================================
-   1. En-tête et navigation (composants « NavBar » et « NavBar mobile »)
-   ========================================================================== */
+/* 1. En-tête et navigation */
 
 .site-header {
   background-color: var(--c-blanc);
@@ -26,7 +12,6 @@
   padding-bottom: 0;
 }
 
-/* Logo : 131 px de large sur mobile, 164 px sur desktop */
 .site-logo img {
   width: 131px;
   height: auto;
@@ -37,7 +22,6 @@
   padding: 0;
 }
 
-/* Dans l'en-tête, aucun changement de niveau de gris au survol */
 .site-header .site-logo:hover,
 .site-header .site-logo:active,
 .site-header .navbar-toggler:hover,
@@ -47,14 +31,12 @@
   opacity: 1;
 }
 
-/* Actions mobiles à droite de la barre (Panier + bouton burger) */
 .navbar-actions-mobile {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-/* Bouton burger */
 .navbar-toggler {
   border: 0;
   padding: 0;
@@ -65,9 +47,6 @@
   box-shadow: none;
 }
 
-/* ----- Liens principaux (style commun mobile et desktop) ----- */
-/* Retour visuel au survol dans le header : soulignement du texte uniquement,
-   sans éclaircir ni modifier le niveau de gris. */
 .site-header .nav-link {
   font-family: var(--font-texte);
   color: var(--c-noir);
@@ -90,7 +69,6 @@
   color: var(--c-noir);
 }
 
-/* Bouton Panier dans l'en-tête (mobile et desktop) */
 .site-header .nav-panier {
   font-size: var(--fs-caption);
   line-height: 1.2;
@@ -99,7 +77,6 @@
   cursor: pointer;
 }
 
-/* Page en cours : lien souligné (classe ajoutée par main.js) */
 .site-header .nav-link.active {
   color: var(--c-noir);
   text-decoration: underline;
@@ -107,7 +84,7 @@
   text-decoration-thickness: 1px;
 }
 
-/* ----- Menu mobile plein écran (offcanvas) ----- */
+/* Menu mobile (offcanvas) */
 .menu-principal.offcanvas {
   --bs-offcanvas-width: 100%;
   --bs-offcanvas-transition: transform 0.3s ease;
@@ -144,7 +121,6 @@
   padding: 20px 0;
 }
 
-/* Chevron du lien « Lunettes » : pivote quand le sous-menu est ouvert */
 .site-header .dropdown-toggle::after {
   content: "";
   border: 0;
@@ -165,7 +141,6 @@
   transform: rotate(180deg);
 }
 
-/* Sous-menu Lunettes en version mobile : liste simple en retrait */
 .menu-principal .sous-menu {
   border: 0;
   border-radius: 0;
@@ -205,7 +180,7 @@
   text-underline-offset: 3px;
 }
 
-/* ----- Navigation desktop (à partir de 992 px) ----- */
+/* Navigation desktop */
 @media (min-width: 992px) {
   .site-logo img {
     width: 164px;
@@ -215,7 +190,7 @@
     display: none;
   }
 
-  /* Le logo est centré dans la barre, indépendamment des deux groupes de liens */
+  /* Logo centré dans la barre */
   .navbar-brand {
     position: absolute;
     left: 50%;
@@ -243,7 +218,7 @@
     padding: 10px 0;
   }
 
-  /* Point de 6 px entre deux liens d'un même groupe */
+  /* Point séparateur entre les liens */
   .nav-groupe .nav-item + .nav-item::before {
     content: "";
     width: 6px;
@@ -253,12 +228,10 @@
     background-color: var(--c-noir);
   }
 
-  /* Pas de chevron sur desktop : le sous-menu s'ouvre au survol */
   .site-header .dropdown-toggle::after {
     display: none;
   }
 
-  /* Sous-menu desktop : panneau blanc bordé sous le lien « Lunettes » */
   .menu-principal .sous-menu {
     top: 100%;
     left: -10px;
@@ -278,16 +251,14 @@
   }
 }
 
-/* Ouverture du sous-menu au survol (souris uniquement) */
+/* Sous-menu ouvert au survol sur desktop */
 @media (min-width: 992px) and (hover: hover) {
   .site-header .dropdown:hover > .dropdown-menu {
     display: block;
   }
 }
 
-/* ==========================================================================
-   2. Pied de page (composants « Footer » et « Footer mobile »)
-   ========================================================================== */
+/* 2. Pied de page */
 
 .site-footer {
   background-color: var(--c-gris-fond);
@@ -308,7 +279,7 @@
   width: 164px;
 }
 
-/* ----- Newsletter : champ souligné + bouton texte ----- */
+/* Newsletter */
 .newsletter {
   display: flex;
   flex-direction: column;
@@ -354,7 +325,6 @@
   color: #b00020;
 }
 
-/* ----- Colonnes de liens : 2 colonnes sur mobile, « Légal » en dessous ----- */
 .footer-liens {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -380,7 +350,6 @@
   align-items: center;
 }
 
-/* ----- Pied de page desktop ----- */
 @media (min-width: 992px) {
   .site-footer {
     padding-top: 48px;
@@ -394,8 +363,6 @@
     gap: 0;
   }
 
-  /* Largeurs de la maquette (320 px / 440 px) en maximum : les blocs
-     rétrécissent sur les écrans entre 992 et 1440 px pour ne pas déborder */
   .footer-logo {
     flex: 0 1 320px;
     margin-right: 24px;
@@ -427,11 +394,7 @@
   }
 }
 
-/* ==========================================================================
-   3. Carte produit et grille de produits (composant « Img Lunettes variable »)
-   Mobile : 2 colonnes. Desktop : 4 colonnes.
-   Au survol, la photo de face laisse place à la photo de trois quarts.
-   ========================================================================== */
+/* 3. Carte et grille produit */
 
 .grille-produits {
   display: grid;
@@ -445,7 +408,6 @@
   gap: 4px;
 }
 
-/* Pas d'effet d'opacité sur toute la carte : c'est la photo qui change */
 .carte-produit-lien:hover,
 .carte-produit-lien:active {
   opacity: 1;
@@ -467,6 +429,7 @@
   transition: opacity 0.3s ease, transform 0.6s ease;
 }
 
+/* Photo de trois-quarts affichée au survol */
 .carte-produit-photo .photo-survol {
   opacity: 0;
 }
@@ -476,7 +439,6 @@
   opacity: 1;
 }
 
-/* Retour visuel à l'appui sur écran tactile : léger zoom */
 .carte-produit-lien:active .carte-produit-photo img {
   transform: scale(1.03);
 }
@@ -527,11 +489,8 @@
   }
 }
 
-/* ==========================================================================
-   4. Mises en page de section
-   ========================================================================== */
+/* 4. En-têtes de section */
 
-/* En-tête de section : titre à gauche, texte secondaire à droite */
 .section-entete {
   display: flex;
   justify-content: space-between;
@@ -539,7 +498,6 @@
   gap: 16px;
 }
 
-/* En-tête des pages Équipe et Contact : sur-titre, titre, introduction */
 .entete-page {
   display: flex;
   flex-direction: column;
@@ -560,10 +518,7 @@
   }
 }
 
-/* ==========================================================================
-   5. Formulaires (rendez-vous, contact)
-   Champs soulignés sans cadre, libellés en Inter.
-   ========================================================================== */
+/* 5. Formulaires */
 
 .formulaire {
   display: flex;
@@ -602,7 +557,6 @@
   color: var(--c-gris-texte);
 }
 
-/* Retour visuel : le trait s'épaissit au survol et pendant la saisie */
 .champ input:hover,
 .champ select:hover,
 .champ textarea:hover {
@@ -631,19 +585,16 @@
   min-height: 96px;
 }
 
-/* Formulaire de contact : zone de message légèrement plus haute */
 .formulaire-compact .champ textarea {
   min-height: 120px;
 }
 
-/* Deux champs côte à côte sur desktop */
 .champs-ligne {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* Case à cocher carrée de 18 px */
 .champ-case {
   display: flex;
   flex-wrap: wrap;
@@ -677,7 +628,7 @@
   flex-basis: 100%;
 }
 
-/* Messages d'erreur : affichés après une tentative d'envoi (was-validated) */
+/* Messages d'erreur après tentative d'envoi (.was-validated) */
 .champ-erreur {
   display: none;
   font-size: var(--fs-caption);
@@ -727,9 +678,7 @@
   }
 }
 
-/* ==========================================================================
-   6. Fenêtre de confirmation (composant « Confirmation / Carte »)
-   ========================================================================== */
+/* 6. Modale de confirmation */
 
 .modale-confirmation {
   --bs-backdrop-opacity: 0.5;
@@ -768,9 +717,7 @@
   }
 }
 
-/* ==========================================================================
-   7. Tiroir Panier (composant Bootstrap Offcanvas latéral droit)
-   ========================================================================== */
+/* 7. Tiroir panier */
 
 .tiroir-panier.offcanvas {
   --bs-offcanvas-width: 100%;
@@ -861,7 +808,6 @@
   font-weight: 500;
 }
 
-/* Sélecteur de quantité encadré (1 à 10) */
 .panier-qte {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -885,7 +831,6 @@
   margin-top: 2px;
 }
 
-/* Pied du tiroir : notes, sous-total, paiement, mention */
 .panier-pied {
   display: flex;
   flex-direction: column;

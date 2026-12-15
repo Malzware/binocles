@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Binocles - Panier latéral (tiroir Offcanvas commun à toutes les pages)
-   1. Persistance des articles et des notes de commande dans localStorage
-   2. Ajout, changement de quantité (1 à 10) et suppression d'un article
-   3. Mise à jour en direct du compteur d'en-tête et du sous-total
-   4. Notes de commande dépliables et validation de démonstration (modale)
-   ========================================================================== */
+/* Gestion du panier latéral (Offcanvas + localStorage) */
 
 var BinoclesPanier = (function () {
   "use strict";
@@ -16,9 +10,7 @@ var BinoclesPanier = (function () {
   var articles = [];
   var note = "";
 
-  /* ------------------------------------------------------------------------
-     1. Stockage local (protégé en cas de navigation privée restrictive)
-     ------------------------------------------------------------------------ */
+  // Persistance localStorage (protégée en navigation privée)
   function charger() {
     try {
       var brut = window.localStorage.getItem(CLE_ARTICLES);
@@ -36,13 +28,10 @@ var BinoclesPanier = (function () {
       window.localStorage.setItem(CLE_ARTICLES, JSON.stringify(articles));
       window.localStorage.setItem(CLE_NOTE, note);
     } catch (erreur) {
-      // Stockage indisponible : l'état reste en mémoire pour la session
     }
   }
 
-  /* ------------------------------------------------------------------------
-     2. Formatage et calculs
-     ------------------------------------------------------------------------ */
+  // Formatage et calculs
   function formaterPrix(prix) {
     return prix.toLocaleString("fr-FR") + " €";
   }
@@ -64,16 +53,13 @@ var BinoclesPanier = (function () {
       "&coloris=" + encodeURIComponent(article.coloris);
   }
 
-  /* ------------------------------------------------------------------------
-     3. Rendu du tiroir et des compteurs dans le header
-     ------------------------------------------------------------------------ */
+  // Rendu du panier et mise à jour des compteurs
   function creerElementArticle(article) {
     var item = document.createElement("li");
     item.className = "panier-article";
 
     var url = lienArticle(article);
 
-    // Vignette produit cliquable
     var lienPhoto = document.createElement("a");
     lienPhoto.href = url;
     lienPhoto.className = "panier-article-photo";
@@ -85,7 +71,6 @@ var BinoclesPanier = (function () {
     image.height = 105;
     lienPhoto.appendChild(image);
 
-    // Colonne d'informations : nom, prix, quantité, retirer
     var infos = document.createElement("div");
     infos.className = "panier-article-infos";
 
@@ -131,7 +116,6 @@ var BinoclesPanier = (function () {
     var qteTotale = totalQuantite();
     var estVide = articles.length === 0;
 
-    // Compteurs dans le header (desktop + mobile) et titre du tiroir
     document.querySelectorAll("[data-panier-compteur]").forEach(function (el) {
       el.textContent = String(qteTotale);
     });
@@ -168,9 +152,7 @@ var BinoclesPanier = (function () {
     }
   }
 
-  /* ------------------------------------------------------------------------
-     4. Actions publiques du panier
-     ------------------------------------------------------------------------ */
+  // Actions publiques du panier
   function ajouter(article) {
     var cle = article.id + "::" + article.coloris;
     var existant = articles.find(function (item) { return item.cle === cle; });
@@ -222,9 +204,7 @@ var BinoclesPanier = (function () {
     bootstrap.Offcanvas.getOrCreateInstance(tiroir).show();
   }
 
-  /* ------------------------------------------------------------------------
-     5. Interactions du tiroir (notes de commande et paiement fictif)
-     ------------------------------------------------------------------------ */
+  // Événements du tiroir (notes de commande et validation)
   function brancherEvenements() {
     var tiroir = document.getElementById("tiroir-panier");
     if (!tiroir) return;

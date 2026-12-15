@@ -1,13 +1,7 @@
-/* ==========================================================================
-   Binocles - Styles propres à chaque page
-   Une section par page, dans l'ordre de la navigation.
-   ========================================================================== */
+/* Styles propres à chaque page */
 
-/* ==========================================================================
-   1. Accueil (index.html)
-   ========================================================================== */
+/* 1. Accueil (index.html) */
 
-/* ----- Hero : vidéo (ou affiche) plein cadre, texte en bas à gauche ----- */
 .hero-accueil {
   position: relative;
   display: flex;
@@ -28,7 +22,6 @@
   object-position: 55% 20%;
 }
 
-/* Texte blanc sur mobile : la photo est sombre à cet endroit */
 .hero-accueil-texte,
 .hero-accueil-pause {
   position: relative;
@@ -41,7 +34,6 @@
   gap: 10px;
 }
 
-/* ----- Nouveautés ----- */
 .arrivages {
   display: flex;
   flex-direction: column;
@@ -50,12 +42,11 @@
   padding-bottom: 32px;
 }
 
-/* Sur mobile, seules les 4 premières montures sont affichées */
+/* Mobile : 4 cartes max */
 .arrivages .carte-produit:nth-child(n + 5) {
   display: none;
 }
 
-/* ----- Bannière ophtalmologie : photo plein cadre, texte en bas à gauche ----- */
 .banniere-ophtalmo {
   position: relative;
   display: flex;
@@ -80,7 +71,6 @@
   gap: 4px;
 }
 
-/* ----- Accueil tablette et desktop ----- */
 @media (min-width: 768px) {
   .arrivages .carte-produit:nth-child(n + 5) {
     display: block;
@@ -91,8 +81,7 @@
 }
 
 @media (min-width: 992px) {
-  /* Header transparent posé sur le hero (desktop accueil uniquement) :
-     main.js ajoute .est-defile au header dès que la page défile : il devient blanc. */
+  /* Header transparent sur le hero, blanc au scroll (.est-defile) */
   body[data-page="accueil"] {
     padding-top: 0;
   }
@@ -146,9 +135,7 @@
   }
 }
 
-/* ==========================================================================
-   2. Lunettes - liste des montures (lunettes.html)
-   ========================================================================== */
+/* 2. Lunettes (lunettes.html) */
 
 .catalogue {
   padding-top: 24px;
@@ -162,7 +149,6 @@
   padding-bottom: 16px;
 }
 
-/* ----- Compteur et tri ----- */
 .catalogue-tri {
   display: flex;
   justify-content: space-between;
@@ -176,7 +162,6 @@
   cursor: pointer;
 }
 
-/* Liste déroulante native, habillée comme un texte suivi d'un chevron */
 .tri select {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -184,7 +169,7 @@
   border: 0;
   background: transparent url("../img/icons/chevron.svg") right center / 14px no-repeat;
   padding: 0 20px 0 0;
-  field-sizing: content; /* largeur ajustée à l'option choisie (navigateurs récents) */
+  field-sizing: content;
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -202,7 +187,6 @@
   margin-top: 16px;
 }
 
-/* ----- Lunettes desktop : titre à gauche, tri à droite ----- */
 @media (min-width: 992px) {
   .catalogue {
     padding-top: 10px;
@@ -217,7 +201,6 @@
     margin-bottom: 10px;
   }
 
-  /* Le nombre de montures n'apparaît pas dans la maquette desktop */
   .catalogue-compteur {
     position: absolute;
     width: 1px;
@@ -227,11 +210,8 @@
   }
 }
 
-/* ==========================================================================
-   3. Fiche produit (produit.html)
-   ========================================================================== */
+/* 3. Fiche produit (produit.html) */
 
-/* ----- Galerie : carrousel sur mobile ----- */
 .galerie .carousel-item {
   aspect-ratio: 390 / 460;
   background-color: var(--c-gris-photo);
@@ -243,7 +223,6 @@
   object-fit: cover;
 }
 
-/* Points indicateurs sous la photo : gris, le point actif est noir */
 .galerie-points {
   position: static;
   margin: 12px 0 8px;
@@ -264,10 +243,9 @@
   background-color: var(--c-noir);
 }
 
-/* Flèches : discrètes, visibles au survol (tablette avec souris) */
 .galerie-fleche {
   width: 56px;
-  bottom: 28px; /* ne recouvrent pas les points */
+  bottom: 28px;
   opacity: 0;
   transition: opacity var(--transition);
 }
@@ -293,7 +271,6 @@
   display: none;
 }
 
-/* ----- Informations ----- */
 .fiche-infos {
   display: flex;
   flex-direction: column;
@@ -308,7 +285,6 @@
   gap: 16px;
 }
 
-/* Mobile : nom et prix sur la même ligne */
 .fiche-nom-prix {
   display: flex;
   justify-content: space-between;
@@ -321,7 +297,6 @@
   white-space: nowrap;
 }
 
-/* ----- Coloris : pastilles rondes bicolores ----- */
 .coloris {
   display: flex;
   flex-wrap: wrap;
@@ -333,21 +308,20 @@
 }
 
 .coloris legend {
-  float: left; /* place la légende sur la même ligne que les pastilles */
+  float: left;
   width: auto;
   margin: 0;
   font-size: var(--fs-body);
   white-space: nowrap;
 }
 
-/* Jusqu'à 14 coloris par modèle : les pastilles passent à la ligne */
 .coloris-liste {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-/* Moitié haute : couleur principale de la monture, moitié basse : couleur secondaire */
+/* Pastille bicolore (couleur principale en haut, secondaire en bas) */
 .coloris-pastille {
   width: 20px;
   height: 20px;
@@ -361,7 +335,6 @@
   transform: scale(1.15);
 }
 
-/* Pastille sélectionnée : anneau noir */
 .coloris-input:checked + .coloris-pastille {
   box-shadow: 0 0 0 2px var(--c-blanc), 0 0 0 3px var(--c-noir);
 }
@@ -375,7 +348,6 @@
   align-self: center;
 }
 
-/* ----- Accordéon des détails : titre en Iosevka (t-h3) + chevron ----- */
 .fiche-details {
   --bs-accordion-border-color: var(--c-gris-trait);
   --bs-accordion-btn-focus-box-shadow: none;
@@ -388,7 +360,6 @@
   --bs-accordion-btn-icon-width: 14px;
 }
 
-/* Mobile : un trait gris au-dessus de chaque volet */
 .fiche-details .accordion-item {
   border-top: 1px solid var(--c-gris-trait);
 }
@@ -404,16 +375,14 @@
   line-height: var(--lh-titre);
   text-transform: uppercase;
   color: var(--c-noir);
-  box-shadow: none; /* pas de trait sous le titre d'un volet ouvert */
+  box-shadow: none;
 }
 
 .fiche-details .accordion-button:hover {
   opacity: 0.5;
 }
 
-/* Chevron vers le bas quand le volet est fermé, vers le haut quand il est ouvert.
-   (L'image est déclarée ici : une variable --bs-accordion-btn-icon serait
-   résolue par rapport au fichier de Bootstrap, hébergé sur le CDN.) */
+/* Chemin relatif nécessaire (les variables Bootstrap résolvent depuis le CDN) */
 .fiche-details .accordion-button::after {
   background-image: url("../img/icons/chevron.svg");
   transform: none;
@@ -434,7 +403,6 @@
   padding-bottom: 16px;
 }
 
-/* ----- Fiche produit desktop : photos empilées | informations fixes ----- */
 @media (min-width: 992px) {
   .fiche {
     display: grid;
@@ -445,8 +413,7 @@
     padding-bottom: 10px;
   }
 
-  /* Toutes les photos sont visibles, les unes sous les autres :
-     le carrousel est neutralisé (pas de glissement ni de points) */
+  /* Neutralise le carrousel Bootstrap sur desktop pour empiler les photos */
   .galerie .carousel-inner {
     display: flex;
     flex-direction: column;
@@ -466,7 +433,7 @@
     display: none;
   }
 
-  /* Les informations restent visibles pendant le défilement des photos */
+  /* Infos fixes pendant le scroll des photos */
   .fiche-infos {
     position: sticky;
     top: calc(var(--nav-hauteur) + 10px);
@@ -478,7 +445,6 @@
     gap: 20px;
   }
 
-  /* Desktop : nom et prix l'un sous l'autre */
   .fiche-nom-prix {
     flex-direction: column;
     gap: 20px;
@@ -493,7 +459,6 @@
     padding-left: 5px;
   }
 
-  /* Pastilles inclinées à 60° comme dans la maquette */
   .coloris-pastille {
     transform: rotate(60deg);
   }
@@ -506,7 +471,6 @@
     min-height: 50px;
   }
 
-  /* Pas de traits, chevron aligné à droite, 60 px entre les volets */
   .fiche-details .accordion-item {
     border-top: 0;
   }
@@ -532,11 +496,8 @@
   }
 }
 
-/* ==========================================================================
-   4. Ophtalmologie (ophtalmologie.html)
-   ========================================================================== */
+/* 4. Ophtalmologie (ophtalmologie.html) */
 
-/* ----- Le cabinet : photo puis texte (mobile), deux colonnes (desktop) ----- */
 .cabinet {
   display: flex;
   flex-direction: column;
@@ -592,14 +553,12 @@
     min-width: 0;
   }
 
-  /* L'image remplit toute la moitié gauche sur la hauteur visible pour repousser le footer sous la ligne de flottaison */
   .cabinet-photo {
     width: 100%;
     height: calc(100vh - var(--nav-hauteur) - 20px);
     min-height: 640px;
   }
 
-  /* Colonne de texte lisible et centrée verticalement dans la moitié droite */
   .cabinet-texte {
     justify-content: center;
     align-items: flex-start;
@@ -611,9 +570,7 @@
   }
 }
 
-/* ==========================================================================
-   4 bis. Prise de rendez-vous (rendez-vous.html)
-   ========================================================================== */
+/* 5. Rendez-vous (rendez-vous.html) */
 
 .rendez-vous {
   display: flex;
@@ -638,7 +595,6 @@
 }
 
 @media (min-width: 992px) {
-  /* Formulaire de 712 px centré, comme la maquette */
   .rendez-vous {
     gap: 32px;
     max-width: calc(712px + 2 * var(--gouttiere));
@@ -651,7 +607,6 @@
     gap: 16px;
   }
 
-  /* Bouton de 200 px : le libellé tient sur une ligne avec un retrait réduit */
   .rendez-vous-bouton {
     --bs-btn-padding-x: 4px;
     align-self: flex-start;
@@ -661,11 +616,8 @@
   }
 }
 
-/* ==========================================================================
-   5. Équipe (equipe.html)
-   ========================================================================== */
+/* 6. Équipe (equipe.html) */
 
-/* ----- Cartes membres : horizontales sur mobile ----- */
 .membres {
   display: flex;
   flex-direction: column;
@@ -691,7 +643,6 @@
   object-fit: cover;
 }
 
-/* Cadre gris en attendant les photos de l'équipe */
 .membre-photo-attente {
   display: flex;
   align-items: center;
@@ -703,7 +654,6 @@
   font-size: var(--fs-caption);
 }
 
-/* Bio en grand sur fond noir : uniquement sur desktop (voir plus bas) */
 .membre-bio-survol {
   display: none;
 }
@@ -720,7 +670,6 @@
   font-size: var(--fs-caption);
 }
 
-/* ----- Notre histoire ----- */
 .histoire {
   display: flex;
   flex-direction: column;
@@ -742,7 +691,6 @@
   background-color: var(--c-gris-fond);
 }
 
-/* ----- Équipe desktop ----- */
 @media (min-width: 992px) {
   .membres {
     flex-direction: row;
@@ -762,7 +710,6 @@
     height: 490px;
   }
 
-  /* La bio est posée sur la photo, invisible jusqu'au survol */
   .membre-bio-survol {
     display: flex;
     align-items: flex-end;
@@ -776,7 +723,7 @@
     transition: opacity var(--transition);
   }
 
-  /* Survol à la souris, focus clavier ou appui tactile (classe ajoutée par equipe.js) */
+  /* Survol, focus clavier ou appui tactile (.est-retournee via equipe.js) */
   .carte-membre:hover .membre-bio-survol,
   .carte-membre:focus-visible .membre-bio-survol,
   .carte-membre.est-retournee .membre-bio-survol {
@@ -796,7 +743,6 @@
     font-size: var(--fs-body);
   }
 
-  /* La bio sous le nom n'est utile que sur mobile */
   .membre-bio {
     position: absolute;
     width: 1px;
@@ -828,10 +774,8 @@
   }
 }
 
-/* ==========================================================================
-   6. Contact (contact.html)
-   Grille : l'ordre des blocs change entre mobile et desktop.
-   ========================================================================== */
+/* 7. Contact (contact.html) */
+/* Ordre des blocs adapté mobile / desktop via grid-template-areas */
 
 .contact {
   display: grid;
@@ -847,7 +791,6 @@
 .carte-acces        { grid-area: carte; }
 .contact-formulaire { grid-area: formulaire; }
 
-/* ----- Coordonnées ----- */
 .coordonnees {
   display: flex;
   flex-direction: column;
@@ -877,14 +820,12 @@
   gap: 6px;
 }
 
-/* ----- Carte Google Maps ----- */
 .carte-acces {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* Mobile : titre puis lien en dessous */
 .carte-acces .section-entete {
   flex-direction: column;
   align-items: flex-start;
@@ -900,7 +841,7 @@
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(1); /* carte en noir et blanc, fidèle à la charte */
+  filter: grayscale(1); /* Carte en noir et blanc */
 }
 
 .contact-formulaire {
@@ -911,7 +852,6 @@
   padding-top: 40px;
 }
 
-/* ----- Contact desktop ----- */
 @media (min-width: 992px) {
   .contact {
     grid-template-columns: 1fr 1fr;
@@ -955,9 +895,7 @@
   }
 }
 
-/* ==========================================================================
-   7. Informations légales (mentions-legales.html)
-   ========================================================================== */
+/* 8. Informations légales (mentions-legales.html) */
 
 .legal {
   display: flex;
@@ -971,6 +909,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  /* l'ancre (#livraison…) ne passe pas sous la barre fixe */
+  /* Décale les ancres sous la barre fixe */
   scroll-margin-top: calc(var(--nav-hauteur) + 16px);
 }

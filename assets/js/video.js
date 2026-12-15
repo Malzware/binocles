@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Binocles - Vidéo de campagne (hero de l'accueil)
-   La vidéo se lance seule, sans son et en boucle (attributs HTML).
-   - Si le fichier est absent, l'affiche (poster) reste visible.
-   - Si l'utilisateur a demandé moins d'animations, la vidéo ne se lance pas.
-   - Un bouton permet de mettre en pause ou de relancer la lecture.
-   ========================================================================== */
+/* Vidéo du hero de l'accueil (pause et prefers-reduced-motion) */
 
 (function () {
   "use strict";
@@ -19,14 +13,13 @@
     var bouton = hero.querySelector(".hero-accueil-pause");
     if (!video || !bouton) return;
 
-    // Réglage système « réduire les animations » : pas de lecture automatique
+    // Désactive la lecture auto si l'utilisateur réduit les animations
     if (MOINS_ANIMATIONS.matches) {
       video.removeAttribute("autoplay");
       video.pause();
     }
 
-    // Le bouton n'apparaît que si la vidéo a pu être chargée
-    // (il reste caché tant que le fichier vidéo n'existe pas)
+    // Affiche le bouton pause uniquement si la vidéo charge
     video.addEventListener("loadeddata", function () {
       bouton.hidden = false;
       bouton.textContent = video.paused ? "Lire la vidéo" : "Mettre en pause";
@@ -44,7 +37,7 @@
     bouton.addEventListener("click", function () {
       if (video.paused) {
         var lecture = video.play();
-        // play() renvoie une promesse rejetée si la lecture est impossible
+        // Ignore le rejet si le navigateur bloque la lecture
         if (lecture && lecture.catch) lecture.catch(function () {});
       } else {
         video.pause();

@@ -1,12 +1,4 @@
-/* ==========================================================================
-   Binocles - Page Lunettes (liste des montures)
-   1. Filtre par gamme, choisi dans le sous-menu « Lunettes » :
-      lunettes.html?filtre=soleil | vue | nouveautes (sans filtre : tout)
-   2. Tri : prix croissant, prix décroissant, nouveautés d'abord
-   3. Bouton « Voir plus de montures » (mobile : 8 montures par page)
-   Une carte par modèle ; la fiche produit présente tous ses coloris.
-   Nécessite : produits.js et catalogue.js.
-   ========================================================================== */
+/* Page Lunettes : filtrage par gamme, tri et pagination mobile */
 
 (function () {
   "use strict";
@@ -14,14 +6,12 @@
   var PAR_PAGE_MOBILE = 8;
   var DESKTOP = window.matchMedia("(min-width: 992px)");
 
-  /* État courant de la page */
   var etat = {
     filtre: "tout",
     tri: "prix-croissant",
     affichees: PAR_PAGE_MOBILE
   };
 
-  /* Titre de la page selon la gamme choisie */
   var TITRES = {
     tout: "Nos derniers arrivages",
     soleil: "Lunettes de soleil",
@@ -31,11 +21,7 @@
 
   var grille, titre, compteur, boutonVoirPlus, messageVide, selectTri;
 
-  /* ------------------------------------------------------------------------
-     1. Filtrage : une carte par modèle. Pour une gamme (soleil, vue), la carte
-        montre le premier coloris de cette gamme ; les modèles qui n'en ont
-        aucun sont écartés.
-     ------------------------------------------------------------------------ */
+  // Filtre les modèles selon la gamme active (1 carte par modèle)
   function filtrer(modeles) {
     var resultats = [];
     modeles.forEach(function (modele) {
@@ -50,9 +36,7 @@
     return resultats;
   }
 
-  /* ------------------------------------------------------------------------
-     2. Tri : renvoie une copie triée (le catalogue d'origine n'est pas modifié)
-     ------------------------------------------------------------------------ */
+  // Trie une copie des résultats sans modifier le catalogue
   function trier(resultats) {
     var copie = resultats.slice();
     if (etat.tri === "prix-croissant") {
@@ -65,13 +49,10 @@
     return copie;
   }
 
-  /* ------------------------------------------------------------------------
-     Affichage : applique filtre + tri puis met à jour la grille, le compteur
-     et le bouton « Voir plus ».
-     ------------------------------------------------------------------------ */
+  // Applique filtre + tri et met à jour la grille
   function mettreAJour() {
     var resultats = trier(filtrer(BINOCLES_MODELES));
-    // Sur desktop, toutes les montures sont visibles d'un coup (comme la maquette)
+    // Toutes les montures sur desktop, pagination sur mobile
     var limite = DESKTOP.matches ? resultats.length : etat.affichees;
 
     BinoclesCatalogue.afficher(grille, resultats.slice(0, limite));
@@ -82,7 +63,7 @@
 
   }
 
-  /* Affiche le nom de la gamme dans le titre et l'onglet du navigateur */
+  // Met à jour le titre de la page selon le filtre
   function afficherTitre() {
     titre.textContent = TITRES[etat.filtre];
     if (etat.filtre !== "tout") {
@@ -90,7 +71,7 @@
     }
   }
 
-  /* Lit le filtre demandé dans l'URL (liens du sous-menu « Lunettes ») */
+  // Lit le paramètre ?filtre= dans l'URL
   function lireFiltreDepuisUrl() {
     var filtre = new URLSearchParams(window.location.search).get("filtre");
     var valides = ["tout", "soleil", "vue", "nouveautes"];
@@ -99,9 +80,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Écouteurs d'événements
-     ------------------------------------------------------------------------ */
+  // Événements : tri, "Voir plus" et changement de taille d'écran
   function brancherEvenements() {
     selectTri.addEventListener("change", function () {
       etat.tri = selectTri.value;
@@ -113,7 +92,6 @@
       mettreAJour();
     });
 
-    // Passage mobile ↔ desktop (rotation d'une tablette, redimensionnement)
     DESKTOP.addEventListener("change", mettreAJour);
   }
 

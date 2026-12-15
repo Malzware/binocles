@@ -1,44 +1,40 @@
-/* ==========================================================================
-   Binocles - Variables (design tokens)
-   Valeurs reprises de la maquette Figma : couleurs, polices, tailles, espacements.
-   Toutes les autres feuilles de style utilisent ces variables.
-   ========================================================================== */
+/* Variables globales */
 
 :root {
-  /* ----- Couleurs (pas de bleu ni de doré : charte noir / blanc / gris) ----- */
+  /* Couleurs */
   --c-noir: #000000;
-  --c-encre: #1a1a1a;          /* fonds sombres, boutons, badges */
+  --c-encre: #1a1a1a;
   --c-blanc: #ffffff;
-  --c-gris-texte: #737373;     /* textes secondaires, sur-titres */
-  --c-gris-trait: #d9d9d9;     /* séparateurs, bordures */
-  --c-gris-fond: #f4f4f4;      /* footer, cartes, blocs */
-  --c-gris-photo: #f2f2f2;     /* fond des photos produit */
-  --c-voile: rgba(0, 0, 0, 0.5); /* fond assombri des fenêtres */
+  --c-gris-texte: #737373;
+  --c-gris-trait: #d9d9d9;
+  --c-gris-fond: #f4f4f4;
+  --c-gris-photo: #f2f2f2;
+  --c-voile: rgba(0, 0, 0, 0.5);
 
-  /* ----- Polices ----- */
+  /* Polices */
   --font-titre: "Iosevka Charon", "Arial Narrow", sans-serif;
   --font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ----- Échelle typographique harmonisée (mobile first → agrandie dès 992 px) ----- */
-  --fs-title: 24px;   /* Titres principaux H1 (32 px sur desktop) */
-  --fs-h2: 20px;      /* Titres de section H2 (24 px sur desktop) */
-  --fs-h3: 16px;      /* Sous-titres H3, accordéons, tiroir panier (18 px sur desktop) */
-  --fs-body-l: 16px;  /* Chapeaux, prix fiche, grands liens (20 px sur desktop) */
-  --fs-body: 16px;    /* Corps de texte, formulaires, boutons */
-  --fs-caption: 14px; /* Navigation desktop, sur-titres, métadonnées, légendes */
+  /* Typographie (mobile first) */
+  --fs-title: 24px;
+  --fs-h2: 20px;
+  --fs-h3: 16px;
+  --fs-body-l: 16px;
+  --fs-body: 16px;
+  --fs-caption: 14px;
   --lh-titre: 1.2;
   --lh-texte: 1.4;
 
-  /* ----- Mise en page ----- */
-  --gouttiere: 16px;        /* marge latérale des pages */
-  --nav-hauteur: 56px;      /* hauteur de la barre de navigation fixe */
-  --section-espace: 48px;   /* espace vertical entre deux sections */
+  /* Mise en page */
+  --gouttiere: 16px;
+  --nav-hauteur: 56px;
+  --section-espace: 48px;
 
-  /* ----- Animations ----- */
+  /* Transitions */
   --transition: 0.2s ease;
 }
 
-/* Desktop (breakpoint « lg » de Bootstrap) */
+/* Desktop (lg) */
 @media (min-width: 992px) {
   :root {
     --fs-title: 32px;
