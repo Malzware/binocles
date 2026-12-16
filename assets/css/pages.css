@@ -768,123 +768,231 @@
 }
 
 /* 7. Contact (contact.html) */
-/* Ordre des blocs adapté mobile / desktop via grid-template-areas */
 
-.contact {
-  display: grid;
-  grid-template-areas:
-    "coordonnees"
-    "carte"
-    "formulaire";
-  gap: 40px;
-  padding-bottom: 48px;
+.contact-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px var(--gouttiere) 64px;
 }
 
-.coordonnees        { grid-area: coordonnees; }
-.carte-acces        { grid-area: carte; }
-.contact-formulaire { grid-area: formulaire; }
+.contact-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--c-gris-trait);
+  margin-bottom: 32px;
+}
 
-.coordonnees {
+.contact-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.contact-formulaire {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.contact-formulaire-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-formulaire .champ label {
+  font-size: var(--fs-caption);
+  color: var(--c-gris-texte);
+}
+
+.contact-formulaire .champ input,
+.contact-formulaire .champ select,
+.contact-formulaire .champ textarea {
+  border-bottom-color: var(--c-gris-trait);
+}
+
+.contact-formulaire .champ input:hover,
+.contact-formulaire .champ select:hover,
+.contact-formulaire .champ textarea:hover {
+  border-bottom-color: var(--c-gris-texte);
+}
+
+.contact-formulaire .champ input:focus,
+.contact-formulaire .champ select:focus,
+.contact-formulaire .champ textarea:focus {
+  border-bottom-color: var(--c-noir);
+}
+
+.contact-formulaire .was-validated .champ :invalid {
+  border-bottom-color: #b00020;
+}
+
+.contact-formulaire .champ textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.contact-bouton {
+  width: 100%;
+}
+
+/* Encart coordonnées */
+.coordonnees {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--c-gris-fond);
+  padding: 28px 24px;
 }
 
 .coordonnees-bloc {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   margin: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--c-gris-trait);
   font-style: normal;
 }
 
-.coordonnees-ligne {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.coordonnees-bloc:first-child {
+  padding-top: 0;
 }
 
-.coordonnees-liste {
+.coordonnees-bloc:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.coordonnees-adresse {
+  line-height: 1.5;
+}
+
+.coordonnees-tableau {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.coordonnees-ligne-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.coordonnees-ligne-info dt {
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  color: var(--c-gris-texte);
+  flex-shrink: 0;
+}
+
+.coordonnees-ligne-info dd {
+  margin: 0;
+  text-align: right;
+  min-width: 0;
+}
+
+.coordonnees-email {
+  word-break: break-word;
+}
+
+.coordonnees-reseaux {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+
+.coordonnees-rdv {
+  gap: 12px;
+}
+
+/* Carte Google Maps */
+.carte-acces {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--c-gris-trait);
+}
+
+.carte-acces .section-entete {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.carte-acces-titres {
+  display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.carte-acces {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.carte-acces .section-entete {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
 .carte-acces-cadre {
-  height: 260px;
+  height: 300px;
   background-color: var(--c-gris-fond);
+  border: 1px solid var(--c-gris-trait);
 }
 
 .carte-acces-cadre iframe {
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(1); /* Carte en noir et blanc */
-}
-
-.contact-formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  border-top: 1px solid var(--c-gris-trait);
-  padding-top: 40px;
+  filter: grayscale(1);
 }
 
 @media (min-width: 992px) {
-  .contact {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "formulaire coordonnees"
-      "carte      carte";
-    gap: 120px 10px;
-    padding-bottom: 10px;
+  .contact-page {
+    padding: 72px clamp(24px, 4vw, 48px) 96px;
+  }
+
+  .contact-entete {
+    gap: 14px;
+    padding-bottom: 40px;
+    margin-bottom: 48px;
+  }
+
+  .contact-grille {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: 56px;
+    align-items: start;
   }
 
   .contact-formulaire {
-    border-top: 0;
-    padding-top: 0;
+    gap: 28px;
+  }
+
+  .contact-bouton {
+    align-self: flex-start;
+    width: auto;
+    min-width: 240px;
   }
 
   .coordonnees {
-    gap: 40px;
-    padding-left: clamp(40px, 8vw, 120px);
+    padding: 40px;
   }
 
   .coordonnees-bloc {
-    gap: 8px;
-  }
-
-  .coordonnees-ligne {
-    flex-direction: row;
-    gap: 64px;
+    padding: 24px 0;
   }
 
   .carte-acces {
     gap: 24px;
-  }
-
-  .carte-acces .section-entete {
-    flex-direction: row;
-    align-items: center;
+    margin-top: 80px;
+    padding-top: 48px;
   }
 
   .carte-acces-cadre {
-    height: 560px;
+    height: 420px;
   }
 }
 
