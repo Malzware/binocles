@@ -28,13 +28,16 @@ function filtrerModeles() {
 }
 
 function trierModeles(liste) {
+  // Copie le tableau avant .sort() car .sort() modifie le tableau sur place
   const copie = liste.slice();
 
   if (triActif === "prix-croissant") {
+    // Comparateur numérique pour trier par prix (sinon .sort() trie par ordre alphabétique)
     copie.sort(function (a, b) { return a.modele.prix - b.modele.prix; });
   } else if (triActif === "prix-decroissant") {
     copie.sort(function (a, b) { return b.modele.prix - a.modele.prix; });
   } else if (triActif === "nouveautes") {
+    // Convertit true/false en 1/0 pour placer les nouveautés en premier
     copie.sort(function (a, b) { return Number(b.modele.nouveaute) - Number(a.modele.nouveaute); });
   }
 
@@ -56,6 +59,7 @@ function afficherCatalogue() {
 document.addEventListener("DOMContentLoaded", function () {
   if (!document.getElementById("grille-lunettes")) return;
 
+  // Lit le paramètre ?filtre=... dans l'URL
   const filtreUrl = new URLSearchParams(window.location.search).get("filtre");
   if (TITRES_CATALOGUE[filtreUrl]) {
     filtreActif = filtreUrl;

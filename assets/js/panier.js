@@ -1,9 +1,11 @@
 /* Gestion du panier (tiroir latéral + localStorage) */
 
+// localStorage stocke du texte : JSON.parse le retransforme en tableau JS (|| [] si panier vide)
 let panierArticles = JSON.parse(localStorage.getItem("binocles_panier")) || [];
 let panierNote = localStorage.getItem("binocles_panier_note") || "";
 
 function sauvegarderPanier() {
+  // Convertit le tableau d'objets en texte JSON pour le sauvegarder dans localStorage
   localStorage.setItem("binocles_panier", JSON.stringify(panierArticles));
   localStorage.setItem("binocles_panier_note", panierNote);
 }
@@ -56,6 +58,7 @@ function afficherPanier() {
     `;
 
     li.querySelector(".panier-qte").addEventListener("change", function (event) {
+      // La valeur d'un <select> est toujours du texte ("2") : Number() la convertit en nombre
       article.quantite = Number(event.target.value);
       sauvegarderPanier();
       afficherPanier();
@@ -73,7 +76,9 @@ function afficherPanier() {
 }
 
 function ajouterAuPanier(nouvelArticle) {
+  // Identifiant unique modèle + coloris pour distinguer deux couleurs d'une même monture
   const cle = nouvelArticle.id + "-" + nouvelArticle.coloris;
+  // Cherche si cet article exact est déjà dans le panier
   const existant = panierArticles.find(function (item) { return item.cle === cle; });
 
   if (existant) {
@@ -95,6 +100,7 @@ function ajouterAuPanier(nouvelArticle) {
 }
 
 function retirerDuPanier(cle) {
+  // Recrée la liste en gardant tous les articles sauf celui à supprimer
   panierArticles = panierArticles.filter(function (item) { return item.cle !== cle; });
   sauvegarderPanier();
   afficherPanier();
@@ -102,6 +108,7 @@ function retirerDuPanier(cle) {
 
 function ouvrirPanier() {
   const tiroir = document.getElementById("tiroir-panier");
+  // Ouvre le tiroir latéral Bootstrap en JS
   if (tiroir) bootstrap.Offcanvas.getOrCreateInstance(tiroir).show();
 }
 
@@ -119,6 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
   toggleNote.addEventListener("click", function () {
     const ouvert = !zoneNote.hidden;
     zoneNote.hidden = ouvert;
+    // Informe les lecteurs d'écran si la zone de note est ouverte ou fermée
     toggleNote.setAttribute("aria-expanded", String(!ouvert));
     iconeNote.textContent = ouvert ? "+" : "-";
     if (!ouvert) champNote.focus();
@@ -139,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
     afficherPanier();
 
     const modale = document.getElementById("modale-commande");
+    // Affiche la modale Bootstrap de confirmation
     if (modale) bootstrap.Modal.getOrCreateInstance(modale).show();
   });
 });

@@ -40,6 +40,7 @@ function afficherInfosProduit(modele, coloris) {
 
   const lien = document.querySelector('[data-produit="lien-reserver"]');
   if (lien) {
+    // Encode les espaces et caractères spéciaux pour passer le nom dans l'URL vers contact.html
     lien.href = "contact.html?sujet=reservation&produit=" + encodeURIComponent(nom);
   }
 }
@@ -49,6 +50,7 @@ function afficherGalerieProduit(modele, coloris) {
   const conteneur = galerie.querySelector(".carousel-inner");
   const points = galerie.querySelector(".carousel-indicators");
   const ancien = bootstrap.Carousel.getInstance(galerie);
+  // Détruit l'ancien carrousel Bootstrap avant de recréer les photos du nouveau coloris
   if (ancien) ancien.dispose();
 
   const legendes = ["vue de face", "vue de trois quarts", "détail"];
@@ -98,6 +100,7 @@ function afficherColorisProduit(modele, selectionne) {
     pastille.htmlFor = id;
     pastille.className = "coloris-pastille";
     pastille.title = titre;
+    // Passe la couleur hexadécimale au CSS pour dessiner la pastille bicolore
     pastille.style.setProperty("--couleur-1", coloris.couleurs[0]);
     pastille.style.setProperty("--couleur-2", coloris.couleurs[1]);
     pastille.innerHTML = `<span class="visually-hidden">${titre}</span>`;
@@ -109,6 +112,7 @@ function afficherColorisProduit(modele, selectionne) {
       const url = new URL(window.location.href);
       url.searchParams.set("id", modele.id);
       url.searchParams.set("coloris", coloris.fichier);
+      // Met à jour ?id=&coloris= dans la barre d'adresse sans recharger la page
       window.history.replaceState(null, "", url);
     });
 
@@ -119,6 +123,7 @@ function afficherColorisProduit(modele, selectionne) {
 document.addEventListener("DOMContentLoaded", function () {
   if (!document.getElementById("galerie-produit")) return;
 
+  // Récupère ?id= et ?coloris= dans l'URL au chargement
   const parametres = new URLSearchParams(window.location.search);
   const modele = trouverModele(parametres.get("id")) || BINOCLES_MODELES[0];
   const coloris = trouverColoris(modele, parametres.get("coloris")) || modele.coloris[0];

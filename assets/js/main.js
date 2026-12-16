@@ -1,7 +1,7 @@
 /* Scripts communs : navigation, retour en haut, newsletter et header accueil */
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Souligne le lien de la page courante
+  // Lit data-page="..." sur <body> pour identifier la page courante
   const page = document.body.dataset.page;
   if (page) {
     for (const lien of document.querySelectorAll("[data-page-lien]")) {
@@ -17,7 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (lienLunettes) {
     lienLunettes.addEventListener("click", function (event) {
       if (window.innerWidth >= 992) {
+        // Empêche le clic de remonter à Bootstrap (qui ouvrirait le dropdown au lieu de changer de page)
         event.stopPropagation();
+        // Redirige vers lunettes.html
         window.location.href = lienLunettes.getAttribute("href");
       }
     });
@@ -30,6 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
       lien.addEventListener("click", function () {
         const url = new URL(lien.href);
         if (url.pathname === window.location.pathname) {
+          // Récupère le menu mobile Bootstrap et le ferme
           bootstrap.Offcanvas.getOrCreateInstance(menu).hide();
         }
       });
@@ -50,7 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const message = newsletter.querySelector(".newsletter-message");
 
     newsletter.addEventListener("submit", function (event) {
+      // Bloque le rechargement de la page à l'envoi du formulaire
       event.preventDefault();
+      // Vérifie le format email avec la validation HTML5 native
       if (!champ.value.trim() || !champ.checkValidity()) {
         message.textContent = "Saisissez une adresse email valide.";
         message.classList.add("est-erreur");
@@ -67,6 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (page === "accueil") {
     const header = document.querySelector(".site-header");
     function majHeader() {
+      // Ajoute .est-defile si on a scrollé de plus de 10 px, la retire sinon
       header.classList.toggle("est-defile", window.scrollY > 10);
     }
     window.addEventListener("scroll", majHeader);

@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const bouton = document.querySelector(".hero-accueil-pause");
   if (!video || !bouton) return;
 
+  // N'affiche le bouton pause qu'une fois la vidéo chargée
   video.addEventListener("loadeddata", function () {
     bouton.hidden = false;
     bouton.textContent = video.paused ? "Lire la vidéo" : "Mettre en pause";

@@ -5,8 +5,10 @@ function verifierJourOuvert(champ) {
     champ.setCustomValidity("");
     return;
   }
+  // Transforme "2,3,4,5,6" en tableau de nombres (0 = dimanche ... 6 = samedi)
   const jours = champ.dataset.joursOuverts.split(",").map(Number);
   const jour = new Date(champ.value).getDay();
+  // Bloque la validation HTML5 si le jour est fermé ("" réautorise la saisie)
   champ.setCustomValidity(jours.includes(jour) ? "" : "Cabinet fermé ce jour-là");
 }
 
@@ -22,6 +24,7 @@ function choisirOptionSelect(select, valeur) {
 document.addEventListener("DOMContentLoaded", function () {
   const demain = new Date();
   demain.setDate(demain.getDate() + 1);
+  // Formate la date de demain en "AAAA-MM-JJ" (format exigé par <input type="date" min="...">)
   const dateMin = demain.toISOString().split("T")[0];
 
   for (const formulaire of document.querySelectorAll("form.formulaire")) {
@@ -33,6 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     formulaire.addEventListener("submit", function (event) {
+      // Empêche l'envoi réel et le rechargement de la page
       event.preventDefault();
 
       for (const champDate of formulaire.querySelectorAll("[data-jours-ouverts]")) {
@@ -40,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (!formulaire.checkValidity()) {
+        // Active l'affichage CSS des messages d'erreur .champ-erreur
         formulaire.classList.add("was-validated");
         const premier = formulaire.querySelector(":invalid");
         if (premier) premier.focus();
@@ -55,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Pré-remplissage depuis l'URL (?prestation=, ?sujet=, ?produit=)
+  // Lit les paramètres d'URL pour pré-remplir la prestation, le sujet ou le message
   const parametres = new URLSearchParams(window.location.search);
   const prestation = document.querySelector("select[name='prestation']");
   const sujet = document.querySelector("select[name='sujet']");
