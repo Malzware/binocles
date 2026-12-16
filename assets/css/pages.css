@@ -349,6 +349,8 @@
 }
 
 .fiche-details {
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-color: transparent;
   --bs-accordion-btn-focus-box-shadow: none;
   --bs-accordion-active-bg: transparent;
   --bs-accordion-active-color: var(--c-noir);
@@ -360,11 +362,7 @@
 }
 
 .fiche-details .accordion-item {
-  border-top: 1px solid var(--c-gris-trait);
-}
-
-.fiche-details .accordion-item:last-of-type {
-  border-bottom: 0;
+  border: 0;
 }
 
 .fiche-details .accordion-button {
@@ -468,10 +466,6 @@
 
   .btn-binocles#ajouter-panier {
     min-height: 50px;
-  }
-
-  .fiche-details .accordion-item {
-    border-top: 0;
   }
 
   .fiche-details .accordion-item + .accordion-item {
