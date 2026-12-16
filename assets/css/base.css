@@ -148,6 +148,13 @@ a:active,
   min-height: 52px;
 }
 
+.btn-binocles:hover,
+.btn-binocles:active,
+.btn-contour:hover,
+.btn-contour:active {
+  opacity: 1;
+}
+
 /* Masque visuellement tout en restant lisible par les lecteurs d'écran */
 @media (max-width: 991.98px) {
   .masque-mobile {
