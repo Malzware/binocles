@@ -1,4 +1,4 @@
-/* Catalogue des montures (46 modèles, 130 coloris) */
+/* Catalogue des montures (47 modèles, 133 coloris) */
 
 var BINOCLES_MODELES = (function () {
   "use strict";
@@ -18,6 +18,19 @@ var BINOCLES_MODELES = (function () {
   }
 
   var modeles = [
+  {
+    id: "rayban-meta",
+    nom: "RAY-BAN X META",
+    prix: 359,
+    nouveaute: true,
+    tailles: [52],
+    description: "Monture connectée Ray-Ban x Meta en acétate sculpté : caméra 12 MP intégrée, audio open-ear dans les branches et assistant Meta AI. Déclinée en 3 coloris.",
+    coloris: [
+      c("52-c101", "C101", 52, "soleil", ["#1a1a1a", "#3d363a"], 3),
+      c("52-c155", "C155", 52, "soleil", ["#6b442a", "#3a2518"], 3),
+      c("52-c190", "C190", 52, "vue", ["#1a1a1a", "#d8d8d8"], 3)
+    ]
+  },
   {
     id: "project-19",
     nom: "PROJECT 19",

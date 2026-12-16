@@ -21,7 +21,7 @@ Projet de cours « Développement du site mobile » : HTML, CSS, JavaScript et B
 | Page | Fichier | Contenu |
 |---|---|---|
 | Accueil | `index.html` | Hero avec vidéo de campagne en fond, nouveautés, bannière ophtalmologie |
-| Lunettes | `lunettes.html` | 46 modèles (130 coloris), gamme choisie dans le sous-menu (soleil, vue, nouveautés), tri par prix |
+| Lunettes | `lunettes.html` | 47 modèles (133 coloris), gamme choisie dans le sous-menu (soleil, vue, nouveautés), tri par prix |
 | Fiche produit | `produit.html?id=…&coloris=…` | Photos (carrousel sur mobile), coloris, panier, détails en accordéon |
 | Ophtalmologie | `ophtalmologie.html` | Présentation du cabinet |
 | Rendez-vous | `rendez-vous.html` | Formulaire de prise de rendez-vous au cabinet |
@@ -72,7 +72,7 @@ binocles/
 │   ├── js/
 │   │   ├── main.js         navigation, retour en haut, newsletter
 │   │   ├── panier.js       tiroir panier latéral (localStorage, quantités, notes, sous-total)
-│   │   ├── produits.js     catalogue : 46 modèles, 130 coloris
+│   │   ├── produits.js     catalogue : 47 modèles, 133 coloris
 │   │   ├── catalogue.js    création des cartes produit
 │   │   ├── lunettes.js     gamme, tri, « voir plus »
 │   │   ├── produit.js      fiche produit (carrousel, coloris, ajout au panier)
@@ -110,7 +110,7 @@ Chaque page a été comparée à sa maquette Figma, en desktop (1512 px) et en m
 
 Les photos fournies (978 fichiers nommés `modele-taille-coloris_vue.jpg`) ont été triées par modèle :
 
-- **46 modèles, 130 coloris**. Un modèle = une carte dans la liste et une fiche produit ; ses calibres (ex. DANE 51 et 54) et ses coloris sont des options de la fiche.
+- **47 modèles, 133 coloris**. Un modèle = une carte dans la liste et une fiche produit ; ses calibres (ex. DANE 51 et 54) et ses coloris sont des options de la fiche.
 - **Vues** : 1 = face, 2 = trois-quarts (affichée au survol des cartes), 3 = gros plan. Les quatre photos « détail » isolées (vue 4) n’ont pas été gardées.
 - **Écartés** : `project-19-55-c101-copie` (copie exacte de `project-19-50-c101`) et `project-1_1…3` (aucune référence de coloris dans le nom).
 - **Pastilles de coloris** : les deux couleurs principales de la monture ont été mesurées sur la photo de face, en excluant le fond, les verres, l’ombre portée et les reflets. Une monture d’une seule teinte donne une pastille unie.
