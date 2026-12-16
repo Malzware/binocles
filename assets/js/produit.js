@@ -1,201 +1,152 @@
 /* Fiche produit : chargement depuis l'URL, galerie, coloris et panier */
 
-(function () {
-  "use strict";
+let modeleActif = null;
+let colorisActif = null;
 
-  var DESKTOP = window.matchMedia("(min-width: 992px)");
-  var selection = { modele: null, coloris: null };
+const TEXTES_VERRES = {
+  soleil: "Verres en nylon teinté avec protection UV400 et traitement antireflet sur la face intérieure.",
+  vue: "Verres de démonstration clairs : nos opticiens les remplacent par vos verres correcteurs en boutique."
+};
 
-  // Descriptions par type de verres
-  var VERRES = {
-    soleil: "Verres en nylon teinté avec protection UV400 et traitement antireflet sur la face intérieure.",
-    vue: "Verres de démonstration clairs : nos opticiens les remplacent par vos verres correcteurs en boutique."
-  };
-
-  // Récupère le modèle et le coloris depuis ?id=&coloris=
-  function lireUrl() {
-    var parametres = new URLSearchParams(window.location.search);
-    var modele = BinoclesCatalogue.trouverModele(parametres.get("id")) || BINOCLES_MODELES[0];
-    var coloris = BinoclesCatalogue.trouverColoris(modele, parametres.get("coloris")) || modele.coloris[0];
-    return { modele: modele, coloris: coloris };
+function remplirTexteProduit(cle, texte) {
+  for (const el of document.querySelectorAll('[data-produit="' + cle + '"]')) {
+    el.textContent = texte;
   }
+}
 
-  // Met à jour l'URL sans recharger la page
-  function enregistrerUrl(modele, coloris) {
-    var url = new URL(window.location.href);
-    url.searchParams.set("id", modele.id);
-    url.searchParams.set("coloris", coloris.fichier);
-    window.history.replaceState(null, "", url);
-  }
+function afficherInfosProduit(modele, coloris) {
+  modeleActif = modele;
+  colorisActif = coloris;
 
-  // Injecte du texte dans les éléments [data-produit="cle"]
-  function remplir(cle, texte) {
-    document.querySelectorAll('[data-produit="' + cle + '"]').forEach(function (el) {
-      el.textContent = texte;
-    });
-  }
+  const nom = nomCompletModele(modele, coloris);
+  document.title = nom + " - Binocles Metz";
 
-  // Mise à jour des informations de la fiche
-  function afficherModele(modele) {
-    remplir("prix", BinoclesCatalogue.formaterPrix(modele.prix));
-    remplir("description", modele.description);
-  }
+  remplirTexteProduit("nom", nom);
+  remplirTexteProduit("prix", modele.prix + " €");
+  remplirTexteProduit("description", modele.description);
+  remplirTexteProduit("coloris-nom", coloris.code);
+  remplirTexteProduit("coloris-code", coloris.code.replace("C", ""));
+  remplirTexteProduit("materiaux", TEXTES_VERRES[coloris.categorie]);
 
-  function texteTaille(modele, coloris) {
-    if (!coloris.taille) {
-      return "Calibre standard. Nos opticiens ajustent la monture à votre visage en boutique.";
-    }
-    var autres = modele.tailles.filter(function (t) { return t !== coloris.taille; });
-    var texte = "Calibre " + coloris.taille + " mm.";
+  let texteTaille = "Calibre standard. Nos opticiens ajustent la monture à votre visage en boutique.";
+  if (coloris.taille) {
+    const autres = modele.tailles.filter(function (t) { return t !== coloris.taille; });
+    texteTaille = "Calibre " + coloris.taille + " mm.";
     if (autres.length) {
-      texte += " Ce modèle existe aussi en " + autres.join(" et ") + " mm (voir les autres coloris).";
-    }
-    return texte;
-  }
-
-  function afficherColoris(modele, coloris) {
-    selection.modele = modele;
-    selection.coloris = coloris;
-
-    var nom = BinoclesCatalogue.nomComplet(modele, coloris);
-    document.title = nom + " - Binocles Metz";
-    remplir("nom", nom);
-    remplir("coloris-nom", coloris.code);
-    remplir("coloris-code", coloris.code.replace(/^C/, ""));
-    remplir("materiaux", VERRES[coloris.categorie]);
-    remplir("taille", texteTaille(modele, coloris));
-
-    // Pré-remplit le formulaire de contact pour réserver ce modèle
-    var lien = document.querySelector('[data-produit="lien-reserver"]');
-    if (lien) {
-      lien.href = "contact.html?sujet=reservation&produit=" + encodeURIComponent(nom);
+      texteTaille += " Ce modèle existe aussi en " + autres.join(" et ") + " mm (voir les autres coloris).";
     }
   }
+  remplirTexteProduit("taille", texteTaille);
 
-  // Construit les slides et indicateurs du carrousel Bootstrap
-  function construireGalerie(modele, coloris) {
-    var galerie = document.getElementById("galerie-produit");
-    var conteneur = galerie.querySelector(".carousel-inner");
-    var points = galerie.querySelector(".carousel-indicators");
-    var photos = coloris.photos;
+  const lien = document.querySelector('[data-produit="lien-reserver"]');
+  if (lien) {
+    lien.href = "contact.html?sujet=reservation&produit=" + encodeURIComponent(nom);
+  }
+}
 
-    // Détruit l'ancienne instance avant de reconstruire la galerie
-    var ancien = bootstrap.Carousel.getInstance(galerie);
-    if (ancien) ancien.dispose();
-    conteneur.replaceChildren();
-    points.replaceChildren();
+function afficherGalerieProduit(modele, coloris) {
+  const galerie = document.getElementById("galerie-produit");
+  const conteneur = galerie.querySelector(".carousel-inner");
+  const points = galerie.querySelector(".carousel-indicators");
+  const ancien = bootstrap.Carousel.getInstance(galerie);
+  if (ancien) ancien.dispose();
 
-    var legendes = ["vue de face", "vue de trois quarts", "détail"];
+  const legendes = ["vue de face", "vue de trois quarts", "détail"];
+  let slidesHtml = "";
+  let pointsHtml = "";
 
-    photos.forEach(function (source, index) {
-      var diapo = document.createElement("div");
-      diapo.className = "carousel-item" + (index === 0 ? " active" : "");
+  coloris.photos.forEach(function (source, index) {
+    const actif = index === 0 ? " active" : "";
+    const alt = nomCompletModele(modele, coloris) + ", " + legendes[index];
+    const lazy = index > 0 ? ' loading="lazy"' : "";
 
-      var image = document.createElement("img");
-      image.src = source;
-      image.alt = BinoclesCatalogue.nomComplet(modele, coloris) + ", " + legendes[index];
-      image.className = "galerie-image";
-      image.width = 800;
-      image.height = 1067;
-      if (index > 0) image.loading = "lazy";
-      diapo.appendChild(image);
-      conteneur.appendChild(diapo);
+    slidesHtml += `
+      <div class="carousel-item${actif}">
+        <img src="${source}" alt="${alt}" class="galerie-image" width="800" height="1067"${lazy}>
+      </div>
+    `;
 
-      var point = document.createElement("button");
-      point.type = "button";
-      point.dataset.bsTarget = "#galerie-produit";
-      point.dataset.bsSlideTo = String(index);
-      point.setAttribute("aria-label", "Afficher la photo " + (index + 1));
-      if (index === 0) {
-        point.className = "active";
-        point.setAttribute("aria-current", "true");
-      }
-      points.appendChild(point);
+    pointsHtml += `
+      <button type="button" data-bs-target="#galerie-produit" data-bs-slide-to="${index}"
+        aria-label="Afficher la photo ${index + 1}"${index === 0 ? ' class="active" aria-current="true"' : ""}></button>
+    `;
+  });
+
+  conteneur.innerHTML = slidesHtml;
+  points.innerHTML = pointsHtml;
+  galerie.classList.toggle("galerie-unique", coloris.photos.length < 2);
+  bootstrap.Carousel.getOrCreateInstance(galerie);
+}
+
+function afficherColorisProduit(modele, selectionne) {
+  const liste = document.querySelector(".coloris-liste");
+  liste.innerHTML = "";
+
+  for (const coloris of modele.coloris) {
+    const id = "coloris-" + coloris.fichier;
+    const titre = coloris.code + (coloris.taille ? " - calibre " + coloris.taille : "");
+
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "coloris";
+    input.id = id;
+    input.value = coloris.fichier;
+    input.className = "visually-hidden coloris-input";
+    input.checked = coloris === selectionne;
+
+    const pastille = document.createElement("label");
+    pastille.htmlFor = id;
+    pastille.className = "coloris-pastille";
+    pastille.title = titre;
+    pastille.style.setProperty("--couleur-1", coloris.couleurs[0]);
+    pastille.style.setProperty("--couleur-2", coloris.couleurs[1]);
+    pastille.innerHTML = `<span class="visually-hidden">${titre}</span>`;
+
+    input.addEventListener("change", function () {
+      afficherInfosProduit(modele, coloris);
+      afficherGalerieProduit(modele, coloris);
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", modele.id);
+      url.searchParams.set("coloris", coloris.fichier);
+      window.history.replaceState(null, "", url);
     });
 
-    galerie.classList.toggle("galerie-unique", photos.length < 2);
-
-    bootstrap.Carousel.getOrCreateInstance(galerie);
+    liste.append(input, pastille);
   }
+}
 
-  // Génère les pastilles radio bicolores
-  function construireColoris(modele, colorisActif) {
-    var liste = document.querySelector(".coloris-liste");
-    liste.replaceChildren();
+document.addEventListener("DOMContentLoaded", function () {
+  if (!document.getElementById("galerie-produit")) return;
 
-    modele.coloris.forEach(function (coloris) {
-      var id = "coloris-" + coloris.fichier;
+  const parametres = new URLSearchParams(window.location.search);
+  const modele = trouverModele(parametres.get("id")) || BINOCLES_MODELES[0];
+  const coloris = trouverColoris(modele, parametres.get("coloris")) || modele.coloris[0];
 
-      var input = document.createElement("input");
-      input.type = "radio";
-      input.name = "coloris";
-      input.id = id;
-      input.value = coloris.fichier;
-      input.className = "visually-hidden coloris-input";
-      input.checked = coloris === colorisActif;
+  afficherInfosProduit(modele, coloris);
+  afficherGalerieProduit(modele, coloris);
+  afficherColorisProduit(modele, coloris);
 
-      var pastille = document.createElement("label");
-      pastille.htmlFor = id;
-      pastille.className = "coloris-pastille";
-      pastille.title = coloris.code + (coloris.taille ? " - calibre " + coloris.taille : "");
-      pastille.style.setProperty("--couleur-1", coloris.couleurs[0]);
-      pastille.style.setProperty("--couleur-2", coloris.couleurs[1]);
-
-      var texte = document.createElement("span");
-      texte.className = "visually-hidden";
-      texte.textContent = pastille.title;
-      pastille.appendChild(texte);
-
-      input.addEventListener("change", function () {
-        afficherColoris(modele, coloris);
-        construireGalerie(modele, coloris);
-        enregistrerUrl(modele, coloris);
-      });
-
-      liste.append(input, pastille);
-    });
-  }
-
-  // Ouvre tous les volets de l'accordéon sur desktop
-  function ouvrirDetailsSurDesktop() {
-    if (!DESKTOP.matches) return;
-    document.querySelectorAll("#details-produit .accordion-collapse").forEach(function (volet) {
+  // Ouvre les volets de l'accordéon sur desktop
+  if (window.innerWidth >= 992) {
+    for (const volet of document.querySelectorAll("#details-produit .accordion-collapse")) {
       volet.classList.add("show");
-    });
-    document.querySelectorAll("#details-produit .accordion-button").forEach(function (bouton) {
+    }
+    for (const bouton of document.querySelectorAll("#details-produit .accordion-button")) {
       bouton.classList.remove("collapsed");
       bouton.setAttribute("aria-expanded", "true");
-    });
+    }
   }
 
-  // Ajoute la sélection au panier et ouvre le tiroir
-  function gererPanier() {
-    var bouton = document.getElementById("ajouter-panier");
-    if (!bouton || typeof BinoclesPanier === "undefined") return;
-
-    bouton.addEventListener("click", function () {
-      if (!selection.modele || !selection.coloris) return;
-
-      BinoclesPanier.ajouter({
-        id: selection.modele.id,
-        coloris: selection.coloris.fichier,
-        nom: BinoclesCatalogue.nomComplet(selection.modele, selection.coloris),
-        prix: selection.modele.prix,
-        image: selection.coloris.photos[0]
-      });
-      BinoclesPanier.ouvrir();
+  // Ajout au panier
+  document.getElementById("ajouter-panier").addEventListener("click", function () {
+    ajouterAuPanier({
+      id: modeleActif.id,
+      coloris: colorisActif.fichier,
+      nom: nomCompletModele(modeleActif, colorisActif),
+      prix: modeleActif.prix,
+      image: colorisActif.photos[0]
     });
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    if (!document.getElementById("galerie-produit")) return;
-
-    var choix = lireUrl();
-    afficherModele(choix.modele);
-    afficherColoris(choix.modele, choix.coloris);
-    construireGalerie(choix.modele, choix.coloris);
-    construireColoris(choix.modele, choix.coloris);
-    ouvrirDetailsSurDesktop();
-    gererPanier();
+    ouvrirPanier();
   });
-})();
+});

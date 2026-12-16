@@ -1,265 +1,144 @@
-/* Gestion du panier latéral (Offcanvas + localStorage) */
+/* Gestion du panier (tiroir latéral + localStorage) */
 
-var BinoclesPanier = (function () {
-  "use strict";
+let panierArticles = JSON.parse(localStorage.getItem("binocles_panier")) || [];
+let panierNote = localStorage.getItem("binocles_panier_note") || "";
 
-  var CLE_ARTICLES = "binocles_panier";
-  var CLE_NOTE = "binocles_panier_note";
-  var MAX_QUANTITE = 10;
+function sauvegarderPanier() {
+  localStorage.setItem("binocles_panier", JSON.stringify(panierArticles));
+  localStorage.setItem("binocles_panier_note", panierNote);
+}
 
-  var articles = [];
-  var note = "";
+function afficherPanier() {
+  let totalArticles = 0;
+  let sousTotal = 0;
 
-  // Persistance localStorage (protégée en navigation privée)
-  function charger() {
-    try {
-      var brut = window.localStorage.getItem(CLE_ARTICLES);
-      var parsed = brut ? JSON.parse(brut) : [];
-      articles = Array.isArray(parsed) ? parsed : [];
-      note = window.localStorage.getItem(CLE_NOTE) || "";
-    } catch (erreur) {
-      articles = [];
-      note = "";
-    }
+  for (const article of panierArticles) {
+    totalArticles += article.quantite;
+    sousTotal += article.prix * article.quantite;
   }
 
-  function sauvegarder() {
-    try {
-      window.localStorage.setItem(CLE_ARTICLES, JSON.stringify(articles));
-      window.localStorage.setItem(CLE_NOTE, note);
-    } catch (erreur) {
-    }
+  for (const el of document.querySelectorAll("[data-panier-compteur]")) {
+    el.textContent = totalArticles;
   }
 
-  // Formatage et calculs
-  function formaterPrix(prix) {
-    return prix.toLocaleString("fr-FR") + " €";
-  }
+  const tiroir = document.getElementById("tiroir-panier");
+  if (!tiroir) return;
 
-  function totalQuantite() {
-    return articles.reduce(function (somme, article) {
-      return somme + article.quantite;
-    }, 0);
-  }
+  const estVide = panierArticles.length === 0;
+  tiroir.querySelector(".panier-vide").hidden = !estVide;
+  tiroir.querySelector(".panier-libelle-produit").hidden = estVide;
+  tiroir.querySelector(".panier-pied").hidden = estVide;
 
-  function calculerSousTotal() {
-    return articles.reduce(function (somme, article) {
-      return somme + article.prix * article.quantite;
-    }, 0);
-  }
+  const liste = tiroir.querySelector(".panier-liste");
+  liste.innerHTML = "";
+  liste.hidden = estVide;
 
-  function lienArticle(article) {
-    return "produit.html?id=" + encodeURIComponent(article.id) +
-      "&coloris=" + encodeURIComponent(article.coloris);
-  }
-
-  // Rendu du panier et mise à jour des compteurs
-  function creerElementArticle(article) {
-    var item = document.createElement("li");
-    item.className = "panier-article";
-
-    var url = lienArticle(article);
-
-    var lienPhoto = document.createElement("a");
-    lienPhoto.href = url;
-    lienPhoto.className = "panier-article-photo";
-
-    var image = document.createElement("img");
-    image.src = article.image;
-    image.alt = article.nom;
-    image.width = 84;
-    image.height = 105;
-    lienPhoto.appendChild(image);
-
-    var infos = document.createElement("div");
-    infos.className = "panier-article-infos";
-
-    var lienNom = document.createElement("a");
-    lienNom.href = url;
-    lienNom.className = "panier-article-nom";
-    lienNom.textContent = article.nom;
-
-    var prix = document.createElement("p");
-    prix.className = "panier-article-prix";
-    prix.textContent = formaterPrix(article.prix);
-
-    var select = document.createElement("select");
-    select.className = "panier-qte";
-    select.setAttribute("aria-label", "Quantité pour " + article.nom);
-
-    for (var q = 1; q <= MAX_QUANTITE; q++) {
-      var option = document.createElement("option");
-      option.value = String(q);
-      option.textContent = String(q);
-      if (q === article.quantite) option.selected = true;
-      select.appendChild(option);
+  for (const article of panierArticles) {
+    const url = "produit.html?id=" + article.id + "&coloris=" + article.coloris;
+    let options = "";
+    for (let q = 1; q <= 10; q++) {
+      const selected = q === article.quantite ? " selected" : "";
+      options += `<option value="${q}"${selected}>${q}</option>`;
     }
 
-    select.addEventListener("change", function () {
-      changerQuantite(article.cle, parseInt(select.value, 10));
+    const li = document.createElement("li");
+    li.className = "panier-article";
+    li.innerHTML = `
+      <a href="${url}" class="panier-article-photo">
+        <img src="${article.image}" alt="${article.nom}" width="84" height="105">
+      </a>
+      <div class="panier-article-infos">
+        <a href="${url}" class="panier-article-nom">${article.nom}</a>
+        <p class="panier-article-prix">${article.prix} €</p>
+        <select class="panier-qte" aria-label="Quantité pour ${article.nom}">${options}</select>
+        <button type="button" class="lien panier-retirer">Retirer</button>
+      </div>
+    `;
+
+    li.querySelector(".panier-qte").addEventListener("change", function (event) {
+      article.quantite = Number(event.target.value);
+      sauvegarderPanier();
+      afficherPanier();
     });
 
-    var boutonRetirer = document.createElement("button");
-    boutonRetirer.type = "button";
-    boutonRetirer.className = "lien panier-retirer";
-    boutonRetirer.textContent = "Retirer";
-    boutonRetirer.addEventListener("click", function () {
-      retirer(article.cle);
+    li.querySelector(".panier-retirer").addEventListener("click", function () {
+      retirerDuPanier(article.cle);
     });
 
-    infos.append(lienNom, prix, select, boutonRetirer);
-    item.append(lienPhoto, infos);
-    return item;
+    liste.appendChild(li);
   }
 
-  function afficher() {
-    var qteTotale = totalQuantite();
-    var estVide = articles.length === 0;
+  tiroir.querySelector("[data-panier-soustotal]").textContent = sousTotal + " € EUR";
+  tiroir.querySelector("#panier-note").value = panierNote;
+}
 
-    document.querySelectorAll("[data-panier-compteur]").forEach(function (el) {
-      el.textContent = String(qteTotale);
+function ajouterAuPanier(nouvelArticle) {
+  const cle = nouvelArticle.id + "-" + nouvelArticle.coloris;
+  const existant = panierArticles.find(function (item) { return item.cle === cle; });
+
+  if (existant) {
+    if (existant.quantite < 10) existant.quantite++;
+  } else {
+    panierArticles.push({
+      cle: cle,
+      id: nouvelArticle.id,
+      coloris: nouvelArticle.coloris,
+      nom: nouvelArticle.nom,
+      prix: nouvelArticle.prix,
+      image: nouvelArticle.image,
+      quantite: 1
     });
-
-    var tiroir = document.getElementById("tiroir-panier");
-    if (!tiroir) return;
-
-    var blocVide = tiroir.querySelector(".panier-vide");
-    var libelleProduit = tiroir.querySelector(".panier-libelle-produit");
-    var liste = tiroir.querySelector(".panier-liste");
-    var pied = tiroir.querySelector(".panier-pied");
-    var sousTotalEl = tiroir.querySelector("[data-panier-soustotal]");
-    var champNote = tiroir.querySelector("#panier-note");
-
-    if (blocVide) blocVide.hidden = !estVide;
-    if (libelleProduit) libelleProduit.hidden = estVide;
-    if (pied) pied.hidden = estVide;
-
-    if (liste) {
-      var fragment = document.createDocumentFragment();
-      articles.forEach(function (article) {
-        fragment.appendChild(creerElementArticle(article));
-      });
-      liste.replaceChildren(fragment);
-      liste.hidden = estVide;
-    }
-
-    if (sousTotalEl) {
-      sousTotalEl.textContent = formaterPrix(calculerSousTotal()) + " EUR";
-    }
-
-    if (champNote && champNote.value !== note) {
-      champNote.value = note;
-    }
   }
 
-  // Actions publiques du panier
-  function ajouter(article) {
-    var cle = article.id + "::" + article.coloris;
-    var existant = articles.find(function (item) { return item.cle === cle; });
+  sauvegarderPanier();
+  afficherPanier();
+}
 
-    if (existant) {
-      existant.quantite = Math.min(MAX_QUANTITE, existant.quantite + 1);
-    } else {
-      articles.push({
-        cle: cle,
-        id: article.id,
-        coloris: article.coloris,
-        nom: article.nom,
-        prix: article.prix,
-        image: article.image,
-        quantite: 1
-      });
-    }
+function retirerDuPanier(cle) {
+  panierArticles = panierArticles.filter(function (item) { return item.cle !== cle; });
+  sauvegarderPanier();
+  afficherPanier();
+}
 
-    sauvegarder();
-    afficher();
-  }
+function ouvrirPanier() {
+  const tiroir = document.getElementById("tiroir-panier");
+  if (tiroir) bootstrap.Offcanvas.getOrCreateInstance(tiroir).show();
+}
 
-  function changerQuantite(cle, quantite) {
-    var article = articles.find(function (item) { return item.cle === cle; });
-    if (!article) return;
+document.addEventListener("DOMContentLoaded", function () {
+  afficherPanier();
 
-    var q = Math.max(1, Math.min(MAX_QUANTITE, quantite || 1));
-    article.quantite = q;
-    sauvegarder();
-    afficher();
-  }
+  const tiroir = document.getElementById("tiroir-panier");
+  if (!tiroir) return;
 
-  function retirer(cle) {
-    articles = articles.filter(function (item) { return item.cle !== cle; });
-    sauvegarder();
-    afficher();
-  }
+  const toggleNote = tiroir.querySelector("#panier-note-toggle");
+  const zoneNote = tiroir.querySelector("#panier-note-zone");
+  const iconeNote = tiroir.querySelector(".panier-note-icone");
+  const champNote = tiroir.querySelector("#panier-note");
 
-  function vider() {
-    articles = [];
-    note = "";
-    sauvegarder();
-    afficher();
-  }
-
-  function ouvrir() {
-    var tiroir = document.getElementById("tiroir-panier");
-    if (!tiroir || typeof bootstrap === "undefined") return;
-    bootstrap.Offcanvas.getOrCreateInstance(tiroir).show();
-  }
-
-  // Événements du tiroir (notes de commande et validation)
-  function brancherEvenements() {
-    var tiroir = document.getElementById("tiroir-panier");
-    if (!tiroir) return;
-
-    var toggleNote = tiroir.querySelector("#panier-note-toggle");
-    var zoneNote = tiroir.querySelector("#panier-note-zone");
-    var iconeNote = tiroir.querySelector(".panier-note-icone");
-    var champNote = tiroir.querySelector("#panier-note");
-    var boutonPayer = tiroir.querySelector("#panier-payer");
-
-    if (toggleNote && zoneNote) {
-      toggleNote.addEventListener("click", function () {
-        var ouvert = !zoneNote.hidden;
-        zoneNote.hidden = ouvert;
-        toggleNote.setAttribute("aria-expanded", String(!ouvert));
-        if (iconeNote) iconeNote.textContent = ouvert ? "+" : "−";
-        if (!ouvert && champNote) champNote.focus();
-      });
-    }
-
-    if (champNote) {
-      champNote.addEventListener("input", function () {
-        note = champNote.value;
-        sauvegarder();
-      });
-    }
-
-    if (boutonPayer) {
-      boutonPayer.addEventListener("click", function () {
-        if (articles.length === 0) return;
-
-        var instanceTiroir = bootstrap.Offcanvas.getInstance(tiroir);
-        if (instanceTiroir) instanceTiroir.hide();
-
-        vider();
-
-        var modale = document.getElementById("modale-commande");
-        if (modale && typeof bootstrap !== "undefined") {
-          bootstrap.Modal.getOrCreateInstance(modale).show();
-        }
-      });
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    charger();
-    brancherEvenements();
-    afficher();
+  toggleNote.addEventListener("click", function () {
+    const ouvert = !zoneNote.hidden;
+    zoneNote.hidden = ouvert;
+    toggleNote.setAttribute("aria-expanded", String(!ouvert));
+    iconeNote.textContent = ouvert ? "+" : "-";
+    if (!ouvert) champNote.focus();
   });
 
-  return {
-    ajouter: ajouter,
-    changerQuantite: changerQuantite,
-    retirer: retirer,
-    vider: vider,
-    ouvrir: ouvrir
-  };
-})();
+  champNote.addEventListener("input", function () {
+    panierNote = champNote.value;
+    sauvegarderPanier();
+  });
+
+  tiroir.querySelector("#panier-payer").addEventListener("click", function () {
+    if (panierArticles.length === 0) return;
+
+    bootstrap.Offcanvas.getOrCreateInstance(tiroir).hide();
+    panierArticles = [];
+    panierNote = "";
+    sauvegarderPanier();
+    afficherPanier();
+
+    const modale = document.getElementById("modale-commande");
+    if (modale) bootstrap.Modal.getOrCreateInstance(modale).show();
+  });
+});

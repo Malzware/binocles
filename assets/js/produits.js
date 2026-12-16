@@ -1,23 +1,17 @@
 /* Catalogue des montures (47 modèles, 133 coloris) */
 
-var BINOCLES_MODELES = (function () {
-  "use strict";
+function c(fichier, code, taille, categorie, couleurs, nbPhotos) {
+  return {
+    fichier: fichier,
+    code: code,
+    taille: taille,
+    categorie: categorie,
+    couleurs: couleurs,
+    nbPhotos: nbPhotos
+  };
+}
 
-  var DOSSIER = "assets/img/produits/";
-
-  // Helper pour déclarer un coloris
-  function c(fichier, code, taille, categorie, couleurs, nbPhotos) {
-    return {
-      fichier: fichier,
-      code: code,
-      taille: taille,
-      categorie: categorie,
-      couleurs: couleurs,
-      nbPhotos: nbPhotos
-    };
-  }
-
-  var modeles = [
+const BINOCLES_MODELES = [
   {
     id: "rayban-meta",
     nom: "RAY-BAN X META",
@@ -623,15 +617,12 @@ var BINOCLES_MODELES = (function () {
   }
   ];
 
-  // Génère les chemins des photos : assets/img/produits/<id>/<fichier>-<vue>.jpg
-  modeles.forEach(function (modele) {
-    modele.coloris.forEach(function (coloris) {
-      coloris.photos = [];
-      for (var vue = 1; vue <= coloris.nbPhotos; vue++) {
-        coloris.photos.push(DOSSIER + modele.id + "/" + coloris.fichier + "-" + vue + ".jpg");
-      }
-    });
-  });
-
-  return modeles;
-})();
+// Génère les chemins des photos : assets/img/produits/<id>/<fichier>-<vue>.jpg
+for (const modele of BINOCLES_MODELES) {
+  for (const coloris of modele.coloris) {
+    coloris.photos = [];
+    for (let vue = 1; vue <= coloris.nbPhotos; vue++) {
+      coloris.photos.push("assets/img/produits/" + modele.id + "/" + coloris.fichier + "-" + vue + ".jpg");
+    }
+  }
+}
